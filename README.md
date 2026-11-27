@@ -26,7 +26,7 @@ npm install
 npm start        # http://localhost:3000
 ```
 
-On first start the app loads TCS's gear list from `gear/tcs-starter.json` (62 items, tagged TCS-0001 to TCS-0062). It only does this once, into an empty database. When new gear is added to that file under a higher `batch` number, an existing database receives just those new items on its next start, so tags on labels already printed don't change.
+On first start the app loads TCS's gear list from `gear/tcs-starter.json` (67 items, tagged TCS-0001 to TCS-0067). It only does this once, into an empty database. When new gear is added to that file under a higher `batch` number, an existing database receives just those new items on its next start, so tags on labels already printed don't change.
 
 Data is stored in `data/inventory.db`. **Back up that file.**
 
