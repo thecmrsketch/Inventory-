@@ -61,11 +61,12 @@ const CATEGORIES = [
   'Audio',
   'Lighting',
   'Stands, Support & Grip',
-  'Monitors & Video Transmission',
+  'Accessories',
+  'Video & Streaming',
   'Power & Batteries',
   'Media & Storage',
   'Cables & Adapters',
-  'Computers & Accessories',
+  'Computers',
   'Cases & Bags',
   'Other',
 ];
@@ -73,6 +74,7 @@ const CATEGORIES = [
 const STATUSES = {
   available: 'Available',
   checked_out: 'Checked out',
+  broken: 'Broken',
   repair: 'In repair',
   missing: 'Missing',
   retired: 'Retired',
@@ -112,7 +114,11 @@ function listItems({ q, category, status } = {}) {
   const where = [];
   const args = [];
   if (category) { where.push('category = ?'); args.push(category); }
-  if (status) { where.push('status = ?'); args.push(status); }
+  if (status) {
+    const list = String(status).split(',').filter((s) => STATUSES[s]);
+    where.push(`status IN (${list.map(() => '?').join(',') || "''"})`);
+    args.push(...list);
+  }
   else { where.push("status <> 'retired'"); }
   if (q) {
     where.push(`(name LIKE ? OR tag LIKE ? OR brand LIKE ? OR model LIKE ? OR serial LIKE ?
@@ -177,6 +183,9 @@ function checkOut(id, { person, project, location, due_date, note }) {
   if (!item) throw httpError(404, 'Item not found');
   if (!clean(person)) throw httpError(400, 'Who is taking it?');
   if (item.status === 'retired') throw httpError(400, `${item.tag} is retired`);
+  if (item.status === 'broken' || item.status === 'repair') {
+    throw httpError(400, `${item.tag} is marked ${STATUSES[item.status].toLowerCase()}. Mark it fixed first.`);
+  }
   db.prepare(`UPDATE items SET status = 'checked_out', holder = ?, project = ?, location = ?, due_date = ?,
               updated_at = datetime('now') WHERE id = ?`)
     .run(clean(person), clean(project) || '', clean(location) || '', clean(due_date) || '', id);
@@ -236,27 +245,53 @@ function stats() {
       FROM items WHERE status <> 'retired' GROUP BY category`).all();
   const out = db.prepare(`SELECT * FROM items WHERE status = 'checked_out'
       ORDER BY (due_date = ''), due_date, holder COLLATE NOCASE`).all();
-  const attention = db.prepare(`SELECT * FROM items WHERE status IN ('repair', 'missing') ORDER BY status, name`).all();
+  const attention = db.prepare(`SELECT * FROM items WHERE status IN ('broken', 'repair', 'missing') ORDER BY status, name`).all();
   return { byStatus, byCategory, out, attention };
 }
 
-// Loads TCS's own gear list (gear/tcs-starter.json) the first time the app runs on an empty database.
-// It never runs again after that, even if items are later deleted.
-function loadStarterList({ force = false } = {}) {
-  const done = db.prepare("SELECT value FROM settings WHERE key = 'starter_loaded'").get();
-  const count = db.prepare('SELECT COUNT(*) n FROM items').get().n;
-  if (!force && (done || count > 0)) return 0;
+// TCS's own gear list lives in gear/tcs-starter.json. An empty database gets the whole list on first start.
+// A database that already had an earlier version of the list gets only the newer additions ("batch"),
+// plus the category changes below, so labels already printed keep their tags.
+const UPGRADES = {
+  2: () => {
+    db.exec(`UPDATE items SET category = 'Video & Streaming' WHERE category = 'Monitors & Video Transmission';
+             UPDATE items SET category = 'Computers' WHERE category = 'Computers & Accessories';
+             UPDATE items SET category = 'Accessories' WHERE name IN ('Teleprompter', 'Fog / smoke machine');`);
+  },
+};
+const setting = (k) => db.prepare('SELECT value FROM settings WHERE key = ?').get(k)?.value;
+const setSetting = (k, v) => db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run(k, String(v));
+
+function addFromList(entries) {
+  let n = 0;
+  for (const { qty = 1, name, broken = [], batch, ...rest } of entries) {
+    for (let i = 1; i <= qty; i++) {
+      const it = createItem({ ...rest, name: qty > 1 ? `${name} #${i}` : name });
+      if (broken.includes(i)) setStatus(it.id, { status: 'broken', note: 'Not working' });
+      n++;
+    }
+  }
+  return n;
+}
+
+function loadStarterList() {
   const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'gear', 'tcs-starter.json'), 'utf8'));
+  const latest = Math.max(...list.map((e) => e.batch || 1));
+  const started = setting('starter_loaded');
+  const count = db.prepare('SELECT COUNT(*) n FROM items').get().n;
   let n = 0;
   db.exec('BEGIN');
   try {
-    for (const { qty = 1, name, ...rest } of list) {
-      for (let i = 1; i <= qty; i++) {
-        createItem({ ...rest, name: qty > 1 ? `${name} #${i}` : name });
-        n++;
+    if (!started && count === 0) {
+      n = addFromList(list);
+      setSetting('starter_loaded', new Date().toISOString());
+    } else if (started) {
+      for (let b = Number(setting('starter_batch') || 1) + 1; b <= latest; b++) {
+        if (UPGRADES[b]) UPGRADES[b]();
+        n += addFromList(list.filter((e) => e.batch === b));
       }
     }
-    db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('starter_loaded', datetime('now'))").run();
+    if (started || n) setSetting('starter_batch', latest);
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
   return n;

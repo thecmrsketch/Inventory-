@@ -6,11 +6,24 @@
   { "qty": 1, "name": "Zoom F3 recorder", "category": "Audio", "brand": "Zoom", "model": "F3" },
   { "qty": 4, "name": "Shure SM7B mic", "category": "Audio", "brand": "Shure", "model": "SM7B" },
   { "qty": 1, "name": "RØDECaster Pro II", "category": "Audio", "brand": "RØDE", "model": "RØDECaster Pro II" },
-  { "qty": 1, "name": "RØDECaster Video", "category": "Monitors & Video Transmission", "brand": "RØDE", "model": "RØDECaster Video" },
-  { "qty": 1, "name": "Teleprompter", "category": "Monitors & Video Transmission", "notes": "Add brand/model" },
+  { "qty": 1, "name": "RØDECaster Video", "category": "Video & Streaming", "brand": "RØDE", "model": "RØDECaster Video" },
+  { "qty": 1, "name": "Teleprompter", "category": "Accessories", "notes": "Add brand/model" },
   { "qty": 3, "name": "Amaran 200x", "category": "Lighting", "brand": "Amaran", "model": "200x" },
   { "qty": 3, "name": "Amaran P60", "category": "Lighting", "brand": "Amaran", "model": "P60" },
   { "qty": 2, "name": "Nanlite PavoTube 4ft", "category": "Lighting", "brand": "Nanlite", "model": "PavoTube", "notes": "Confirm model (e.g. PavoTube II 30X, 4ft)" },
-  { "qty": 1, "name": "Fog / smoke machine", "category": "Lighting", "notes": "Add brand/model" },
-  { "qty": 3, "name": "Heavy-duty tripod", "category": "Stands, Support & Grip", "notes": "Add brand/model" }
+  { "qty": 1, "name": "Fog / smoke machine", "category": "Accessories", "notes": "Add brand/model" },
+  { "qty": 3, "name": "Heavy-duty tripod", "category": "Stands, Support & Grip", "notes": "Add brand/model" },
+
+  { "batch": 2, "qty": 1, "name": "On-camera monitor", "category": "Accessories", "notes": "Add brand/model" },
+  { "batch": 2, "qty": 1, "name": "Wireless video transmission system", "category": "Accessories", "notes": "Add brand/model" },
+  { "batch": 2, "qty": 1, "name": "Amaran spotlight attachment", "category": "Accessories", "brand": "Amaran", "notes": "Add model" },
+  { "batch": 2, "qty": 6, "name": "XLR cable", "category": "Cables & Adapters" },
+  { "batch": 2, "qty": 5, "name": "Mic stand", "category": "Stands, Support & Grip" },
+  { "batch": 2, "qty": 5, "name": "HDMI cable", "category": "Cables & Adapters", "broken": [3, 4, 5] },
+  { "batch": 2, "qty": 1, "name": "Canon EOS R50", "category": "Cameras", "brand": "Canon", "model": "EOS R50", "notes": "Confirm model: R50 or R5" },
+  { "batch": 2, "qty": 1, "name": "Sony A7S III", "category": "Cameras", "brand": "Sony", "model": "ILCE-7SM3" },
+  { "batch": 2, "qty": 3, "name": "SmallRig V-mount battery", "category": "Power & Batteries", "brand": "SmallRig" },
+  { "batch": 2, "qty": 5, "name": "SD card", "category": "Media & Storage", "notes": "Confirm brand and capacity" },
+  { "batch": 2, "qty": 5, "name": "SSD", "category": "Media & Storage", "notes": "Confirm brand and capacity" },
+  { "batch": 2, "qty": 1, "name": "SanDisk 22TB hard drive (master storage)", "category": "Media & Storage", "brand": "SanDisk", "model": "22TB", "notes": "Master storage. Keep in the studio." }
 ]

@@ -10,8 +10,9 @@ Equipment tracker for **The Content Studio**. Shows where every piece of gear is
   Labels stay the main way to identify gear, because serials vary in format, are often tiny, and cables, stands and sandbags don't have them.
 - **Check out / check in** records who has the item, which shoot it's for, where it's going and when it's due back. Overdue items are shown in red.
 - **Batch scanning**: on the Scan tab, switch to *Check out*, scan all the gear going to a shoot, then confirm once. *Check in* works the same way when it comes back.
+- **Broken gear**: tap *Report broken* on any item. Broken items can't be checked out until someone taps *Mark as fixed*, and the Overview lists everything broken, in repair or missing.
 - **Full history** for every item (added, checked out, returned, moved, repaired…).
-- Categories: Cameras, Lenses, Audio, Lighting, Stands/Support & Grip, Monitors & Video Transmission, Power & Batteries, Media & Storage, Cables & Adapters, Computers & Accessories, Cases & Bags, Other. Edit `CATEGORIES` in `db.js` to change them.
+- Categories: Cameras, Lenses, Audio, Lighting, Stands/Support & Grip, Accessories, Video & Streaming, Power & Batteries, Media & Storage, Cables & Adapters, Computers, Cases & Bags, Other. Edit `CATEGORIES` in `db.js` to change them.
 - **CSV export** (for insurance or a spreadsheet) on the All gear page.
 
 ## Run it
@@ -23,7 +24,7 @@ npm install
 npm start        # http://localhost:3000
 ```
 
-On first start the app loads TCS's gear list from `gear/tcs-starter.json` (27 items, tagged TCS-0001 to TCS-0027). It only does this once, into an empty database.
+On first start the app loads TCS's gear list from `gear/tcs-starter.json` (62 items, tagged TCS-0001 to TCS-0062). It only does this once, into an empty database. When new gear is added to that file under a higher `batch` number, an existing database receives just those new items on its next start, so tags on labels already printed don't change.
 
 Data is stored in `data/inventory.db`. **Back up that file.**
 

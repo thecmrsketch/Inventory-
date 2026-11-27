@@ -149,7 +149,7 @@ async function viewHome() {
     <div class="tiles">
       <a class="tile" href="#/items?status=available"><div class="n">${s.byStatus.available}</div><div class="l">Available</div></a>
       <a class="tile" href="#/items?status=checked_out"><div class="n">${s.byStatus.checked_out}</div><div class="l">Checked out${overdue ? ` · <span class="overdue">${overdue} overdue</span>` : ''}</div></a>
-      <a class="tile ${s.byStatus.repair ? 'warn' : ''}" href="#/items?status=repair"><div class="n">${s.byStatus.repair}</div><div class="l">In repair</div></a>
+      <a class="tile ${s.byStatus.broken + s.byStatus.repair ? 'warn' : ''}" href="#/items?status=broken,repair"><div class="n">${s.byStatus.broken + s.byStatus.repair}</div><div class="l">Broken or in repair</div></a>
       <a class="tile ${s.byStatus.missing ? 'warn' : ''}" href="#/items?status=missing"><div class="n">${s.byStatus.missing}</div><div class="l">Missing</div></a>
     </div>
     <div class="grid two">
@@ -158,24 +158,24 @@ async function viewHome() {
           ${s.out.length ? `<ul class="list">${s.out.map((it) => itemRow(it)).join('')}</ul>`
             : '<div class="empty">Everything is in the studio.</div>'}
         </section>
-        ${s.attention.length ? `<section class="panel"><h2>Needs attention</h2><ul class="list">${s.attention.map((it) => itemRow(it)).join('')}</ul></section>` : ''}
+        ${s.attention.length ? `<section class="panel"><h2>Broken, in repair or missing</h2><ul class="list">${s.attention.map((it) => itemRow(it)).join('')}</ul></section>` : ''}
         <section class="panel"><h2>Categories</h2><div class="cats">
           ${META.categories.map((c) => {
             const x = catMap[c];
             return `<a class="cat" href="#/items?category=${encodeURIComponent(c)}"><b>${h(c)}</b>
-              <span>${x ? `${x.total} items · ${x.available} available${x.out ? ` · ${x.out} out` : ''}` : 'None yet'}</span></a>`;
+              <span>${x ? `${x.total} item${x.total === 1 ? '' : 's'} · ${x.available} available${x.out ? ` · ${x.out} out` : ''}` : 'None yet'}</span></a>`;
           }).join('')}
         </div></section>
       </div>
       <section class="panel"><h2>Recent activity</h2>
-        ${act.length ? `<ul class="timeline">${act.map(activityLine).join('')}</ul>`
+        ${act.length ? `<ul class="timeline">${act.map((e) => activityLine(e)).join('')}</ul>`
           : `<div class="empty">No activity yet.<br><br><a class="btn primary" href="#/add">Add your first item</a></div>`}
       </section>
     </div>`;
 }
 
 const EVENT_LABEL = { added: 'Added', checked_out: 'Checked out', checked_in: 'Checked in', moved: 'Moved',
-  repair: 'Sent to repair', missing: 'Marked missing', retired: 'Retired', available: 'Marked available', edited: 'Edited' };
+  broken: 'Reported broken', repair: 'Sent to repair', missing: 'Marked missing', retired: 'Retired', available: 'Marked available', edited: 'Edited' };
 function activityLine(e, withItem = true) {
   const who = e.person ? ` by ${h(e.person)}` : '';
   const to = e.type === 'checked_out' && e.person ? ` to ${h(e.person)}` : who;
@@ -199,7 +199,7 @@ async function viewItems(params) {
   for (const it of items) (groups[it.category] ||= []).push(it);
 
   $view.innerHTML = `
-    <div class="page-head"><div><h1>${h(category || (status ? META.statuses[status] : 'All gear'))}</h1>
+    <div class="page-head"><div><h1>${h(category || (status ? status.split(',').map((x, i) => { const l = META.statuses[x] || x; return i ? l.toLowerCase() : l; }).join(' or ') : 'All gear'))}</h1>
       <div class="muted">${items.length} item${items.length === 1 ? '' : 's'}</div></div>
       <div class="actions"><a class="btn" href="/api/export.csv">Export CSV</a><a class="btn primary" href="#/add${category ? '?category=' + encodeURIComponent(category) : ''}">+ Add item</a></div></div>
     <div class="filters">
@@ -257,6 +257,7 @@ async function viewItem(id) {
     ['Home location', it.home_location], ['Value', it.value != null ? Number(it.value).toLocaleString() : ''],
     ['Purchased', it.purchase_date], ['Notes', it.notes]].filter(([, v]) => v);
   const out = it.status === 'checked_out';
+  const broken = it.status === 'broken' || it.status === 'repair';
   $view.innerHTML = `
     <div class="grid two">
       <section class="panel">
@@ -272,7 +273,9 @@ async function viewItem(id) {
           ${out && it.due_date ? `<div class="small ${isOverdue(it) ? 'overdue' : 'muted'}">Due back ${h(fmtDay(it.due_date))}${isOverdue(it) ? ' · overdue' : ''}</div>` : ''}</div>
         <div class="actions" style="margin-bottom:16px">
           ${out ? '<button class="btn primary" data-act="in">Check in</button>'
+            : broken ? '<button class="btn primary" data-act="fixed">Mark as fixed</button>'
             : it.status !== 'retired' ? '<button class="btn primary" data-act="out">Check out</button>' : ''}
+          ${!broken && it.status !== 'retired' ? '<button class="btn danger" data-act="broken">Report broken</button>' : ''}
           <button class="btn" data-act="move">Update location</button>
           <a class="btn" href="/labels?ids=${it.id}" target="_blank">Print label</a>
           <a class="btn" href="#/edit/${it.id}">Edit</a>
@@ -296,6 +299,26 @@ async function viewItem(id) {
     if (!v) return;
     rememberName(v);
     try { await api(`/api/items/${it.id}/move`, { method: 'POST', body: v }); toast('Location updated'); route(); }
+    catch (e) { toast(e.message, true); }
+  });
+  on('broken', async () => {
+    const v = await openForm({ title: `Report ${it.tag} as broken`, submit: 'Report broken', danger: true, fields: [
+      { name: 'note', label: 'What’s wrong with it?', type: 'textarea', required: true, placeholder: 'e.g. No signal, connector loose' },
+      { name: 'location', label: 'Where is it now?', value: out ? '' : it.location, placeholder: 'e.g. Repair box in the gear room' },
+      { name: 'person', label: 'Your name', value: store.get('tcs.name') }] });
+    if (!v) return;
+    rememberName(v);
+    try { await api(`/api/items/${it.id}/status`, { method: 'POST', body: { ...v, status: 'broken' } }); toast(`${it.tag} marked broken`); route(); }
+    catch (e) { toast(e.message, true); }
+  });
+  on('fixed', async () => {
+    const v = await openForm({ title: `Mark ${it.tag} as fixed`, submit: 'Mark as fixed', fields: [
+      { name: 'location', label: 'Put back where?', value: it.home_location, placeholder: 'Where it lives now' },
+      { name: 'note', label: 'What was done?', type: 'textarea', placeholder: 'e.g. Replaced cable end' },
+      { name: 'person', label: 'Your name', value: store.get('tcs.name') }] });
+    if (!v) return;
+    rememberName(v);
+    try { await api(`/api/items/${it.id}/status`, { method: 'POST', body: { ...v, status: 'available', note: v.note || 'Fixed' } }); toast(`${it.tag} is available again`); route(); }
     catch (e) { toast(e.message, true); }
   });
   on('status', async () => {

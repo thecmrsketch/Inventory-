@@ -100,6 +100,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
 .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .s-available { color: var(--green); background: var(--green-bg); }
 .s-checked_out { color: var(--blue); background: var(--blue-bg); }
+.s-broken { color: var(--red); background: var(--red-bg); }
 .s-repair { color: var(--amber); background: var(--amber-bg); }
 .s-missing { color: var(--red); background: var(--red-bg); }
 .s-retired { color: var(--grey); background: var(--grey-bg); }
