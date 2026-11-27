@@ -291,9 +291,17 @@ function applyHolders(list) {
     }
   }
 }
+// Corrects a misspelt name everywhere it appears: who has an item now, and the history.
+function renamePeople(map) {
+  for (const [from, to] of Object.entries(map)) {
+    db.prepare('UPDATE items SET holder = ? WHERE holder = ?').run(to, from);
+    db.prepare('UPDATE events SET person = ? WHERE person = ?').run(to, from);
+  }
+}
 const UPGRADES = {
   4: (list) => applyHolders(list),
   5: (list) => applyHolders(list),
+  6: () => renamePeople({ Roderick: 'Rodrick', Kobe: 'Kobby' }),
   2: () => {
     db.exec(`UPDATE items SET category = 'Video & Streaming' WHERE category = 'Monitors & Video Transmission';
              UPDATE items SET category = 'Computers' WHERE category = 'Computers & Accessories';

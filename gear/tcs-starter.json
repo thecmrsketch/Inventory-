@@ -28,5 +28,5 @@
   { "batch": 2, "qty": 1, "name": "SanDisk 22TB hard drive (master storage)", "category": "Media & Storage", "brand": "SanDisk", "model": "22TB", "notes": "Master storage. Keep in the studio." },
 
   { "batch": 3, "qty": 5, "name": "MacBook", "category": "Computers", "brand": "Apple", "notes": "Production laptop. Confirm model, chip and year (e.g. MacBook Pro 14-inch, M3 Pro)",
-    "holders": { "1": "Charles", "2": "Samuel", "3": "Daniel", "4": "Kobe", "5": "Roderick" } }
+    "holders": { "1": "Charles", "2": "Samuel", "3": "Daniel", "4": "Kobby", "5": "Rodrick" } }
 ]
