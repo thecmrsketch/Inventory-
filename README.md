@@ -36,7 +36,7 @@ Data is stored in `data/inventory.db`. **Back up that file.**
 |---|---|
 | `PORT` | Port to listen on (default 3000) |
 | `DB_PATH` | Where the SQLite file lives (default `./data/inventory.db`) |
-| `APP_PASSWORD` | If set, the app asks for a login (user `tcs`, or `APP_USER`) |
+| `APP_PASSWORD` | If set, the app asks for a login. Any username works; only the password is checked |
 | `PUBLIC_URL` | The app's public address, e.g. `https://gear.tcs.studio`. **Set this before printing labels** so the QR links point to the right place |
 | `TAG_PREFIX` | Tag prefix (default `TCS`) |
 
@@ -52,7 +52,7 @@ The repo is ready for Railway (`railway.json` sets the start command and health 
 1. railway.com → **New Project** → **Deploy from GitHub repo** → pick this repo (and the branch with the code, under the service's *Settings → Source*).
 2. **Add a volume** (right-click the service, or ⌘K → "Volume"), mount path `/data`. The app stores its database there automatically. **Without a volume, all data is wiped on every deploy**, and the app shows a red warning until one is attached.
 3. Service **Settings → Networking → Generate Domain**. QR labels use this address automatically.
-4. **Variables** → add `APP_PASSWORD` (whatever the team will log in with).
+4. **Variables** → add `APP_PASSWORD` (whatever the team will log in with). People can type any name as the username.
 5. Redeploy if prompted, then open the domain.
 
 If you later add a custom domain, set `PUBLIC_URL` to it **before** printing labels.

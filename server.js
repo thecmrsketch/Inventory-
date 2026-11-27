@@ -10,13 +10,21 @@ app.use(express.json({ limit: '1mb' }));
 
 app.get('/healthz', (req, res) => res.send('ok'));
 
-// Optional shared password: set APP_PASSWORD (and optionally APP_USER) to require a login.
+// Optional shared password: set APP_PASSWORD to require a login.
+// Only the password is checked; any username works, so people can't get the username wrong.
 if (process.env.APP_PASSWORD) {
-  const user = process.env.APP_USER || 'tcs';
-  const expected = 'Basic ' + Buffer.from(`${user}:${process.env.APP_PASSWORD}`).toString('base64');
+  const crypto = require('node:crypto');
+  const hash = (v) => crypto.createHash('sha256').update(String(v)).digest();
+  const expected = hash(process.env.APP_PASSWORD.trim());
   app.use((req, res, next) => {
-    if (req.headers.authorization === expected) return next();
-    res.set('WWW-Authenticate', 'Basic realm="TCS Inventory"').status(401).send('Login required');
+    const m = /^Basic\s+(.+)$/i.exec(req.headers.authorization || '');
+    if (m) {
+      const decoded = Buffer.from(m[1], 'base64').toString('utf8');
+      const password = decoded.slice(decoded.indexOf(':') + 1).trim();
+      if (crypto.timingSafeEqual(hash(password), expected)) return next();
+    }
+    res.set('WWW-Authenticate', 'Basic realm="TCS Inventory (any name, team password)"').status(401)
+      .send('Login required. Use any name and the team password.');
   });
 }
 
