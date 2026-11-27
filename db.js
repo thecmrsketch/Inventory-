@@ -1,0 +1,244 @@
+// SQLite storage using Node's built-in driver (Node 22.5+), so there is nothing native to compile.
+const { DatabaseSync } = require('node:sqlite');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'inventory.db');
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+
+const db = new DatabaseSync(DB_PATH);
+db.exec(`
+  PRAGMA journal_mode = WAL;
+  PRAGMA foreign_keys = ON;
+
+  CREATE TABLE IF NOT EXISTS items (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    tag           TEXT UNIQUE,
+    name          TEXT NOT NULL,
+    category      TEXT NOT NULL,
+    brand         TEXT DEFAULT '',
+    model         TEXT DEFAULT '',
+    serial        TEXT DEFAULT '',
+    home_location TEXT DEFAULT '',
+    location      TEXT DEFAULT '',
+    status        TEXT NOT NULL DEFAULT 'available',
+    holder        TEXT DEFAULT '',
+    project       TEXT DEFAULT '',
+    due_date      TEXT DEFAULT '',
+    value         REAL,
+    purchase_date TEXT DEFAULT '',
+    notes         TEXT DEFAULT '',
+    created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_items_serial ON items(serial);
+  CREATE INDEX IF NOT EXISTS idx_items_category ON items(category);
+
+  CREATE TABLE IF NOT EXISTS events (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    item_id    INTEGER NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    type       TEXT NOT NULL,
+    person     TEXT DEFAULT '',
+    project    TEXT DEFAULT '',
+    location   TEXT DEFAULT '',
+    note       TEXT DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_events_item ON events(item_id, created_at);
+`);
+
+const CATEGORIES = [
+  'Cameras',
+  'Lenses',
+  'Audio',
+  'Lighting',
+  'Stands, Support & Grip',
+  'Monitors & Video Transmission',
+  'Power & Batteries',
+  'Media & Storage',
+  'Cables & Adapters',
+  'Computers & Accessories',
+  'Cases & Bags',
+  'Other',
+];
+
+const STATUSES = {
+  available: 'Available',
+  checked_out: 'Checked out',
+  repair: 'In repair',
+  missing: 'Missing',
+  retired: 'Retired',
+};
+
+const TAG_PREFIX = process.env.TAG_PREFIX || 'TCS';
+const makeTag = (id) => `${TAG_PREFIX}-${String(id).padStart(4, '0')}`;
+
+const EDITABLE = ['name', 'category', 'brand', 'model', 'serial', 'home_location', 'location',
+  'value', 'purchase_date', 'notes', 'tag'];
+
+function clean(v) {
+  return typeof v === 'string' ? v.trim() : v;
+}
+
+function logEvent(itemId, type, { person = '', project = '', location = '', note = '' } = {}) {
+  db.prepare(`INSERT INTO events (item_id, type, person, project, location, note) VALUES (?, ?, ?, ?, ?, ?)`)
+    .run(itemId, type, clean(person) || '', clean(project) || '', clean(location) || '', clean(note) || '');
+}
+
+function getItem(id) {
+  return db.prepare('SELECT * FROM items WHERE id = ?').get(id);
+}
+
+// Accepts an asset tag, a scanned label URL (…/i/TCS-0001), or a manufacturer serial number.
+function lookup(code) {
+  let c = String(code || '').trim();
+  const m = c.match(/\/i\/([^/?#\s]+)\s*$/);
+  if (m) c = decodeURIComponent(m[1]);
+  if (!c) return [];
+  const byTag = db.prepare('SELECT * FROM items WHERE tag = ? COLLATE NOCASE').get(c);
+  if (byTag) return [byTag];
+  return db.prepare('SELECT * FROM items WHERE serial <> \'\' AND serial = ? COLLATE NOCASE').all(c);
+}
+
+function listItems({ q, category, status } = {}) {
+  const where = [];
+  const args = [];
+  if (category) { where.push('category = ?'); args.push(category); }
+  if (status) { where.push('status = ?'); args.push(status); }
+  else { where.push("status <> 'retired'"); }
+  if (q) {
+    where.push(`(name LIKE ? OR tag LIKE ? OR brand LIKE ? OR model LIKE ? OR serial LIKE ?
+                 OR holder LIKE ? OR project LIKE ? OR location LIKE ?)`);
+    const like = `%${q}%`;
+    args.push(like, like, like, like, like, like, like, like);
+  }
+  const sql = `SELECT * FROM items ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+               ORDER BY category, name COLLATE NOCASE, tag`;
+  return db.prepare(sql).all(...args);
+}
+
+function createItem(data) {
+  const name = clean(data.name);
+  if (!name) throw httpError(400, 'Name is required');
+  const category = CATEGORIES.includes(data.category) ? data.category : 'Other';
+  const home = clean(data.home_location) || '';
+  const value = data.value === '' || data.value == null ? null : Number(data.value);
+  const tag = clean(data.tag) || null;
+  if (tag && db.prepare('SELECT 1 FROM items WHERE tag = ? COLLATE NOCASE').get(tag)) {
+    throw httpError(409, `Tag ${tag} is already in use`);
+  }
+  const r = db.prepare(`INSERT INTO items (tag, name, category, brand, model, serial, home_location, location,
+                         value, purchase_date, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(tag, name, category, clean(data.brand) || '', clean(data.model) || '', clean(data.serial) || '',
+      home, clean(data.location) || home, Number.isFinite(value) ? value : null,
+      clean(data.purchase_date) || '', clean(data.notes) || '');
+  const id = Number(r.lastInsertRowid);
+  if (!tag) db.prepare('UPDATE items SET tag = ? WHERE id = ?').run(makeTag(id), id);
+  logEvent(id, 'added', { location: clean(data.location) || home, note: 'Added to inventory' });
+  return getItem(id);
+}
+
+function updateItem(id, data) {
+  const item = getItem(id);
+  if (!item) throw httpError(404, 'Item not found');
+  const sets = [];
+  const args = [];
+  for (const k of EDITABLE) {
+    if (!(k in data)) continue;
+    let v = clean(data[k]);
+    if (k === 'category' && !CATEGORIES.includes(v)) v = 'Other';
+    if (k === 'value') v = v === '' || v == null ? null : Number(v);
+    if (k === 'tag') {
+      if (!v) continue;
+      const clash = db.prepare('SELECT id FROM items WHERE tag = ? COLLATE NOCASE AND id <> ?').get(v, id);
+      if (clash) throw httpError(409, `Tag ${v} is already in use`);
+    }
+    if (k === 'name' && !v) throw httpError(400, 'Name is required');
+    sets.push(`${k} = ?`);
+    args.push(v ?? '');
+  }
+  if (sets.length) {
+    db.prepare(`UPDATE items SET ${sets.join(', ')}, updated_at = datetime('now') WHERE id = ?`).run(...args, id);
+    logEvent(id, 'edited', { note: 'Details updated' });
+  }
+  return getItem(id);
+}
+
+function checkOut(id, { person, project, location, due_date, note }) {
+  const item = getItem(id);
+  if (!item) throw httpError(404, 'Item not found');
+  if (!clean(person)) throw httpError(400, 'Who is taking it?');
+  if (item.status === 'retired') throw httpError(400, `${item.tag} is retired`);
+  db.prepare(`UPDATE items SET status = 'checked_out', holder = ?, project = ?, location = ?, due_date = ?,
+              updated_at = datetime('now') WHERE id = ?`)
+    .run(clean(person), clean(project) || '', clean(location) || '', clean(due_date) || '', id);
+  logEvent(id, 'checked_out', { person, project, location, note: [note, due_date && `Due back ${due_date}`].filter(Boolean).join(' · ') });
+  return getItem(id);
+}
+
+function checkIn(id, { person, location, note }) {
+  const item = getItem(id);
+  if (!item) throw httpError(404, 'Item not found');
+  const loc = clean(location) || item.home_location || '';
+  db.prepare(`UPDATE items SET status = 'available', holder = '', project = '', due_date = '', location = ?,
+              updated_at = datetime('now') WHERE id = ?`).run(loc, id);
+  logEvent(id, 'checked_in', { person, location: loc, note });
+  return getItem(id);
+}
+
+function setStatus(id, { status, note, location, person }) {
+  const item = getItem(id);
+  if (!item) throw httpError(404, 'Item not found');
+  if (!STATUSES[status]) throw httpError(400, 'Unknown status');
+  if (status === 'checked_out') throw httpError(400, 'Use check out instead');
+  const loc = clean(location) || (status === 'available' ? item.home_location : item.location) || '';
+  db.prepare(`UPDATE items SET status = ?, location = ?, holder = '', project = '', due_date = '',
+              updated_at = datetime('now') WHERE id = ?`).run(status, loc, id);
+  logEvent(id, status, { person, location: loc, note });
+  return getItem(id);
+}
+
+function moveItem(id, { location, person, note }) {
+  const item = getItem(id);
+  if (!item) throw httpError(404, 'Item not found');
+  if (!clean(location)) throw httpError(400, 'Where is it now?');
+  db.prepare(`UPDATE items SET location = ?, updated_at = datetime('now') WHERE id = ?`).run(clean(location), id);
+  logEvent(id, 'moved', { person, location, note });
+  return getItem(id);
+}
+
+function deleteItem(id) {
+  db.prepare('DELETE FROM items WHERE id = ?').run(id);
+}
+
+function history(id) {
+  return db.prepare('SELECT * FROM events WHERE item_id = ? ORDER BY created_at DESC, id DESC').all(id);
+}
+
+function recentActivity(limit = 30) {
+  return db.prepare(`SELECT e.*, i.tag, i.name FROM events e JOIN items i ON i.id = e.item_id
+                     WHERE e.type <> 'edited' ORDER BY e.created_at DESC, e.id DESC LIMIT ?`).all(limit);
+}
+
+function stats() {
+  const byStatus = Object.fromEntries(Object.keys(STATUSES).map((s) => [s, 0]));
+  for (const r of db.prepare('SELECT status, COUNT(*) n FROM items GROUP BY status').all()) byStatus[r.status] = r.n;
+  const byCategory = db.prepare(`SELECT category, COUNT(*) total,
+      SUM(status = 'available') available, SUM(status = 'checked_out') out
+      FROM items WHERE status <> 'retired' GROUP BY category`).all();
+  const out = db.prepare(`SELECT * FROM items WHERE status = 'checked_out'
+      ORDER BY (due_date = ''), due_date, holder COLLATE NOCASE`).all();
+  const attention = db.prepare(`SELECT * FROM items WHERE status IN ('repair', 'missing') ORDER BY status, name`).all();
+  return { byStatus, byCategory, out, attention };
+}
+
+function httpError(status, message) {
+  const e = new Error(message);
+  e.status = status;
+  return e;
+}
+
+module.exports = {
+  db, CATEGORIES, STATUSES, lookup, listItems, getItem, createItem, updateItem, checkOut, checkIn,
+  setStatus, moveItem, deleteItem, history, recentActivity, stats, httpError,
+};
