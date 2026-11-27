@@ -84,7 +84,7 @@ function loginPage({ next = '/', name = '', error = '' } = {}) {
     <p class="signin-sub">Every camera, light and cable, and where it is right now.</p>
     ${error ? `<p class="signin-err" role="alert">${e(error)}</p>` : ''}
     <div class="form-group">
-      <div class="frow"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="So we know who checked things out" value="${e(name)}"></div>
+      <div class="frow"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" value="${e(name)}"></div>
       <div class="frow"><label for="password">Team password</label><input id="password" name="password" type="password" autocomplete="current-password" required ${error ? 'autofocus' : ''}></div>
     </div>
     <input type="hidden" name="next" value="${e(next)}">
