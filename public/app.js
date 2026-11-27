@@ -529,6 +529,10 @@ async function route() {
 
 (async () => {
   try { META = await api('/api/meta'); } catch (e) { toast(e.message, true); }
+  if (META.ephemeral) {
+    document.querySelector('.top').insertAdjacentHTML('afterend', `<div style="background:var(--red);color:#fff;padding:10px 16px;font-size:14px">
+      <b>Data isn't being saved permanently.</b> Attach a Railway volume to this service before adding real gear, or everything is wiped on the next deploy.</div>`);
+  }
   window.addEventListener('hashchange', route);
   route();
 })();

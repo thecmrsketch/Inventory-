@@ -8,6 +8,8 @@ const PORT = Number(process.env.PORT) || 3000;
 app.set('trust proxy', true);
 app.use(express.json({ limit: '1mb' }));
 
+app.get('/healthz', (req, res) => res.send('ok'));
+
 // Optional shared password: set APP_PASSWORD (and optionally APP_USER) to require a login.
 if (process.env.APP_PASSWORD) {
   const user = process.env.APP_USER || 'tcs';
@@ -18,13 +20,15 @@ if (process.env.APP_PASSWORD) {
   });
 }
 
-const publicBase = (req) => (process.env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+const fixedBase = process.env.PUBLIC_URL
+  || (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : '');
+const publicBase = (req) => (fixedBase || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
 const labelUrl = (req, tag) => `${publicBase(req)}/i/${encodeURIComponent(tag)}`;
 const wrap = (fn) => (req, res, next) => { try { res.json(fn(req, res)); } catch (e) { next(e); } };
 const idParam = (req) => Number(req.params.id);
 
 // ---- API ----
-app.get('/api/meta', wrap(() => ({ categories: inv.CATEGORIES, statuses: inv.STATUSES })));
+app.get('/api/meta', wrap(() => ({ categories: inv.CATEGORIES, statuses: inv.STATUSES, ephemeral: inv.EPHEMERAL })));
 app.get('/api/stats', wrap(() => inv.stats()));
 app.get('/api/activity', wrap((req) => inv.recentActivity(Math.min(Number(req.query.limit) || 40, 200))));
 app.get('/api/items', wrap((req) => inv.listItems(req.query)));
@@ -114,4 +118,4 @@ app.use((err, req, res, _next) => {
   res.status(status).json({ error: err.message || 'Something went wrong' });
 });
 
-app.listen(PORT, () => console.log(`TCS Inventory running on http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`TCS Inventory running on port ${PORT} (data: ${inv.DB_PATH})`));

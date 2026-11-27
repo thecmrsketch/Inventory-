@@ -3,7 +3,13 @@ const { DatabaseSync } = require('node:sqlite');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'inventory.db');
+// On Railway, a mounted volume sets RAILWAY_VOLUME_MOUNT_PATH; keep the database there so it survives redeploys.
+const DB_PATH = process.env.DB_PATH
+  || (process.env.RAILWAY_VOLUME_MOUNT_PATH && path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, 'inventory.db'))
+  || path.join(__dirname, 'data', 'inventory.db');
+// True when running on Railway with no volume: data would be wiped on the next deploy.
+const EPHEMERAL = Boolean(process.env.RAILWAY_ENVIRONMENT && !process.env.RAILWAY_VOLUME_MOUNT_PATH && !process.env.DB_PATH);
+if (EPHEMERAL) console.warn('WARNING: no Railway volume attached. Inventory data will be lost on the next deploy.');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 const db = new DatabaseSync(DB_PATH);
@@ -239,6 +245,6 @@ function httpError(status, message) {
 }
 
 module.exports = {
-  db, CATEGORIES, STATUSES, lookup, listItems, getItem, createItem, updateItem, checkOut, checkIn,
+  db, DB_PATH, EPHEMERAL, CATEGORIES, STATUSES, lookup, listItems, getItem, createItem, updateItem, checkOut, checkIn,
   setStatus, moveItem, deleteItem, history, recentActivity, stats, httpError,
 };

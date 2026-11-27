@@ -10,7 +10,7 @@
     "seed": "node --no-warnings seed.js"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": "22.x"
   },
   "license": "UNLICENSED",
   "private": true,

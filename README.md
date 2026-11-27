@@ -41,7 +41,15 @@ Data is stored in `data/inventory.db`. **Back up that file.**
 Select items on **All gear** → **Print labels**, or use **Print label** on a single item. Choose Small (38×19mm, for cables and batteries), Medium (63×30mm) or Large (90×45mm, for cases and stands).
 Print on adhesive label paper. For gear that gets handled a lot, use laminated or vinyl labels, or a label printer (Brother P-touch / Dymo) set to the same size.
 
-## Deploying
+## Deploying on Railway
 
-The phone camera scanner needs **HTTPS**, so host it somewhere that provides it. Any Node host with a **persistent disk** for the SQLite file works, e.g. Railway, Render (with a disk), Fly.io (with a volume) or a small VPS.
-Set `PUBLIC_URL` and `APP_PASSWORD` there.
+The repo is ready for Railway (`railway.json` sets the start command and health check).
+
+1. railway.com → **New Project** → **Deploy from GitHub repo** → pick this repo (and the branch with the code, under the service's *Settings → Source*).
+2. **Add a volume** (right-click the service, or ⌘K → "Volume"), mount path `/data`. The app stores its database there automatically. **Without a volume, all data is wiped on every deploy**, and the app shows a red warning until one is attached.
+3. Service **Settings → Networking → Generate Domain**. QR labels use this address automatically.
+4. **Variables** → add `APP_PASSWORD` (whatever the team will log in with).
+5. Redeploy if prompted, then open the domain.
+
+If you later add a custom domain, set `PUBLIC_URL` to it **before** printing labels.
+Other hosts work too: any Node 22 host with HTTPS and a persistent disk (set `DB_PATH` to a file on that disk).
