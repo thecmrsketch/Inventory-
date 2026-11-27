@@ -10,22 +10,95 @@ app.use(express.json({ limit: '1mb' }));
 
 app.get('/healthz', (req, res) => res.send('ok'));
 
-// Optional shared password: set APP_PASSWORD to require a login.
-// Only the password is checked; any username works, so people can't get the username wrong.
+// Optional shared password: set APP_PASSWORD to require sign-in.
+// People sign in once on a branded page (/login) and stay signed in on that device for a year.
+// Changing APP_PASSWORD signs everyone out.
 if (process.env.APP_PASSWORD) {
   const crypto = require('node:crypto');
+  const secret = process.env.APP_PASSWORD.trim();
   const hash = (v) => crypto.createHash('sha256').update(String(v)).digest();
-  const expected = hash(process.env.APP_PASSWORD.trim());
-  app.use((req, res, next) => {
-    const m = /^Basic\s+(.+)$/i.exec(req.headers.authorization || '');
-    if (m) {
-      const decoded = Buffer.from(m[1], 'base64').toString('utf8');
-      const password = decoded.slice(decoded.indexOf(':') + 1).trim();
-      if (crypto.timingSafeEqual(hash(password), expected)) return next();
-    }
-    res.set('WWW-Authenticate', 'Basic realm="TCS Inventory (any name, team password)"').status(401)
-      .send('Login required. Use any name and the team password.');
+  const token = crypto.createHmac('sha256', secret).update('tcs-session-v1').digest('base64url');
+  const COOKIE = 'tcs_session';
+  const PUBLIC = /^\/(login|logout|healthz|styles\.css|icon\.svg|manifest\.webmanifest|brand\/)/;
+  const failures = new Map(); // ip -> [timestamps], slows down password guessing
+
+  const signedIn = (req) => {
+    const c = (req.headers.cookie || '').split(/;\s*/).find((x) => x.startsWith(COOKIE + '='));
+    const v = c ? c.slice(COOKIE.length + 1) : '';
+    return v.length === token.length && crypto.timingSafeEqual(Buffer.from(v), Buffer.from(token));
+  };
+  const safeNext = (n) => (typeof n === 'string' && /^\/(?!\/)/.test(n) ? n : '/');
+
+  app.get('/login', (req, res) => {
+    if (signedIn(req)) return res.redirect(safeNext(req.query.next));
+    res.send(loginPage({ next: safeNext(req.query.next) }));
   });
+  app.post('/login', express.urlencoded({ extended: false }), (req, res) => {
+    const ip = req.ip;
+    const now = Date.now();
+    const recent = (failures.get(ip) || []).filter((t) => now - t < 15 * 60 * 1000);
+    const next = safeNext(req.body.next);
+    if (recent.length >= 10) {
+      return res.status(429).send(loginPage({ next, error: 'Too many attempts. Wait 15 minutes and try again.' }));
+    }
+    const ok = crypto.timingSafeEqual(hash(String(req.body.password || '').trim()), hash(secret));
+    if (!ok) {
+      recent.push(now);
+      failures.set(ip, recent);
+      return res.status(401).send(loginPage({ next, name: req.body.name, error: 'That password isn’t right. Check with the team and try again.' }));
+    }
+    failures.delete(ip);
+    res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: req.secure, maxAge: 365 * 24 * 3600 * 1000, path: '/' });
+    res.redirect(next);
+  });
+  app.get('/logout', (req, res) => {
+    res.clearCookie(COOKIE, { path: '/' });
+    res.redirect('/login');
+  });
+  app.use((req, res, next) => {
+    if (PUBLIC.test(req.path) || signedIn(req)) return next();
+    if (req.method === 'GET' && !req.path.startsWith('/api/') && req.accepts('html')) {
+      return res.redirect('/login?next=' + encodeURIComponent(req.originalUrl));
+    }
+    res.status(401).json({ error: 'You’ve been signed out. Sign in again.', signin: true });
+  });
+}
+
+function loginPage({ next = '/', name = '', error = '' } = {}) {
+  const e = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Sign in · TCS Inventory</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css"></head>
+<body class="signin">
+<main class="signin-wrap">
+  <form class="signin-card" method="post" action="/login" id="f">
+    <picture><source srcset="/brand/logo-white.png" media="(prefers-color-scheme: dark)">
+      <img class="signin-logo" src="/brand/logo-black.png" alt="The Content Studio"></picture>
+    <h1>Inventory</h1>
+    <p class="signin-sub">Every camera, light and cable, and where it is right now.</p>
+    ${error ? `<p class="signin-err" role="alert">${e(error)}</p>` : ''}
+    <div class="form-group">
+      <div class="frow"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="So we know who checked things out" value="${e(name)}"></div>
+      <div class="frow"><label for="password">Team password</label><input id="password" name="password" type="password" autocomplete="current-password" required ${error ? 'autofocus' : ''}></div>
+    </div>
+    <input type="hidden" name="next" value="${e(next)}">
+    <button class="btn fill block" type="submit">Sign In</button>
+    <p class="signin-foot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> The Content Studio</p>
+  </form>
+</main>
+<script>
+  try { var n = localStorage.getItem('tcs.name'); var el = document.getElementById('name'); if (n && !el.value) el.value = n; if (el.value) document.getElementById('password').focus(); } catch (e) {}
+  document.getElementById('f').addEventListener('submit', function () {
+    try { var v = document.getElementById('name').value.trim(); if (v) localStorage.setItem('tcs.name', v); } catch (e) {}
+  });
+</script>
+</body></html>`;
 }
 
 const fixedBase = process.env.PUBLIC_URL
@@ -36,7 +109,7 @@ const wrap = (fn) => (req, res, next) => { try { res.json(fn(req, res)); } catch
 const idParam = (req) => Number(req.params.id);
 
 // ---- API ----
-app.get('/api/meta', wrap(() => ({ categories: inv.CATEGORIES, statuses: inv.STATUSES, ephemeral: inv.EPHEMERAL })));
+app.get('/api/meta', wrap(() => ({ categories: inv.CATEGORIES, statuses: inv.STATUSES, ephemeral: inv.EPHEMERAL, signin: Boolean(process.env.APP_PASSWORD) })));
 app.get('/api/stats', wrap(() => inv.stats()));
 app.get('/api/activity', wrap((req) => inv.recentActivity(Math.min(Number(req.query.limit) || 40, 200))));
 app.get('/api/items', wrap((req) => inv.listItems(req.query)));

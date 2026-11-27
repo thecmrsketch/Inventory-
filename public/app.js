@@ -22,6 +22,7 @@ async function api(path, opts = {}) {
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && data.signin) { location.href = '/login?next=' + encodeURIComponent('/' + location.hash); }
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
@@ -77,7 +78,7 @@ const CAT_LOOK = {
   Computers: ['laptop', 'blue'], 'Cases & Bags': ['case', 'brown'], Other: ['dots', 'grey'],
 };
 const catLook = (c) => CAT_LOOK[c] || ['dots', 'grey'];
-const tileIcon = (name, color, extra = '') => `<span class="tile-ic ${extra}" style="background:var(--${color})">${icon(name)}</span>`;
+const tileIcon = (name, color, extra = '') => `<span class="tile-ic ${extra}" style="background-color:var(--${color})">${icon(name)}</span>`;
 const catTile = (c, extra) => { const [i, col] = catLook(c); return tileIcon(i, col, extra); };
 function photoUrl(it) { return `/photos/${it.id}.jpg?v=${encodeURIComponent(it.photo_v)}`; }
 const thumb = (it) => (it.photo_v ? `<img class="thumb" src="${photoUrl(it)}" alt="" loading="lazy">` : catTile(it.category, 'thumb'));
@@ -226,6 +227,7 @@ async function shrinkPhoto(file, max = 1200) {
 async function uploadPhoto(id, blob) {
   const res = await fetch(`/api/items/${id}/photo`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && data.signin) { location.href = '/login?next=' + encodeURIComponent('/' + location.hash); }
   if (!res.ok) throw new Error(data.error || 'Photo upload failed');
   return data;
 }
@@ -253,16 +255,30 @@ async function viewHome() {
   const total = Object.entries(s.byStatus).filter(([k]) => k !== 'retired').reduce((a, [, n]) => a + n, 0);
   const overdue = s.out.filter(isOverdue).length;
   const catMap = Object.fromEntries(s.byCategory.map((c) => [c.category, c]));
-  const card = (href, ic, color, n, label) => `<a class="sum" href="${href}"><span class="ic" style="background:var(--${color})">${icon(ic)}</span>
-      <span class="n">${n}</span><span class="l">${label}</span></a>`;
+  const hr = new Date().getHours();
+  const greet = hr < 5 ? 'Working late' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  const first = store.get('tcs.name').split(' ')[0];
+  const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+  const fixing = s.byStatus.broken + s.byStatus.repair;
+  const pct = total ? Math.round((s.byStatus.available / total) * 100) : 0;
+  const segs = [['available', s.byStatus.available, 'green', 'Available', '#/items?status=available'],
+    ['checked_out', s.byStatus.checked_out, 'blue', overdue ? `Out · <span class="od">${overdue} late</span>` : 'Out', '#/items?status=checked_out'],
+    ['fixing', fixing, 'yellow', 'Broken', '#/items?status=broken,repair'],
+    ['missing', s.byStatus.missing, 'red', 'Missing', '#/items?status=missing']];
   $view.innerHTML = `
-    ${pageHead('Overview', `${plural(total, 'item')} in the TCS kit`, `<a class="btn fill sm" href="#/scan">${icon('scan')} Scan</a>`)}
-    <div class="summary">
-      ${card('#/items?status=available', 'check', 'green', s.byStatus.available, 'Available')}
-      ${card('#/items?status=checked_out', 'out', 'blue', s.byStatus.checked_out, `Checked out${overdue ? ` · <span class="od">${overdue} late</span>` : ''}`)}
-      ${card('#/items?status=broken,repair', 'wrench', 'yellow', s.byStatus.broken + s.byStatus.repair, 'Broken')}
-      ${card('#/items?status=missing', 'question', 'red', s.byStatus.missing, 'Missing')}
-    </div>
+    <div class="page-head greet"><div class="t"><div class="eyebrow">${h(today)}</div>
+      <h1>${greet}${first ? `, ${h(first)}` : ''}</h1></div>
+      <div class="head-actions"><a class="btn fill sm" href="#/scan">${icon('scan')} Scan</a></div></div>
+    <section class="kit">
+      <div class="kit-top">
+        <div><div class="kit-n">${pct}<span>%</span></div><div class="kit-l">of the kit is in the studio</div></div>
+        <a class="kit-total" href="#/items">${plural(total, 'item')} ${chev()}</a>
+      </div>
+      <div class="meter" role="img" aria-label="${s.byStatus.available} available, ${s.byStatus.checked_out} checked out, ${fixing} broken, ${s.byStatus.missing} missing">
+        ${segs.filter(([, n]) => n).map(([k, n, c]) => `<i style="flex-grow:${n};background-color:var(--${c})"></i>`).join('')}
+      </div>
+      <div class="kstats">${segs.map(([k, n, c, label, href]) => `<a class="kstat" href="${href}"><span class="kn"><i style="background-color:var(--${c})"></i>${n}</span><span class="kl">${label}</span></a>`).join('')}</div>
+    </section>
     <div class="cols two">
       <div class="stack">
         <section>${sectionHead('Out right now', s.out.length ? '<a href="#/items?status=checked_out">See all</a>' : '')}
@@ -285,7 +301,8 @@ async function viewHome() {
         <div class="group act">${act.length ? `<ul class="has-icon">${act.map((e) => activityLine(e)).join('')}</ul>`
           : `<div class="empty"><b>No activity yet</b><a class="btn fill sm" href="#/add" style="margin-top:12px">Add your first item</a></div>`}</div>
       </section>
-    </div>`;
+    </div>
+    ${META.signin ? `<div class="signout">${first ? `Signed in as ${h(store.get('tcs.name'))} · ` : ''}<a href="/logout">Sign out</a></div>` : ''}`;
 }
 
 function activityLine(e, withItem = true) {
@@ -708,6 +725,10 @@ async function route() {
   if (section !== 'items') selectMode = false;
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active',
     a.dataset.nav === section || ((section === 'item' || section === 'edit') && a.dataset.nav === 'items')));
+  const skel = setTimeout(() => {
+    $view.innerHTML = `<div class="skeleton" aria-hidden="true"><div class="sk sk-title"></div><div class="sk sk-sub"></div>
+      <div class="sk sk-card"></div><div class="sk sk-card short"></div></div>`;
+  }, 150);
   try {
     if (section === 'home') await viewHome();
     else if (section === 'items') await viewItems(params);
@@ -720,6 +741,7 @@ async function route() {
     $view.innerHTML = `${pageHead('Something went wrong')}<div class="group"><div class="empty"><b>${h(e.message)}</b>
       <a class="btn sm" style="margin-top:12px" href="#/">Back to Overview</a></div></div>`;
   }
+  clearTimeout(skel);
   if (section !== 'items') window.scrollTo(0, 0);
 }
 
