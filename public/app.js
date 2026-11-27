@@ -115,7 +115,9 @@ function itemRow(it, { select = false } = {}) {
   const due = it.status === 'checked_out' && it.due_date
     ? ` · <span class="${isOverdue(it) ? 'overdue' : ''}">${isOverdue(it) ? 'overdue since' : 'due'} ${h(fmtDay(it.due_date))}</span>` : '';
   const body = `${thumb(it)}<span class="txt"><span class="title" style="display:block">${h(it.name)}</span>
-      <span class="subt" style="display:block"><span class="mono">${h(it.tag)}</span> · ${whereText(it)}${due}</span></span>
+      <span class="subt" style="display:block">${it.status === 'checked_out'
+        ? `<span class="who">With ${h(it.holder)}</span> · <span class="mono">${h(it.tag)}</span>${it.project ? ` · ${h(it.project)}` : ''}`
+        : `<span class="mono">${h(it.tag)}</span> · ${whereText(it)}`}${due}</span></span>
       ${it.status !== 'available' ? pill(it.status) : ''}`;
   if (select) {
     return `<li><label class="row item-row sel"><input type="checkbox" class="check" data-id="${it.id}">${body}</label></li>`;

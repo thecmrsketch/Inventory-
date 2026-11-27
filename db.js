@@ -293,6 +293,7 @@ function applyHolders(list) {
 }
 const UPGRADES = {
   4: (list) => applyHolders(list),
+  5: (list) => applyHolders(list),
   2: () => {
     db.exec(`UPDATE items SET category = 'Video & Streaming' WHERE category = 'Monitors & Video Transmission';
              UPDATE items SET category = 'Computers' WHERE category = 'Computers & Accessories';

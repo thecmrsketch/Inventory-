@@ -341,3 +341,6 @@ img.thumb { object-fit: contain; background: #fff; padding: 3px; box-shadow: ins
 
 /* yellow tiles need a dark glyph to stay legible */
 [style*="--yellow"] { color: #1c1c1e !important; }
+
+.subt .who { color: var(--blue); font-weight: 600; }
+@media (max-width: 560px) { .item-row .pill.s-checked_out { display: none; } }
