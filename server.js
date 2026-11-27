@@ -73,14 +73,14 @@ function loginPage({ next = '/', name = '', error = '' } = {}) {
 <title>Sign in · TCS Inventory</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Michroma&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css"></head>
 <body class="signin">
 <main class="signin-wrap">
   <form class="signin-card" method="post" action="/login" id="f">
     <picture><source srcset="/brand/logo-white.png" media="(prefers-color-scheme: dark)">
       <img class="signin-logo" src="/brand/logo-black.png" alt="The Content Studio"></picture>
-    <h1>Inventory</h1>
+    <h1 class="signin-title">Inventory</h1>
     <p class="signin-sub">Every camera, light and cable, and where it is right now.</p>
     ${error ? `<p class="signin-err" role="alert">${e(error)}</p>` : ''}
     <div class="form-group">
