@@ -281,7 +281,18 @@ function stats() {
 // TCS's own gear list lives in gear/tcs-starter.json. An empty database gets the whole list on first start.
 // A database that already had an earlier version of the list gets only the newer additions ("batch"),
 // plus the category changes below, so labels already printed keep their tags.
+const ASSIGNED = 'Production laptop';
+// Checks items out to the people listed under "holders" in the gear list, if they're still sitting in the studio.
+function applyHolders(list) {
+  for (const { qty = 1, name, holders = {} } of list) {
+    for (const [i, person] of Object.entries(holders)) {
+      const it = db.prepare('SELECT * FROM items WHERE name = ?').get(qty > 1 ? `${name} #${i}` : name);
+      if (it && it.status === 'available') checkOut(it.id, { person, project: ASSIGNED, note: 'Assigned for production' });
+    }
+  }
+}
 const UPGRADES = {
+  4: (list) => applyHolders(list),
   2: () => {
     db.exec(`UPDATE items SET category = 'Video & Streaming' WHERE category = 'Monitors & Video Transmission';
              UPDATE items SET category = 'Computers' WHERE category = 'Computers & Accessories';
@@ -293,10 +304,11 @@ const setSetting = (k, v) => db.prepare('INSERT OR REPLACE INTO settings (key, v
 
 function addFromList(entries) {
   let n = 0;
-  for (const { qty = 1, name, broken = [], batch, ...rest } of entries) {
+  for (const { qty = 1, name, broken = [], holders = {}, batch, ...rest } of entries) {
     for (let i = 1; i <= qty; i++) {
       const it = createItem({ ...rest, name: qty > 1 ? `${name} #${i}` : name });
       if (broken.includes(i)) setStatus(it.id, { status: 'broken', note: 'Not working' });
+      if (holders[i]) checkOut(it.id, { person: holders[i], project: ASSIGNED, note: 'Assigned for production' });
       n++;
     }
   }
@@ -305,7 +317,7 @@ function addFromList(entries) {
 
 function loadStarterList() {
   const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'gear', 'tcs-starter.json'), 'utf8'));
-  const latest = Math.max(...list.map((e) => e.batch || 1));
+  const latest = Math.max(...list.map((e) => e.batch || 1), ...Object.keys(UPGRADES).map(Number));
   const started = setting('starter_loaded');
   const count = db.prepare('SELECT COUNT(*) n FROM items').get().n;
   let n = 0;
@@ -316,7 +328,7 @@ function loadStarterList() {
       setSetting('starter_loaded', new Date().toISOString());
     } else if (started) {
       for (let b = Number(setting('starter_batch') || 1) + 1; b <= latest; b++) {
-        if (UPGRADES[b]) UPGRADES[b]();
+        if (UPGRADES[b]) UPGRADES[b](list);
         n += addFromList(list.filter((e) => e.batch === b));
       }
     }
