@@ -20,9 +20,10 @@ Requires Node.js 22.5 or newer (uses the built-in SQLite driver).
 
 ```bash
 npm install
-npm run seed     # optional: adds example gear to try things out
 npm start        # http://localhost:3000
 ```
+
+On first start the app loads TCS's gear list from `gear/tcs-starter.json` (27 items, tagged TCS-0001 to TCS-0027). It only does this once, into an empty database.
 
 Data is stored in `data/inventory.db`. **Back up that file.**
 

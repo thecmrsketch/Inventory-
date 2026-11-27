@@ -118,4 +118,7 @@ app.use((err, req, res, _next) => {
   res.status(status).json({ error: err.message || 'Something went wrong' });
 });
 
+const loaded = inv.loadStarterList();
+if (loaded) console.log(`Loaded ${loaded} items from gear/tcs-starter.json`);
+
 app.listen(PORT, () => console.log(`TCS Inventory running on port ${PORT} (data: ${inv.DB_PATH})`));

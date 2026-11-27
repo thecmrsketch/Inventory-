@@ -51,6 +51,8 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
   CREATE INDEX IF NOT EXISTS idx_events_item ON events(item_id, created_at);
+
+  CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
 `);
 
 const CATEGORIES = [
@@ -238,6 +240,28 @@ function stats() {
   return { byStatus, byCategory, out, attention };
 }
 
+// Loads TCS's own gear list (gear/tcs-starter.json) the first time the app runs on an empty database.
+// It never runs again after that, even if items are later deleted.
+function loadStarterList({ force = false } = {}) {
+  const done = db.prepare("SELECT value FROM settings WHERE key = 'starter_loaded'").get();
+  const count = db.prepare('SELECT COUNT(*) n FROM items').get().n;
+  if (!force && (done || count > 0)) return 0;
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'gear', 'tcs-starter.json'), 'utf8'));
+  let n = 0;
+  db.exec('BEGIN');
+  try {
+    for (const { qty = 1, name, ...rest } of list) {
+      for (let i = 1; i <= qty; i++) {
+        createItem({ ...rest, name: qty > 1 ? `${name} #${i}` : name });
+        n++;
+      }
+    }
+    db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('starter_loaded', datetime('now'))").run();
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+  return n;
+}
+
 function httpError(status, message) {
   const e = new Error(message);
   e.status = status;
@@ -246,5 +270,5 @@ function httpError(status, message) {
 
 module.exports = {
   db, DB_PATH, EPHEMERAL, CATEGORIES, STATUSES, lookup, listItems, getItem, createItem, updateItem, checkOut, checkIn,
-  setStatus, moveItem, deleteItem, history, recentActivity, stats, httpError,
+  setStatus, moveItem, deleteItem, history, recentActivity, stats, httpError, loadStarterList,
 };
