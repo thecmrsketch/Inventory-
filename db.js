@@ -53,7 +53,17 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_events_item ON events(item_id, created_at);
 
   CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
+
+  CREATE TABLE IF NOT EXISTS photos (
+    item_id INTEGER PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+    mime    TEXT NOT NULL,
+    data    BLOB NOT NULL
+  );
 `);
+// Columns added after the first release.
+if (!db.prepare('PRAGMA table_info(items)').all().some((c) => c.name === 'photo_v')) {
+  db.exec("ALTER TABLE items ADD COLUMN photo_v TEXT NOT NULL DEFAULT ''");
+}
 
 const CATEGORIES = [
   'Cameras',
@@ -224,6 +234,25 @@ function moveItem(id, { location, person, note }) {
   return getItem(id);
 }
 
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+function setPhoto(id, mime, data) {
+  if (!getItem(id)) throw httpError(404, 'Item not found');
+  mime = String(mime || '').split(';')[0].trim().toLowerCase();
+  if (!PHOTO_TYPES.includes(mime)) throw httpError(415, 'Use a JPEG, PNG, WebP or GIF image');
+  if (!data || !data.length) throw httpError(400, 'The image is empty');
+  db.prepare('INSERT OR REPLACE INTO photos (item_id, mime, data) VALUES (?, ?, ?)').run(id, mime, data);
+  db.prepare("UPDATE items SET photo_v = ?, updated_at = datetime('now') WHERE id = ?").run(Date.now().toString(36), id);
+  return getItem(id);
+}
+function getPhoto(id) {
+  return db.prepare('SELECT mime, data FROM photos WHERE item_id = ?').get(id);
+}
+function removePhoto(id) {
+  db.prepare('DELETE FROM photos WHERE item_id = ?').run(id);
+  db.prepare("UPDATE items SET photo_v = '' WHERE id = ?").run(id);
+  return getItem(id);
+}
+
 function deleteItem(id) {
   db.prepare('DELETE FROM items WHERE id = ?').run(id);
 }
@@ -305,5 +334,5 @@ function httpError(status, message) {
 
 module.exports = {
   db, DB_PATH, EPHEMERAL, CATEGORIES, STATUSES, lookup, listItems, getItem, createItem, updateItem, checkOut, checkIn,
-  setStatus, moveItem, deleteItem, history, recentActivity, stats, httpError, loadStarterList,
+  setStatus, moveItem, deleteItem, history, recentActivity, stats, httpError, loadStarterList, setPhoto, getPhoto, removePhoto,
 };

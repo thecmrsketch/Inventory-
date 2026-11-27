@@ -3,31 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TCS Gear">
   <title>TCS Inventory</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="top">
-    <a href="#/" class="brand"><span class="logo">TCS</span><span>Inventory</span></a>
-    <nav class="desk-nav">
-      <a href="#/" data-nav="home">Overview</a>
-      <a href="#/items" data-nav="items">All gear</a>
-      <a href="#/scan" data-nav="scan">Scan</a>
-      <a href="#/add" data-nav="add" class="btn small">+ Add item</a>
-    </nav>
+  <header class="nav">
+    <div class="nav-in">
+      <a href="#/" class="brand" aria-label="TCS Inventory home">
+        <picture><source srcset="/brand/logo-white.png" media="(prefers-color-scheme: dark)">
+          <img class="brand-logo" src="/brand/logo-black.png" alt="The Content Studio" onload="this.closest('.brand').classList.add('has-logo')"></picture>
+        <span class="brand-fallback"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wordmark">TCS <span>Inventory</span></span></span>
+      </a>
+      <nav class="desk-nav" aria-label="Main">
+        <a href="#/" data-nav="home">Overview</a>
+        <a href="#/items" data-nav="items">Gear</a>
+        <a href="#/scan" data-nav="scan">Scan</a>
+      </nav>
+      <a href="#/add" class="icon-btn" aria-label="Add item"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    </div>
   </header>
 
   <main id="view" aria-live="polite"></main>
 
-  <nav class="tabbar">
-    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
-    <a href="#/items" data-nav="items"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Gear</a>
-    <a href="#/scan" data-nav="scan" class="scan-tab"><span><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></span>Scan</a>
-    <a href="#/add" data-nav="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</a>
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-nav="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg>Overview</a>
+    <a href="#/items" data-nav="items"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/></svg>Gear</a>
+    <a href="#/scan" data-nav="scan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan</a>
+    <a href="#/add" data-nav="add"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</a>
   </nav>
 
   <dialog id="modal"><form method="dialog" id="modal-form"></form></dialog>

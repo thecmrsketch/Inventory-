@@ -46,6 +46,38 @@ app.post('/api/items/:id/checkin', wrap((req) => inv.checkIn(idParam(req), req.b
 app.post('/api/items/:id/status', wrap((req) => inv.setStatus(idParam(req), req.body)));
 app.post('/api/items/:id/move', wrap((req) => inv.moveItem(idParam(req), req.body)));
 
+// Photos: upload the image bytes directly, or give a link and the server saves a copy.
+app.post('/api/items/:id/photo', express.raw({ type: 'image/*', limit: '8mb' }), wrap((req) =>
+  inv.setPhoto(idParam(req), req.get('content-type'), req.body)));
+app.delete('/api/items/:id/photo', wrap((req) => inv.removePhoto(idParam(req))));
+app.post('/api/items/:id/photo-url', async (req, res, next) => {
+  try {
+    let url;
+    try { url = new URL(String(req.body.url || '').trim()); } catch { throw inv.httpError(400, 'That doesn’t look like a web address'); }
+    if (!['http:', 'https:'].includes(url.protocol)) throw inv.httpError(400, 'Use an http or https link');
+    if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1|0\.)/i.test(url.hostname) || url.hostname.endsWith('.internal')) {
+      throw inv.httpError(400, 'That link isn’t allowed');
+    }
+    const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000),
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TCS-Inventory/1.0)', Accept: 'image/*' } });
+    if (!r.ok) throw inv.httpError(400, `That site refused the download (${r.status}). Save the image and upload it instead.`);
+    const type = r.headers.get('content-type') || '';
+    if (!type.startsWith('image/')) throw inv.httpError(400, 'That link is a web page, not an image. Long-press the picture and copy the image address.');
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > 8 * 1024 * 1024) throw inv.httpError(413, 'That image is over 8 MB');
+    res.json(inv.setPhoto(idParam(req), type, buf));
+  } catch (e) {
+    if (e.name === 'TimeoutError') e = inv.httpError(504, 'That site took too long to respond');
+    else if (!e.status) e = inv.httpError(400, 'Couldn’t download that image. Save it and upload it instead.');
+    next(e);
+  }
+});
+app.get('/photos/:id.jpg', (req, res) => {
+  const p = inv.getPhoto(Number(req.params.id));
+  if (!p) return res.status(404).end();
+  res.set('Content-Type', p.mime).set('Cache-Control', 'private, max-age=31536000, immutable').send(Buffer.from(p.data));
+});
+
 // Batch actions for a whole shoot's worth of gear: { ids: [...], ...fields }
 app.post('/api/batch/:action', wrap((req) => {
   const fn = { checkout: inv.checkOut, checkin: inv.checkIn }[req.params.action];
@@ -85,7 +117,7 @@ app.get('/labels', async (req, res, next) => {
     const cards = await Promise.all(items.map(async (it) => {
       const svg = await QRCode.toString(labelUrl(req, it.tag), { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
       return `<div class="label"><div class="qr">${svg}</div><div class="txt">
-        <div class="org">THE CONTENT STUDIO</div><div class="tag">${esc(it.tag)}</div>
+        <div class="org"><span class="dots"><i></i><i></i><i></i></span>THE CONTENT STUDIO</div><div class="tag">${esc(it.tag)}</div>
         <div class="name">${esc(it.name)}</div></div></div>`;
     }));
     res.send(`<!doctype html><html><head><meta charset="utf-8"><title>TCS labels</title>

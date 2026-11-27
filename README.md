@@ -11,6 +11,8 @@ Equipment tracker for **The Content Studio**. Shows where every piece of gear is
 - **Check out / check in** records who has the item, which shoot it's for, where it's going and when it's due back. Overdue items are shown in red.
 - **Batch scanning**: on the Scan tab, switch to *Check out*, scan all the gear going to a shoot, then confirm once. *Check in* works the same way when it comes back.
 - **Broken gear**: tap *Report broken* on any item. Broken items can't be checked out until someone taps *Mark as fixed*, and the Overview lists everything broken, in repair or missing.
+- **Photos**: take or upload a photo of each item, or paste an image link (e.g. from the maker's site or B&H) and the app keeps its own copy.
+- **Branding**: put the logo files in `public/brand/` (see the README there) and they replace the text logo in the top bar.
 - **Full history** for every item (added, checked out, returned, moved, repaired…).
 - Categories: Cameras, Lenses, Audio, Lighting, Stands/Support & Grip, Accessories, Video & Streaming, Power & Batteries, Media & Storage, Cables & Adapters, Computers, Cases & Bags, Other. Edit `CATEGORIES` in `db.js` to change them.
 - **CSV export** (for insurance or a spreadsheet) on the All gear page.
