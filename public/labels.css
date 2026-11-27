@@ -32,3 +32,6 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
   .sheet { padding: 0; }
   @page { margin: 8mm; }
 }
+
+.logo { display: block; width: auto; margin-bottom: 0.8mm; }
+.small .logo { height: 3.6mm; } .medium .logo { height: 6mm; } .large .logo { height: 9mm; margin-bottom: 1.5mm; }

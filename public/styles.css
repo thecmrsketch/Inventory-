@@ -81,7 +81,8 @@ svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; s
 .dots i:nth-child(3) { background: var(--brand-green); }
 .brand .wordmark { font: 700 17px/1 var(--font-display); letter-spacing: -0.02em; }
 .brand .wordmark span { color: var(--label-2); font-weight: 500; }
-.brand-logo { display: none; height: 30px; width: auto; }
+.brand-logo { display: none; height: 34px; width: auto; }
+.brand.has-logo::after { content: 'Inventory'; font: 600 15px/1 var(--font); color: var(--label-2); padding-left: 10px; margin-left: 2px; border-left: 0.5px solid var(--sep); }
 .brand.has-logo .brand-logo { display: block; }
 .brand.has-logo .brand-fallback { display: none; }
 .brand-fallback { display: inline-flex; align-items: center; gap: 9px; }

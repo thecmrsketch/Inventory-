@@ -117,7 +117,7 @@ app.get('/labels', async (req, res, next) => {
     const cards = await Promise.all(items.map(async (it) => {
       const svg = await QRCode.toString(labelUrl(req, it.tag), { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
       return `<div class="label"><div class="qr">${svg}</div><div class="txt">
-        <div class="org"><span class="dots"><i></i><i></i><i></i></span>THE CONTENT STUDIO</div><div class="tag">${esc(it.tag)}</div>
+        <img class="logo" src="/brand/logo-black.png" alt="The Content Studio"><div class="tag">${esc(it.tag)}</div>
         <div class="name">${esc(it.name)}</div></div></div>`;
     }));
     res.send(`<!doctype html><html><head><meta charset="utf-8"><title>TCS labels</title>
