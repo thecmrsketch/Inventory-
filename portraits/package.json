@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node --no-warnings server/index.js",
     "test": "node --no-warnings --test",
-    "uploader": "node --no-warnings uploader/index.js"
+    "uploader": "node --no-warnings uploader/index.js",
+    "dry-run": "node --no-warnings uploader/dry-run.js"
   },
   "dependencies": {
     "express": "^4.22.3",

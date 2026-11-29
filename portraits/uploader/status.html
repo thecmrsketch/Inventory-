@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portrait Uploader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f3f3f2; --surface:#ffffff; --ink:#111111; --muted:#6b6b6b; --line:#dcdcda; --live:#1f8a4c; --chip:#ececea;
+  --warn:#a15c00; --warn-bg:#fff4e0; --bad:#b3261e; --bad-bg:#fdeceb;
+  --display:"Bodoni Moda","Didot",Georgia,serif; --body:"Inter",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0e0e0e; --surface:#171717; --ink:#f2f2f0; --muted:#9a9a97; --line:#2c2c2b; --live:#3fbf74; --chip:#242423;
+  --warn:#ffb54d; --warn-bg:#2b2111; --bad:#ff7b72; --bad-bg:#2e1614; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,4vw,36px);margin:0;letter-spacing:-.01em}
+.banner{display:none;border-radius:10px;padding:14px 16px;border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad)}
+.banner.warn{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.banner strong{display:block;font-size:19px}
+.banner span{display:block;margin-top:2px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--chip);align-self:flex-start}
+.pill .d{width:8px;height:8px;border-radius:50%;background:var(--live)}
+.pill.warn .d{background:var(--warn)} .pill.bad .d{background:var(--bad)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.big{font-family:var(--display);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:24px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats small{color:var(--muted);font-size:12px}
+.queue{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.queue li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.queue li:first-child{border-top:0}
+.queue .fn{font-family:var(--mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue .st{font-size:12px;color:var(--muted)}
+.queue .st.ok{color:var(--live)} .queue .st.err{color:var(--bad)}
+.empty{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.off{opacity:.45;pointer-events:none}
+.confirm{display:none;border:1px solid var(--line);border-radius:8px;padding:10px;gap:8px;flex-direction:column}
+.confirm.show{display:flex}
+.msg{font-size:13px;min-height:1.2em}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--live)}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;font-family:var(--mono);font-size:12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Portrait Uploader</h1>
+  <div class="banner" id="banner" role="alert"><strong id="banner-t"></strong><span id="banner-d"></span></div>
+  <div class="grid">
+    <div class="panel">
+      <h3>Station</h3>
+      <span class="pill" id="pill"><span class="d"></span><span id="pill-t">Starting&hellip;</span></span>
+      <dl class="kv">
+        <dt>Gallery</dt><dd id="kv-gallery">&mdash;</dd>
+        <dt>Watching</dt><dd id="kv-folder">&mdash;</dd>
+      </dl>
+      <div class="stats">
+        <div><span class="big" id="n-live">0</span><small>in the gallery</small></div>
+        <div><span class="big" id="n-q">0</span><small>waiting to upload</small></div>
+      </div>
+      <div class="actions">
+        <button id="hide-btn" type="button">Hide last photo</button>
+        <a class="btn off" id="sign-btn" href="#" target="_blank" rel="noopener">Show QR sign</a>
+      </div>
+      <div class="confirm" id="confirm">
+        <div>Hide the most recent photo from the gallery? Guests will stop seeing it.</div>
+        <div class="actions"><button class="danger" id="confirm-yes" type="button">Yes, hide it</button><button id="confirm-no" type="button">Cancel</button></div>
+      </div>
+      <div class="msg" id="hide-msg" role="status"></div>
+    </div>
+    <div class="panel">
+      <h3>Recent exports</h3>
+      <ul class="queue" id="queue"></ul>
+      <div class="empty" id="queue-empty">Nothing yet. Export a portrait from Evoto into the watched folder and it will show up here.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Setup</h3>
+    <details id="setup">
+      <summary>Change the setup code or the folder</summary>
+      <form id="form" style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+        <div><label for="code">Setup code (from the admin page)</label><textarea id="code" autocomplete="off" spellcheck="false" placeholder="Paste the long code here"></textarea></div>
+        <div><label for="folder">Folder Evoto exports into</label><input id="folder" autocomplete="off" spellcheck="false" placeholder="/Users/you/Pictures/Evoto Export/Selects"></div>
+        <div class="actions"><button class="primary" type="submit">Save</button><span class="msg" id="save-msg" role="status"></span></div>
+      </form>
+    </details>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const STATUS_LABEL = { waiting: 'Waiting', uploading: 'Uploading…', 'in-gallery': 'In the gallery', error: 'Could not upload' };
+let opened = false;
+
+function render(s) {
+  const k = s.status.kind;
+  const level = (k === 'setup-problem' || k === 'folder-missing') ? 'bad' : (k === 'offline' || k === 'setup-needed') ? 'warn' : 'ok';
+  const banner = $('banner');
+  if (level === 'ok' || k === 'uploading') banner.style.display = 'none';
+  else { banner.style.display = 'block'; banner.className = 'banner' + (level === 'warn' ? ' warn' : ''); $('banner-t').textContent = s.status.title; $('banner-d').textContent = s.status.detail; }
+  $('pill').className = 'pill' + (level === 'ok' ? '' : ' ' + level);
+  $('pill-t').textContent = s.status.title;
+  $('kv-gallery').textContent = s.galleryUrl ? s.galleryUrl.replace(/^https?:\/\//, '') : '—';
+  $('kv-folder').textContent = s.folder || '—';
+  $('n-live').textContent = s.uploaded;
+  $('n-q').textContent = s.queued;
+  const sign = $('sign-btn');
+  if (s.signUrl) { sign.href = s.signUrl; sign.classList.remove('off'); } else sign.classList.add('off');
+  const q = $('queue'); q.textContent = '';
+  for (const r of s.recent) {
+    const li = document.createElement('li');
+    const fn = document.createElement('span'); fn.className = 'fn'; fn.textContent = r.name; fn.title = r.name;
+    const st = document.createElement('span');
+    const bad = r.status === 'error';
+    st.className = 'st' + (r.status === 'in-gallery' ? ' ok' : bad ? ' err' : '');
+    st.textContent = bad && k === 'setup-problem' ? 'Needs setup' : (STATUS_LABEL[r.status] || r.status);
+    li.append(fn, st); q.append(li);
+  }
+  $('queue-empty').style.display = s.recent.length ? 'none' : 'block';
+  if (!opened && (k === 'setup-needed' || k === 'setup-problem' || k === 'folder-missing')) { $('setup').open = true; opened = true; }
+}
+
+function connect() {
+  const es = new EventSource('/state');
+  es.onmessage = (e) => render(JSON.parse(e.data));
+  es.onerror = () => {
+    $('pill').className = 'pill bad'; $('pill-t').textContent = 'Lost contact with the uploader — is its window still open?';
+  };
+}
+connect();
+
+function setMsg(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+async function post(url, body) {
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    return await r.json();
+  } catch { return { ok: false, message: 'Could not reach the uploader. Is its window still open?' }; }
+}
+
+$('hide-btn').onclick = () => { $('hide-msg').textContent = ''; $('confirm').classList.add('show'); };
+$('confirm-no').onclick = () => $('confirm').classList.remove('show');
+$('confirm-yes').onclick = async () => {
+  $('confirm').classList.remove('show');
+  const r = await post('/hide-last');
+  setMsg($('hide-msg'), r.message, r.ok);
+};
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await post('/config', { setupCode: $('code').value, folder: $('folder').value });
+  setMsg($('save-msg'), r.message, r.ok);
+  if (r.ok) $('code').value = '';
+};
+</script>
+</body>
+</html>
