@@ -162,3 +162,43 @@ test('admin pages escape names', async (t) => {
   const page = await (await req('/admin', { cookie })).text();
   assert.doesNotMatch(page, /<script>alert/);
 });
+
+test('login throttle: 429 after 10 failures, and rotating X-Forwarded-For does not reset it', async (t) => {
+  const { req } = setup(t);
+  // One trusted proxy hop: the proxy appends the real address last; the leftmost part is client-controlled.
+  const bad = (n) => req('/login', { method: 'POST', body: { password: 'nope' },
+    headers: { 'X-Forwarded-For': `10.0.0.${n}, 203.0.113.9` } });
+  for (let i = 0; i < 10; i++) assert.equal((await bad(i)).status, 401);
+  assert.equal((await bad(99)).status, 429);
+  const right = await req('/login', { method: 'POST', body: { password: 'pw' },
+    headers: { 'X-Forwarded-For': '10.9.9.9, 203.0.113.9' } });
+  assert.equal(right.status, 429); // even the right password waits
+  // a different real client is unaffected
+  const other = await req('/login', { method: 'POST', body: { password: 'pw' },
+    headers: { 'X-Forwarded-For': '10.0.0.1, 198.51.100.7' } });
+  assert.equal(other.status, 302);
+});
+
+test('archive: files removed first; a failed removal leaves the event active and retry works', async (t) => {
+  const { req, signIn, db, storage, base, dir } = setup(t);
+  const cookie = await signIn();
+  await req('/admin/events', { method: 'POST', body: { names: 'Ana & Ben' }, cookie });
+  const [event] = db.listEvents();
+  const real = storage.removeEvent;
+  let fail = true;
+  storage.removeEvent = async (...a) => { if (fail) throw new Error('disk error'); return real(...a); };
+  const orig = console.error; console.error = () => {};
+  let res;
+  try { res = await req(`/admin/events/${event.slug}/archive`, { method: 'POST', body: { confirm: 'Ana & Ben' }, cookie }); }
+  finally { console.error = orig; }
+  assert.equal(res.status, 500);
+  assert.match(await res.text(), /nothing was archived/);
+  assert.equal(db.listEvents()[0].archived_at, null);
+  assert.equal((await fetch(`${base}/g/${event.slug}`)).status, 200);
+  fail = false;
+  const retry = await req(`/admin/events/${event.slug}/archive`, { method: 'POST', body: { confirm: 'Ana & Ben' }, cookie });
+  assert.equal(retry.status, 303);
+  assert.ok(db.listEvents()[0].archived_at);
+  assert.equal((await fetch(`${base}/g/${event.slug}`)).status, 404);
+  assert.ok(dir);
+});

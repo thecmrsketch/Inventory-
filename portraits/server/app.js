@@ -3,13 +3,17 @@ const path = require('node:path');
 const express = require('express');
 const QRCode = require('qrcode');
 const { mountAdmin } = require('./admin');
+const { publicView } = require('./views');
 const { galleryPage, slideshowPage, signPage, cardsPage } = require('./pages');
 
 function createApp({ db, storage, bus, password }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('password', password);
-  app.set('trust proxy', true); // behind Railway's proxy, req.protocol is https
+  // Railway puts exactly one proxy in front of us, so trust one hop: req.protocol is https and
+  // req.ip is the address that proxy saw (a client-supplied X-Forwarded-For cannot spoof it).
+  const tp = process.env.TRUST_PROXY;
+  app.set('trust proxy', tp === undefined || tp === '' ? 1 : (/^\d+$/.test(tp) ? Number(tp) : tp === 'true' ? true : tp === 'false' ? false : tp));
   app.use((req, res, next) => { res.set('X-Robots-Tag', 'noindex'); next(); });
 
   app.get('/healthz', (req, res) => res.type('text/plain').send('ok'));
@@ -31,12 +35,6 @@ function createApp({ db, storage, bus, password }) {
 
   const requireJpegType = (req, res, next) =>
     req.is('image/jpeg') ? next() : res.status(415).json({ error: 'image/jpeg required' });
-
-  const publicView = (eventSlug, p) => {
-    const root = `/g/${eventSlug}/p/${p.id}/${p.version}`;
-    return { id: p.id, version: p.version, width: p.width, height: p.height,
-             thumb: `${root}/thumb.jpg`, full: `${root}/full.jpg` };
-  };
 
   app.post('/api/events/:slug/photos', eventAuth, requireJpegType,
     express.raw({ type: 'image/jpeg', limit: '30mb' }),

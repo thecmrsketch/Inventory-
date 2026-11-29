@@ -2,8 +2,12 @@
 const crypto = require('node:crypto');
 const express = require('express');
 const { escapeHtml, formatEventDate, FONTS } = require('./pages');
+const { publicView } = require('./views');
 
 const COOKIE = 'portraits_session';
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_FAILURES = 10;
+const MAX_TRACKED_IPS = 1000;
 const NO_PASSWORD = 'Set APP_PASSWORD to use the admin page';
 
 const CSS = `*{box-sizing:border-box}
@@ -192,15 +196,20 @@ function mountAdmin(app, { db, storage, bus, password, baseUrl }) {
   });
   app.post('/login', needConfig, noStore, sameOrigin, form, (req, res) => {
     const now = Date.now();
-    const recent = (failures.get(req.ip) || []).filter((t) => now - t < 15 * 60 * 1000);
+    const recent = (failures.get(req.ip) || []).filter((t) => now - t < WINDOW_MS);
     const next = safeNext(req.body.next);
-    if (recent.length >= 10) {
+    if (recent.length >= MAX_FAILURES) {
       return res.status(429).type('html').send(loginPage({ next, error: 'Too many attempts. Wait 15 minutes and try again.' }));
     }
     const ok = crypto.timingSafeEqual(hash(String(req.body.password || '').trim()), hash(secret));
     if (!ok) {
       recent.push(now);
+      failures.delete(req.ip); // re-insert so Map order is oldest-activity first
       failures.set(req.ip, recent);
+      for (const [ip, times] of failures) { // drop stale entries, then cap the size
+        if (times[times.length - 1] <= now - WINDOW_MS) failures.delete(ip); else break;
+      }
+      while (failures.size > MAX_TRACKED_IPS) failures.delete(failures.keys().next().value);
       return res.status(401).type('html').send(loginPage({ next, error: 'That password is not right.' }));
     }
     failures.delete(req.ip);
@@ -243,11 +252,12 @@ function mountAdmin(app, { db, storage, bus, password, baseUrl }) {
       return render(req, res, 400, { error: `Not archived: the names you typed did not match "${event.names}".` });
     }
     try {
-      db.archiveEvent(event.id);
+      // Files first: if removal fails the event stays active and the archive can be retried.
       await storage.removeEvent(event.id);
+      db.archiveEvent(event.id);
     } catch (e) {
       console.error('archive failed:', e);
-      return render(req, res, 500, { error: 'Archiving failed. Try again.' });
+      return render(req, res, 500, { error: 'Archiving failed, so nothing was archived. Try again.' });
     }
     res.redirect(303, '/admin');
   });
@@ -268,9 +278,7 @@ function mountAdmin(app, { db, storage, bus, password, baseUrl }) {
     const id = Number(req.params.id);
     const photo = event && Number.isInteger(id) ? db.setHidden(event.id, id, false) : null;
     if (!photo) return res.status(404).type('text/plain').send('Not found');
-    const root = `/g/${event.slug}/p/${photo.id}/${photo.version}`;
-    bus.publish(event.id, 'photo', { id: photo.id, version: photo.version, width: photo.width, height: photo.height,
-      thumb: `${root}/thumb.jpg`, full: `${root}/full.jpg` });
+    bus.publish(event.id, 'photo', publicView(event.slug, photo));
     res.redirect(303, `/admin#${event.slug}`);
   });
 }

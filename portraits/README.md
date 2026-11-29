@@ -37,7 +37,7 @@ npm run dry-run -- "/path/to/your/export folder"
 4. Set these variables:
    - `DATA_DIR=/data`
    - `APP_PASSWORD` (the password for the admin page)
-   - `PUBLIC_URL` (the full `https://...` address of the service). This is required so QR codes use https.
+   - `PUBLIC_URL` (the full `https://...` address of the service). This is required so QR codes use https. If admin forms fail with "forbidden", check that `PUBLIC_URL` matches the address you open the admin page at.
 5. Deploy, open the admin page, create the event, and copy its uploader setup code.
 
 ## Developing
