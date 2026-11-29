@@ -179,4 +179,4 @@ html,body{background:#fff;color:#111}
 `;
 }
 
-module.exports = { galleryPage, slideshowPage, signPage, cardsPage, formatEventDate, escapeHtml };
+module.exports = { galleryPage, slideshowPage, signPage, cardsPage, formatEventDate, escapeHtml, FONTS };

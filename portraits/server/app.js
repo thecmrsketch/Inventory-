@@ -2,12 +2,14 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 const express = require('express');
 const QRCode = require('qrcode');
+const { mountAdmin } = require('./admin');
 const { galleryPage, slideshowPage, signPage, cardsPage } = require('./pages');
 
 function createApp({ db, storage, bus, password }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('password', password);
+  app.set('trust proxy', true); // behind Railway's proxy, req.protocol is https
   app.use((req, res, next) => { res.set('X-Robots-Tag', 'noindex'); next(); });
 
   app.get('/healthz', (req, res) => res.type('text/plain').send('ok'));
@@ -99,10 +101,9 @@ function createApp({ db, storage, bus, password }) {
   });
 
   // Absolute gallery URL for QR codes and print: PUBLIC_URL if set, else the request's own origin.
-  const galleryUrl = (req, event) => {
-    const base = (process.env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
-    return `${base}/g/${event.slug}`;
-  };
+  const baseUrl = (req) => (process.env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  const galleryUrl = (req, event) => `${baseUrl(req)}/g/${event.slug}`;
+  mountAdmin(app, { db, storage, bus, password, baseUrl });
   const eventPage = (render) => (req, res) => {
     const event = db.getEventBySlug(req.params.slug);
     if (!event) return res.status(404).type('text/plain').send('Not found');
