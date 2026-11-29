@@ -1,0 +1,17 @@
+{
+  "name": "portraits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live wedding portrait gallery",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "test": "node --no-warnings --test",
+    "uploader": "node --no-warnings uploader/index.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.33.5"
+  }
+}
