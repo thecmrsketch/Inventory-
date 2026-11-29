@@ -63,6 +63,8 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
   let engine = null;
   let client = null;
   let scanError = null; // {message, at}: last time the engine could not read the folder
+  const scanErrorMs = Math.max(2 * scanIntervalMs, 1000) + 500;
+  let scanErrorTimer = null;
   let setupProblem = false; // last server call said the setup code is wrong (401/404)
   const sseClients = new Set();
 
@@ -90,6 +92,7 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
     stopEngine();
     setupProblem = false;
     scanError = null;
+    clearTimeout(scanErrorTimer);
     client = null;
     const hasServer = config.server && config.slug && config.token;
     if (!injectedClient && !hasServer) return;
@@ -98,7 +101,13 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
     const ledger = openLedger(path.join(configDir, `ledger-${config.slug || 'event'}.json`));
     engine = createEngine({ dir: config.folder, ledger, client, resize: resizeForUpload, scanIntervalMs });
     engine.on('change', broadcast);
-    engine.on('error-scan', (e) => { scanError = { message: e && e.message, at: Date.now() }; broadcast(); });
+    engine.on('error-scan', (e) => { 
+      scanError = { message: e && e.message, at: Date.now() };
+      clearTimeout(scanErrorTimer);
+      scanErrorTimer = setTimeout(broadcast, scanErrorMs + 50); // re-send once the banner has expired
+      scanErrorTimer.unref();
+      broadcast();
+    });
     engine.start();
   }
 
@@ -112,12 +121,12 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
     else if (setupProblem) status = { kind: 'setup-problem', title: 'Setup problem — check the setup code', detail: 'The gallery did not accept this laptop. Paste a fresh setup code from the admin page. Photos will be sent again automatically.' };
     else if (!config.folder) status = { kind: 'setup-needed', title: 'Choose the folder to watch', detail: 'Type or paste the folder Evoto exports into.' };
     else if (!folderOk) status = { kind: 'folder-missing', title: 'Cannot find the export folder', detail: `The folder ${config.folder} is missing. Check the spelling, or that the drive is plugged in.` };
-    else if (scanError && Date.now() - scanError.at < Math.max(2 * scanIntervalMs, 1000) + 500) status = { kind: 'folder-unreadable', title: "Can't read the export folder", detail: `The uploader could not look inside ${config.folder}. Check that the folder and its drive are still available and that the Mac allows access to it.` };
     else if (!s.online) status = { kind: 'offline', title: 'Offline — will upload when back', detail: 'No internet right now. Photos are kept safe and will upload by themselves.' };
     else if (failed.length) {
       const names = failed.slice(0, 3).map((r) => r.name).join(', ') + (failed.length > 3 ? ` and ${failed.length - 3} more` : '');
       status = { kind: 'file-error', title: `${failed.length} photo${failed.length === 1 ? '' : 's'} could not upload: ${names}`, detail: 'The gallery did not accept these files. Export them again from Evoto (as normal JPEG files) and they will be sent.' };
     }
+    else if (scanError && Date.now() - scanError.at < scanErrorMs) status = { kind: 'folder-unreadable', title: "Can't read the export folder", detail: `The uploader could not look inside ${config.folder}. Check that the folder and its drive are still available and that the Mac allows access to it.` };
     else if (s.queued > 0) status = { kind: 'uploading', title: 'Online · uploading', detail: '' };
     else status = { kind: 'ready', title: 'Online · all uploaded', detail: '' };
     const galleryUrl = config.server && config.slug ? `${config.server}/g/${config.slug}` : '';
@@ -226,6 +235,7 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
     get engine() { return engine; },
     async close() {
       clearInterval(heartbeat);
+      clearTimeout(scanErrorTimer);
       stopEngine();
       for (const r of sseClients) r.end();
       sseClients.clear();

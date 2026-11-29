@@ -136,15 +136,29 @@ test('a rejected file (not a setup problem) shows a prominent file-error banner,
   assert.deepEqual(names, ['DSC_1.jpg']);
 });
 
-test('unreadable folder shows a banner that clears after a good scan', async (t) => {
+test('unreadable folder shows a banner that clears by itself for live subscribers', async (t) => {
   const client = { last: async () => null, hide: async () => ({}), unhide: async () => ({}), upload: async () => ({}) };
   const { app } = await launch(t, client);
+  // Stop the 3s heartbeat from being the thing that clears it: the expiry timer must do it.
+  const ac = new AbortController();
+  const res = await fetch(app.url + '/state', { signal: ac.signal });
+  const reader = res.body.getReader(); const dec = new TextDecoder();
+  const next = async () => JSON.parse(dec.decode((await reader.read()).value).replace(/^data: /, ''));
+  assert.equal((await next()).status.kind, 'ready');
   app.engine.emit('error-scan', new Error('EACCES'));
-  let s = await readState(app);
-  assert.equal(s.status.kind, 'folder-unreadable');
-  assert.match(s.status.title, /Can't read the export folder/);
-  s = await waitKind(app, 'ready', 100);
-  assert.equal(s.status.kind, 'ready');
+  assert.equal((await next()).status.kind, 'folder-unreadable');
+  const after = await next(); // pushed with no other trigger
+  assert.notEqual(after.status.kind, 'folder-unreadable');
+  ac.abort();
+});
+
+test('folder-unreadable does not mask a file-error', async (t) => {
+  const client = { last: async () => null, hide: async () => ({}), unhide: async () => ({}), upload: async () => { throw new FatalError('HTTP 415'); } };
+  const { app, folder } = await launch(t, client);
+  fs.writeFileSync(path.join(folder, 'x.jpg'), await tinyJpeg());
+  await waitKind(app, 'file-error');
+  app.engine.emit('error-scan', new Error('EACCES'));
+  assert.equal((await readState(app)).status.kind, 'file-error');
 });
 
 test('offline while retrying, back to normal after success', async (t) => {
