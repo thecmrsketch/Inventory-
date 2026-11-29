@@ -1,7 +1,8 @@
 const crypto = require('node:crypto');
 const path = require('node:path');
 const express = require('express');
-const { galleryPage } = require('./pages');
+const QRCode = require('qrcode');
+const { galleryPage, slideshowPage, signPage, cardsPage } = require('./pages');
 
 function createApp({ db, storage, bus, password }) {
   const app = express();
@@ -95,6 +96,26 @@ function createApp({ db, storage, bus, password }) {
     const event = db.getEventBySlug(req.params.slug);
     if (!event) return res.status(404).type('text/plain').send('Not found');
     res.set('Cache-Control', 'no-cache').type('html').send(galleryPage(event));
+  });
+
+  // Absolute gallery URL for QR codes and print: PUBLIC_URL if set, else the request's own origin.
+  const galleryUrl = (req, event) => {
+    const base = (process.env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+    return `${base}/g/${event.slug}`;
+  };
+  const eventPage = (render) => (req, res) => {
+    const event = db.getEventBySlug(req.params.slug);
+    if (!event) return res.status(404).type('text/plain').send('Not found');
+    res.set('Cache-Control', 'no-cache').type('html').send(render(event, galleryUrl(req, event)));
+  };
+  app.get('/g/:slug/slideshow', eventPage(slideshowPage));
+  app.get('/g/:slug/sign', eventPage(signPage));
+  app.get('/g/:slug/cards', eventPage(cardsPage));
+  app.get('/g/:slug/qr.svg', async (req, res) => {
+    const event = db.getEventBySlug(req.params.slug);
+    if (!event) return res.status(404).type('text/plain').send('Not found');
+    const svg = await QRCode.toString(galleryUrl(req, event), { type: 'svg', margin: 1 });
+    res.set('Cache-Control', 'no-cache').type('image/svg+xml').send(svg);
   });
 
   app.get('/g/:slug/photos.json', (req, res) => {
