@@ -94,6 +94,21 @@ function createApp({ db, storage, bus, password }) {
     res.json(db.listPhotos(event.id).map((p) => publicView(event.slug, p)));
   });
 
+  app.get('/g/:slug/events', (req, res) => {
+    const event = db.getEventBySlug(req.params.slug);
+    if (!event) return res.status(404).json({ error: 'not found' });
+    res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache',
+              'X-Accel-Buffering': 'no', Connection: 'keep-alive' });
+    res.flushHeaders();
+    res.write(': connected\n\n');
+    const unsubscribe = bus.subscribe(event.id, (type, data) => {
+      res.write(`event: ${type}\ndata: ${JSON.stringify(data)}\n\n`);
+    });
+    const ping = setInterval(() => res.write(': ping\n\n'), 25000);
+    ping.unref();
+    req.on('close', () => { clearInterval(ping); unsubscribe(); });
+  });
+
   const serve = (kind) => (req, res) => {
     const event = db.getEventBySlug(req.params.slug);
     const photo = event && db.getPhoto(event.id, Number(req.params.id));

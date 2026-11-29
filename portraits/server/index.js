@@ -2,11 +2,12 @@ const path = require('node:path');
 const { openDb } = require('./db');
 const { createStorage } = require('./storage');
 const { createApp } = require('./app');
+const { createBus } = require('./bus');
 
 const dataDir = path.resolve(process.env.DATA_DIR || './data');
 const db = openDb(path.join(dataDir, 'portraits.db'));
 const storage = createStorage(dataDir);
-const bus = { publish() {} }; // replaced by the SSE bus in a later task
+const bus = createBus();
 const app = createApp({ db, storage, bus, password: process.env.APP_PASSWORD });
 
 const port = Number(process.env.PORT) || 3000;
