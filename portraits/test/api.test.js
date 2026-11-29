@@ -153,3 +153,15 @@ test('failed write on replace keeps the previous version serving; retry replaces
   assert.equal((await fetch(base + before.thumb)).status, 404);
   assert.equal((await fetch(base + retry.photo.thumb)).status, 200);
 });
+
+test('an uploaded JPEG within 3000px is stored byte-identical as the full image', async (t) => {
+  const { base, upload, list } = await setup(t);
+  const body = await makeJpeg(120, 400, 300);
+  assert.equal((await upload(body)).status, 201);
+  const [photo] = await list();
+  assert.equal(photo.width, 400);
+  assert.equal(photo.height, 300);
+  const full = Buffer.from(await (await fetch(base + photo.full)).arrayBuffer());
+  assert.ok(full.equals(body));
+  assert.equal((await fetch(base + photo.thumb)).status, 200);
+});

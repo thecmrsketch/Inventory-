@@ -1,6 +1,7 @@
 // Guest gallery: renders the grid, applies live updates, and handles the viewer and saving.
 (function () {
   const { mergePhotos, removePhoto, connectLive } = window.PortraitLive;
+  const PortraitSave = window.PortraitSave;
   const slug = document.body.dataset.slug;
   const grid = document.getElementById('grid');
   const count = document.getElementById('g-count');
@@ -55,7 +56,7 @@
     if (openId !== null) {
       const p = photos.find((x) => x.id === openId);
       if (!p) closeViewer();
-      else if (lbImg.getAttribute('src') !== p.full) lbImg.src = p.full;
+      else if (lbImg.getAttribute('src') !== p.full) { lbImg.src = p.full; prepareFile(p); }
     }
   }
 
@@ -79,11 +80,12 @@
     openId = id;
     fresh.delete(id);
     lbImg.src = p.full;
+    prepareFile(p);
     lbFrame.textContent = fileName(p);
     toast.hidden = true;
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
-    document.getElementById('lb-save').focus();
+    saveBtn.focus();
     render();
   }
 
@@ -93,32 +95,57 @@
     document.body.style.overflow = '';
   }
 
-  async function save() {
-    const p = photos.find((x) => x.id === openId);
-    if (!p) return;
-    const name = fileName(p);
-    try {
-      const res = await fetch(p.full);
-      if (!res.ok) throw new Error('fetch failed');
-      const file = new File([await res.blob()], name, { type: 'image/jpeg' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file] });
-        return;
-      }
-    } catch (e) {
-      if (e && e.name === 'AbortError') return; // guest dismissed the share sheet
-    }
+  // Prepare the File ahead of the tap so navigator.share can run inside the user gesture
+  // (iOS rejects share() once the tap's activation has expired during a slow download).
+  const saveBtn = document.getElementById('lb-save');
+  let prep = null; // { key, file, failed }
+
+  function updateSaveBtn() {
+    const waiting = prep && !prep.file && !prep.failed && PortraitSave.saveAction(null, navigator) === 'preparing';
+    saveBtn.disabled = !!waiting;
+    saveBtn.textContent = waiting ? 'Preparing\u2026' : 'Save to Photos';
+  }
+
+  function prepareFile(p) {
+    const key = p.id + ':' + p.version;
+    if (prep && prep.key === key) return;
+    const mine = { key, file: null, failed: false };
+    prep = mine;
+    fetch(p.full)
+      .then((res) => { if (!res.ok) throw new Error('fetch failed'); return res.blob(); })
+      .then((blob) => { mine.file = new File([blob], fileName(p), { type: 'image/jpeg' }); })
+      .catch(() => { mine.failed = true; })
+      .then(() => { if (prep === mine) updateSaveBtn(); });
+    updateSaveBtn();
+  }
+
+  function download(p) {
     const a = document.createElement('a');
     a.href = p.full;
-    a.download = name;
+    a.download = fileName(p);
     document.body.appendChild(a);
     a.click();
     a.remove();
-    showToast('Saved to your downloads.');
+    showToast('Downloaded to your device. On iPhone, press and hold the photo to save it to Photos.');
+  }
+
+  function save() {
+    const p = photos.find((x) => x.id === openId);
+    if (!p) return;
+    const cur = prep && prep.key === p.id + ':' + p.version ? prep : null;
+    const action = PortraitSave.saveAction(cur && cur.file, navigator, cur && cur.failed);
+    if (action === 'share') {
+      // No await before share(): it must run inside the tap's user activation.
+      navigator.share({ files: [cur.file] }).catch((e) => {
+        if (e && e.name === 'AbortError') return; // guest dismissed the share sheet
+        showToast('Could not open the share sheet. Press and hold the photo and tap "Save to Photos".');
+      });
+    } else if (action === 'download') download(p);
+    else { prepareFile(p); showToast('Getting your photo ready. Tap again in a moment.'); }
   }
 
   document.getElementById('lb-close').addEventListener('click', closeViewer);
-  document.getElementById('lb-save').addEventListener('click', save);
+  saveBtn.addEventListener('click', save);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId !== null) closeViewer(); });
 
   connectLive(slug, {

@@ -26,3 +26,16 @@ test('removePhoto removes by id', () => {
   assert.deepEqual(removePhoto([p(3), p(2), p(1)], 2).map((x) => x.id), [3, 1]);
   assert.deepEqual(removePhoto([p(1)], 9).map((x) => x.id), [1]);
 });
+
+test('connectLive fetches the list immediately even when EventSource exists but never opens', async (t) => {
+  const { connectLive } = require('../public/live');
+  const saved = { fetch: global.fetch, ES: global.EventSource };
+  t.after(() => { global.fetch = saved.fetch; global.EventSource = saved.ES; });
+  global.EventSource = class { addEventListener() {} close() {} };
+  global.fetch = async () => ({ ok: true, json: async () => [{ id: 1, version: 1 }] });
+  let got;
+  const stop = connectLive('s', { onPhoto() {}, onHide() {}, onResync: (l) => { got = l; } });
+  await new Promise((r) => setTimeout(r, 20));
+  stop();
+  assert.deepEqual(got, [{ id: 1, version: 1 }]);
+});

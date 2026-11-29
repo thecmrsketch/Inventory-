@@ -54,12 +54,13 @@ function galleryPage(event) {
     <div class="lb-img"><img id="lb-img" alt="Portrait, full size"></div>
     <div class="lb-actions">
       <button type="button" class="btn-save" id="lb-save">Save to Photos</button>
-      <div class="lb-sub">Full resolution, ready to share</div>
+      <div class="lb-sub">Full resolution. On iPhone you can also press and hold the photo and tap "Save to Photos".</div>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
   </div>
 </main>
 <script src="/assets/live.js"></script>
+<script src="/assets/save.js"></script>
 <script src="/assets/gallery.js"></script>
 </body>
 </html>

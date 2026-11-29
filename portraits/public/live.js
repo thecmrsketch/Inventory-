@@ -42,7 +42,7 @@
       source.addEventListener('hide', (e) => { try { onHide(JSON.parse(e.data).id); } catch (err) { /* ignore bad frame */ } });
     }
     const timer = setInterval(resync, 10000);
-    if (!source) resync();
+    resync(); // don't wait for the stream to open (or the first poll) to show the first list
 
     return function stop() {
       stopped = true;

@@ -16,6 +16,15 @@ function createStorage(dir) {
   // Decode, apply EXIF orientation, and render both sizes. Throws on undecodable input.
   async function prepare(buf) {
     const oriented = sharp(buf).rotate();
+    const meta = await sharp(buf).metadata();
+    const asIs = meta.format === 'jpeg' && (!meta.orientation || meta.orientation === 1)
+      && meta.width > 0 && meta.height > 0 && Math.max(meta.width, meta.height) <= FULL_EDGE;
+    if (asIs) {
+      // Already sized and upright (the uploader encoded it once): keep the bytes, no second JPEG pass.
+      const thumb = await oriented.clone().resize(THUMB_EDGE, THUMB_EDGE, { fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 80 }).toBuffer();
+      return { full: buf, thumb, width: meta.width, height: meta.height };
+    }
     const [full, thumb] = await Promise.all([
       oriented.clone().resize(FULL_EDGE, FULL_EDGE, { fit: 'inside', withoutEnlargement: true })
         .jpeg({ quality: 90 }).toBuffer({ resolveWithObject: true }),
