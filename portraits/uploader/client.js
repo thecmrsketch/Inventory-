@@ -25,7 +25,7 @@ function createClient({ server, slug, token, fetch = globalThis.fetch, timeoutMs
     }),
     hide: (id) => call(`${base}/${encodeURIComponent(id)}/hide`, { method: 'POST', headers: auth }),
     unhide: (id) => call(`${base}/${encodeURIComponent(id)}/unhide`, { method: 'POST', headers: auth }),
-    last: () => call(`${base}/last`, { headers: auth }),
+    last: async () => (await call(`${base}/last`, { headers: auth })).photo ?? null,
   };
 }
 

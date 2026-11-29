@@ -34,10 +34,11 @@ async function scanReady(dir, prevSnapshot = new Map(), { now = Date.now } = {})
     const since = same ? prev.since : t;
     snapshot.set(name, { size: st.size, mtimeMs: st.mtimeMs, since });
     if (same && t - since >= STABLE_MS) {
-      try { if (await endsWithEoi(full, st.size)) ready.push(name); } catch { /* vanished */ }
+      try { if (await endsWithEoi(full, st.size)) ready.push({ name, mtimeMs: st.mtimeMs }); } catch { /* vanished */ }
     }
   }
-  return { ready, snapshot };
+  ready.sort((a, b) => a.mtimeMs - b.mtimeMs || (a.name < b.name ? -1 : 1)); // arrival order
+  return { ready: ready.map((r) => r.name), snapshot };
 }
 
 module.exports = { scanReady, STABLE_MS };

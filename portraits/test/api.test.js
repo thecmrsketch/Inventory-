@@ -37,6 +37,15 @@ async function setup(t, { failWrites = 0 } = {}) {
   return { base, db, event, events, upload, list, post, ctl };
 }
 
+test('last returns null photo when the event has none', async (t) => {
+  const { base, event } = await setup(t);
+  const res = await fetch(`${base}/api/events/${event.slug}/photos/last`, { headers: { Authorization: `Bearer ${event.upload_token}` } });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { photo: null });
+  const bad = await fetch(`${base}/api/events/nope/photos/last`, { headers: { Authorization: `Bearer ${event.upload_token}` } });
+  assert.equal(bad.status, 404);
+});
+
 test('upload creates and lists', async (t) => {
   const { base, upload, list } = await setup(t);
   const res = await upload(await makeJpeg(100));

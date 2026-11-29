@@ -86,7 +86,7 @@ function createApp({ db, storage, bus, password }) {
 
   app.get('/api/events/:slug/photos/last', eventAuth, (req, res) => {
     const p = db.lastPhoto(req.event.id);
-    if (!p) return res.status(404).json({ error: 'no photos' });
+    if (!p) return res.json({ photo: null });
     res.json({ photo: { ...publicView(req.event.slug, p), fileName: p.file_name, hash: p.hash, hidden: !!p.hidden } });
   });
 

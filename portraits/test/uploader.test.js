@@ -206,3 +206,56 @@ test('client: headers, error mapping', async () => {
   const down = createClient({ server: 'http://s', slug: 'sl', token: 't', fetch: async () => { throw new Error('ECONNRESET'); } });
   await assert.rejects(down.upload('a.jpg', Buffer.from('x')), RetryableError);
 });
+
+test('re-export during an in-flight upload is uploaded afterwards', async (t) => {
+  let release; const gate = new Promise((r) => { release = r; });
+  const calls = [];
+  const client = { async upload(name, buf) { calls.push(buf); if (calls.length === 1) await gate; return { photo: { id: calls.length }, change: 'created' }; } };
+  const h = await harness(t, { client });
+  const f = path.join(h.dir, 'x.jpg');
+  const v1 = await jpeg(10); const v2 = await jpeg(240);
+  fs.writeFileSync(f, v1);
+  await h.engine.scan(); h.now.advance(2000); await h.engine.scan();
+  await new Promise((r) => setTimeout(r, 20)); // v1 now blocked in flight
+  assert.equal(h.engine.state().queued, 1, 'in-flight file counted once');
+  assert.equal(h.engine.state().recent[0].status, 'uploading');
+  fs.writeFileSync(f, v2);
+  h.now.advance(2000); await h.engine.scan(); h.now.advance(2000); await h.engine.scan();
+  release(); await h.engine.idle();
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1].equals(v2));
+  assert.equal(h.ledger.get('x.jpg').photoId, 2);
+  assert.equal(h.engine.state().queued, 0);
+});
+
+test('files ready in the same scan upload in mtime order', async (t) => {
+  const h = await harness(t);
+  const b = await jpeg(10);
+  fs.writeFileSync(path.join(h.dir, 'a.jpg'), b); fs.utimesSync(path.join(h.dir, 'a.jpg'), 3000, 3000);
+  fs.writeFileSync(path.join(h.dir, 'b.jpg'), await jpeg(20)); fs.utimesSync(path.join(h.dir, 'b.jpg'), 1000, 1000);
+  fs.writeFileSync(path.join(h.dir, 'c.jpg'), await jpeg(30)); fs.utimesSync(path.join(h.dir, 'c.jpg'), 2000, 2000);
+  await h.cycle();
+  assert.deepEqual(h.client.calls.map((c) => c.name), ['b.jpg', 'c.jpg', 'a.jpg']);
+});
+
+test('start scans on the injected interval and stop cancels it', async (t) => {
+  const dir = tmp(t); const now = clock();
+  const ledger = openLedger(path.join(tmp(t), 'l.json'));
+  const client = fakeClient();
+  let tick = null; let cleared = false;
+  const timers = { setInterval: (fn, ms) => { tick = { fn, ms }; return 7; }, clearInterval: (id) => { cleared = id === 7; } };
+  const engine = createEngine({ dir, ledger, client, resize: async (b) => b, now, timers, scanIntervalMs: 1234, sleep: async () => {} });
+  fs.writeFileSync(path.join(dir, 'x.jpg'), await jpeg(10));
+  engine.start();
+  assert.equal(tick.ms, 1234);
+  await engine.idle();           // first scan (immediate) only records the snapshot
+  now.advance(2000); tick.fn(); await engine.idle();
+  assert.deepEqual(client.calls.map((c) => c.name), ['x.jpg']);
+  engine.stop();
+  assert.ok(cleared);
+});
+
+test('client.last returns null when there are no photos', async () => {
+  const c = createClient({ server: 'http://s', slug: 'sl', token: 't', fetch: async () => ({ status: 200, json: async () => ({ photo: null }) }) });
+  assert.equal(await c.last(), null);
+});

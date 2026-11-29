@@ -10,7 +10,7 @@ const BACKOFF_MAX_MS = 60000;
 const RECENT_MAX = 50;
 const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now = Date.now, sleep = realSleep }) {
+function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now = Date.now, sleep = realSleep, timers = { setInterval, clearInterval } }) {
   const emitter = new EventEmitter();
   const queue = [];            // file names, arrival order, no duplicates
   const sigs = new Map();      // name -> "size:mtime" already handled or queued
@@ -22,6 +22,7 @@ function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now 
   let pumping = null;
   let scanning = null;
   let uploading = null;
+  const dirty = new Set();     // names that changed again while uploading
 
   const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
@@ -36,7 +37,7 @@ function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now 
   function state() {
     return {
       online,
-      queued: queue.length + (uploading ? 1 : 0),
+      queued: queue.length, // includes the file currently uploading
       uploaded: Object.keys(ledger.all()).length,
       recent: [...recent.values()].reverse(),
     };
@@ -54,6 +55,7 @@ function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now 
       sigs.set(name, sig);
       const rec = ledger.get(name);
       if (rec && rec.hash === sha(buf)) continue; // already uploaded
+      if (uploading === name) { dirty.add(name); continue; } // re-run after the in-flight upload
       if (!queue.includes(name)) queue.push(name); // latest content is read at upload time
       setRecent(name, 'waiting');
     }
@@ -106,6 +108,7 @@ function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now 
             continue;
           }
           queue.shift();
+          if (dirty.delete(name)) { queue.push(name); setRecent(name, 'waiting'); }
           delay = BACKOFF_START_MS;
           if (!online) { online = true; emitter.emit('change'); }
         }
@@ -128,11 +131,11 @@ function createEngine({ dir, ledger, client, resize, scanIntervalMs = 2000, now 
       if (timer) return;
       stopped = false;
       scan().catch((e) => emitter.emit('error-scan', e));
-      timer = setInterval(() => scan().catch((e) => emitter.emit('error-scan', e)), scanIntervalMs);
+      timer = timers.setInterval(() => scan().catch((e) => emitter.emit('error-scan', e)), scanIntervalMs);
     },
     stop() {
       stopped = true;
-      if (timer) clearInterval(timer);
+      if (timer) timers.clearInterval(timer);
       timer = null;
     },
   });
