@@ -6,11 +6,12 @@ const sharp = require('sharp');
 const FULL_EDGE = 3000;
 const THUMB_EDGE = 600;
 
+// Content-addressed: files are named by the sha256 of the uploaded bytes, so they can be
+// written before the DB row exists and a failed write can never leave a broken record.
 function createStorage(dir) {
   const eventDir = (eventId) => path.join(dir, 'photos', String(eventId));
-  const base = (eventId, photoId, version) => path.join(eventDir(eventId), `${photoId}-v${version}`);
-  const fullPath = (eventId, photoId, version) => `${base(eventId, photoId, version)}.jpg`;
-  const thumbPath = (eventId, photoId, version) => `${base(eventId, photoId, version)}.thumb.jpg`;
+  const fullPath = (eventId, hash) => path.join(eventDir(eventId), `${hash}.jpg`);
+  const thumbPath = (eventId, hash) => path.join(eventDir(eventId), `${hash}.thumb.jpg`);
 
   // Decode, apply EXIF orientation, and render both sizes. Throws on undecodable input.
   async function prepare(buf) {
@@ -24,42 +25,27 @@ function createStorage(dir) {
     return { full: full.data, thumb, width: full.info.width, height: full.info.height };
   }
 
-  async function write(eventId, photoId, version, prepared) {
+  const has = (eventId, hash) => fs.existsSync(fullPath(eventId, hash)) && fs.existsSync(thumbPath(eventId, hash));
+
+  async function write(eventId, hash, prepared) {
     await fs.promises.mkdir(eventDir(eventId), { recursive: true });
-    const files = [[fullPath(eventId, photoId, version), prepared.full],
-                   [thumbPath(eventId, photoId, version), prepared.thumb]];
-    for (const [file, data] of files) { // temp + rename so readers never see a partial file
-      const tmp = `${file}.tmp`;
+    for (const [file, data] of [[thumbPath(eventId, hash), prepared.thumb], [fullPath(eventId, hash), prepared.full]]) {
+      const tmp = `${file}.tmp`; // temp + rename so readers never see a partial file
       await fs.promises.writeFile(tmp, data);
       await fs.promises.rename(tmp, file);
     }
-    // Drop older versions of this photo.
-    const keep = `${photoId}-v${version}.`;
-    const mine = new RegExp(`^${photoId}-v\\d+\\.`);
-    for (const name of await fs.promises.readdir(eventDir(eventId))) {
-      if (mine.test(name) && !name.startsWith(keep)) {
-        await fs.promises.rm(path.join(eventDir(eventId), name), { force: true });
-      }
-    }
   }
 
-  return {
-    prepare,
-    write,
-    async save(eventId, photoId, version, buf) {
-      const prepared = await prepare(buf);
-      await write(eventId, photoId, version, prepared);
-      return { width: prepared.width, height: prepared.height };
-    },
-    exists(eventId, photoId, version) {
-      return fs.existsSync(fullPath(eventId, photoId, version)) && fs.existsSync(thumbPath(eventId, photoId, version));
-    },
-    fullPath,
-    thumbPath,
-    async removeEvent(eventId) {
-      await fs.promises.rm(eventDir(eventId), { recursive: true, force: true });
-    },
-  };
+  async function remove(eventId, hash) {
+    await Promise.all([fullPath(eventId, hash), thumbPath(eventId, hash)]
+      .map((f) => fs.promises.rm(f, { force: true })));
+  }
+
+  async function removeEvent(eventId) {
+    await fs.promises.rm(eventDir(eventId), { recursive: true, force: true });
+  }
+
+  return { prepare, has, write, remove, removeEvent, fullPath, thumbPath };
 }
 
 module.exports = { createStorage };

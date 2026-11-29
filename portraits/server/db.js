@@ -107,6 +107,12 @@ function openDb(file) {
       q.replacePhoto.run(hash, width, height, now(), existing.id);
       return { photo: q.photoById.get(eventId, existing.id), change: 'replaced' };
     },
+    getPhoto(eventId, photoId) {
+      return q.photoById.get(eventId, photoId) || null;
+    },
+    getPhotoByName(eventId, fileName) {
+      return q.photoByName.get(eventId, fileName) || null;
+    },
     setHidden(eventId, photoId, hidden) {
       q.setHidden.run(hidden ? 1 : 0, eventId, photoId);
       return q.photoById.get(eventId, photoId) || null;

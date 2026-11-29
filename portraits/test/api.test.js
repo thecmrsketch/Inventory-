@@ -13,12 +13,19 @@ async function makeJpeg(shade, w = 80, h = 60) {
     .grayscale().jpeg().toBuffer();
 }
 
-async function setup(t) {
+async function setup(t, { failWrites = 0 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'portraits-api-'));
   const db = openDb(':memory:');
   const events = [];
   const bus = { publish: (...a) => events.push(a) };
-  const server = createApp({ db, storage: createStorage(dir), bus, password: 'pw' }).listen(0);
+  const storage = createStorage(dir);
+  const realWrite = storage.write;
+  const ctl = { failNext: failWrites };
+  storage.write = async (...a) => {
+    if (ctl.failNext > 0) { ctl.failNext--; throw new Error('disk full'); }
+    return realWrite(...a);
+  };
+  const server = createApp({ db, storage, bus, password: 'pw' }).listen(0);
   t.after(() => { server.close(); db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   const base = `http://127.0.0.1:${server.address().port}`;
   const event = db.createEvent({ names: 'A & B', date: '2026-06-01' });
@@ -27,7 +34,7 @@ async function setup(t) {
       headers: { 'Content-Type': type, 'X-File-Name': name, Authorization: `Bearer ${token}` } });
   const list = async () => (await fetch(`${base}/g/${event.slug}/photos.json`)).json();
   const post = (p) => fetch(`${base}${p}`, { method: 'POST', headers: { Authorization: `Bearer ${event.upload_token}` } });
-  return { base, db, event, events, upload, list, post };
+  return { base, db, event, events, upload, list, post, ctl };
 }
 
 test('upload creates and lists', async (t) => {
@@ -105,4 +112,35 @@ test('noindex', async (t) => {
   assert.equal(robots.headers.get('x-robots-tag'), 'noindex');
   assert.equal((await fetch(`${base}/g/${event.slug}/photos.json`)).headers.get('x-robots-tag'), 'noindex');
   assert.equal((await fetch(`${base}/healthz`)).status, 200);
+});
+
+test('failed write on create: 500, nothing listed, retry creates and publishes once', async (t) => {
+  const { upload, list, events, ctl } = await setup(t, { failWrites: 1 });
+  const a = await makeJpeg(100);
+  assert.equal((await upload(a)).status, 500);
+  assert.deepEqual(await list(), []);
+  const retry = await upload(a);
+  assert.equal(retry.status, 201);
+  assert.equal((await retry.json()).change, 'created');
+  assert.equal((await list()).length, 1);
+  assert.deepEqual(events.map((e) => e[1]), ['photo']);
+  assert.equal(ctl.failNext, 0);
+});
+
+test('failed write on replace keeps the previous version serving; retry replaces', async (t) => {
+  const { base, upload, list, ctl } = await setup(t);
+  await upload(await makeJpeg(100));
+  const before = (await list())[0];
+  const b = await makeJpeg(200);
+  ctl.failNext = 1;
+  assert.equal((await upload(b)).status, 500);
+  const during = await list();
+  assert.deepEqual(during, [before]);
+  assert.equal((await fetch(base + during[0].thumb)).status, 200);
+  assert.equal((await fetch(base + during[0].full)).status, 200);
+  const retry = await (await upload(b)).json();
+  assert.equal(retry.change, 'replaced');
+  assert.equal(retry.photo.version, 2);
+  assert.equal((await fetch(base + before.thumb)).status, 404);
+  assert.equal((await fetch(base + retry.photo.thumb)).status, 200);
 });
