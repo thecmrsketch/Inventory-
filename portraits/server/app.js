@@ -1,5 +1,7 @@
 const crypto = require('node:crypto');
+const path = require('node:path');
 const express = require('express');
+const { galleryPage } = require('./pages');
 
 function createApp({ db, storage, bus, password }) {
   const app = express();
@@ -85,6 +87,14 @@ function createApp({ db, storage, bus, password }) {
     const p = db.lastPhoto(req.event.id);
     if (!p) return res.status(404).json({ error: 'no photos' });
     res.json({ photo: { ...publicView(req.event.slug, p), fileName: p.file_name, hash: p.hash, hidden: !!p.hidden } });
+  });
+
+  app.use('/assets', express.static(path.join(__dirname, '..', 'public'), { maxAge: '5m' }));
+
+  app.get('/g/:slug', (req, res) => {
+    const event = db.getEventBySlug(req.params.slug);
+    if (!event) return res.status(404).type('text/plain').send('Not found');
+    res.set('Cache-Control', 'no-cache').type('html').send(galleryPage(event));
   });
 
   app.get('/g/:slug/photos.json', (req, res) => {
