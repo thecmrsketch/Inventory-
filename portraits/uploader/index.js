@@ -62,6 +62,7 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
 
   let engine = null;
   let client = null;
+  let scanError = null; // {message, at}: last time the engine could not read the folder
   let setupProblem = false; // last server call said the setup code is wrong (401/404)
   const sseClients = new Set();
 
@@ -88,6 +89,7 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
   function restartEngine() {
     stopEngine();
     setupProblem = false;
+    scanError = null;
     client = null;
     const hasServer = config.server && config.slug && config.token;
     if (!injectedClient && !hasServer) return;
@@ -96,7 +98,7 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
     const ledger = openLedger(path.join(configDir, `ledger-${config.slug || 'event'}.json`));
     engine = createEngine({ dir: config.folder, ledger, client, resize: resizeForUpload, scanIntervalMs });
     engine.on('change', broadcast);
-    engine.on('error-scan', broadcast);
+    engine.on('error-scan', (e) => { scanError = { message: e && e.message, at: Date.now() }; broadcast(); });
     engine.start();
   }
 
@@ -104,12 +106,18 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
     const s = engine ? engine.state() : { online: true, queued: 0, uploaded: 0, recent: [] };
     const hasServer = !!(config.server && config.slug && config.token) || !!injectedClient;
     const folderOk = !!config.folder && isDir(config.folder);
+    const failed = s.recent.filter((r) => r.status === 'error');
     let status;
     if (!hasServer) status = { kind: 'setup-needed', title: 'Not set up yet', detail: 'Paste the setup code from the admin page below.' };
     else if (setupProblem) status = { kind: 'setup-problem', title: 'Setup problem — check the setup code', detail: 'The gallery did not accept this laptop. Paste a fresh setup code from the admin page. Photos will be sent again automatically.' };
     else if (!config.folder) status = { kind: 'setup-needed', title: 'Choose the folder to watch', detail: 'Type or paste the folder Evoto exports into.' };
     else if (!folderOk) status = { kind: 'folder-missing', title: 'Cannot find the export folder', detail: `The folder ${config.folder} is missing. Check the spelling, or that the drive is plugged in.` };
+    else if (scanError && Date.now() - scanError.at < Math.max(2 * scanIntervalMs, 1000) + 500) status = { kind: 'folder-unreadable', title: "Can't read the export folder", detail: `The uploader could not look inside ${config.folder}. Check that the folder and its drive are still available and that the Mac allows access to it.` };
     else if (!s.online) status = { kind: 'offline', title: 'Offline — will upload when back', detail: 'No internet right now. Photos are kept safe and will upload by themselves.' };
+    else if (failed.length) {
+      const names = failed.slice(0, 3).map((r) => r.name).join(', ') + (failed.length > 3 ? ` and ${failed.length - 3} more` : '');
+      status = { kind: 'file-error', title: `${failed.length} photo${failed.length === 1 ? '' : 's'} could not upload: ${names}`, detail: 'The gallery did not accept these files. Export them again from Evoto (as normal JPEG files) and they will be sent.' };
+    }
     else if (s.queued > 0) status = { kind: 'uploading', title: 'Online · uploading', detail: '' };
     else status = { kind: 'ready', title: 'Online · all uploaded', detail: '' };
     const galleryUrl = config.server && config.slug ? `${config.server}/g/${config.slug}` : '';
@@ -187,7 +195,7 @@ async function startUploader({ configDir = defaultConfigDir(), port = DEFAULT_PO
           if (body.setupCode && String(body.setupCode).trim()) Object.assign(next, parseSetupCode(body.setupCode));
           if (body.folder !== undefined && String(body.folder).trim()) {
             const f = cleanFolder(body.folder);
-            if (!isDir(f)) throw new Error(`I cannot find a folder at "${f}". Check the spelling, or drag the folder into Terminal to see its path.`);
+            if (!isDir(f)) throw new Error(`I cannot find a folder at "${f}". Check the spelling, or copy the folder's path from Finder (right-click the folder, hold Option, choose \"Copy ... as Pathname\").`);
             next.folder = f;
           }
         } catch (e) {

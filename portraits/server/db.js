@@ -70,7 +70,7 @@ function openDb(file) {
     setHidden: db.prepare('UPDATE photos SET hidden = ? WHERE event_id = ? AND id = ?'),
     listVisible: db.prepare('SELECT * FROM photos WHERE event_id = ? AND hidden = 0 ORDER BY id DESC'),
     listAll: db.prepare('SELECT * FROM photos WHERE event_id = ? ORDER BY id DESC'),
-    lastPhoto: db.prepare('SELECT * FROM photos WHERE event_id = ? ORDER BY updated_at DESC, id DESC LIMIT 1'),
+    lastPhoto: db.prepare('SELECT * FROM photos WHERE event_id = ? AND hidden = 0 ORDER BY updated_at DESC, id DESC LIMIT 1'),
   };
 
   return {

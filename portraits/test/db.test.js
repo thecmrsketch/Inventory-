@@ -61,3 +61,16 @@ test('archived not found', () => {
   db.archiveEvent(e.id);
   assert.equal(db.getEventBySlug(e.slug), null);
 });
+
+test('lastPhoto skips hidden photos', () => {
+  const db = openDb(':memory:');
+  const e = db.createEvent({ names: 'A & B', date: '2026-06-01' });
+  const a = db.upsertPhoto(e.id, photo('h1', { fileName: 'one.jpg' }));
+  const b = db.upsertPhoto(e.id, photo('h2', { fileName: 'two.jpg' }));
+  const idOf = (r) => (r.photo || r).id;
+  assert.equal(db.lastPhoto(e.id).file_name, 'two.jpg');
+  db.setHidden(e.id, idOf(b), true);
+  assert.equal(db.lastPhoto(e.id).file_name, 'one.jpg');
+  db.setHidden(e.id, idOf(a), true);
+  assert.equal(db.lastPhoto(e.id), null);
+});

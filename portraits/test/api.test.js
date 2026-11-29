@@ -95,7 +95,7 @@ test('hide removes from public list and publishes', async (t) => {
   assert.deepEqual(events.at(-1).slice(1), ['hide', { id: photo.id }]);
   assert.equal((await fetch(base + photo.thumb)).status, 404);
   const last = await fetch(`${base}/api/events/${event.slug}/photos/last`, { headers: { Authorization: `Bearer ${event.upload_token}` } });
-  assert.equal((await last.json()).photo.id, photo.id);
+  assert.equal((await last.json()).photo, null); // hidden photos are not 'last' (no double-hide)
   await post(`/api/events/${event.slug}/photos/${photo.id}/unhide`);
   assert.equal((await list()).length, 1);
   assert.equal(events.at(-1)[1], 'photo');

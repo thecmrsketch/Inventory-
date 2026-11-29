@@ -10,7 +10,7 @@ Photos you export from Evoto appear in a private gallery for guests a few second
    - The first time, macOS may say it cannot open it. Right-click the file, choose **Open**, then **Open** again.
    - A Terminal window opens and a page called "Portrait Uploader" opens in your browser. Leave the Terminal window open all day. Closing it stops the uploads.
 4. On the page, under **Setup**, paste the **setup code** from the admin page of your gallery.
-5. In the same box, type the folder Evoto exports into (tip: drag the folder into the Terminal window to see its path), then press **Save**.
+5. In the same box, type the folder Evoto exports into (tip: in Finder, right-click the folder, hold the Option key, and choose "Copy ... as Pathname", then paste), then press **Save**. Set Evoto's export destination to that same Selects folder.
 6. Export a portrait from Evoto. It should show in "Recent exports" and then "In the gallery".
 
 Reading the page: a green "Online" means all is well. A big orange or red message at the top means something needs you: "Offline" (photos wait and upload when the internet returns), "Setup problem" (paste a fresh setup code), or "Cannot find the export folder".

@@ -108,3 +108,66 @@ test('401 on upload shows the setup problem state; saving config retries the fil
   assert.deepEqual(uploaded, ['one.jpg']);
   assert.equal((await readState(app)).status.kind === 'setup-problem', false);
 });
+
+const { RetryableError } = require('../uploader/client');
+const tinyJpeg = () => sharp({ create: { width: 40, height: 50, channels: 3, background: '#888' } }).jpeg().toBuffer();
+async function waitKind(app, kind, tries = 80) {
+  let s;
+  for (let i = 0; i < tries; i++) { s = await readState(app); if (s.status.kind === kind) return s; await new Promise((r) => setTimeout(r, 100)); }
+  return s;
+}
+
+test('a rejected file (not a setup problem) shows a prominent file-error banner, cleared once it succeeds', async (t) => {
+  let mode = 'bad'; const names = [];
+  const client = {
+    last: async () => null, hide: async () => ({}), unhide: async () => ({}),
+    upload: async (name) => { if (mode === 'bad') throw new FatalError('HTTP 415'); names.push(name); return { photo: { id: 'p' } }; },
+  };
+  const { app, folder } = await launch(t, client);
+  fs.writeFileSync(path.join(folder, 'DSC_1.jpg'), await tinyJpeg());
+  let s = await waitKind(app, 'file-error');
+  assert.equal(s.status.kind, 'file-error');
+  assert.match(s.status.title, /1 photo could not upload: DSC_1\.jpg/);
+  mode = 'ok';
+  // new export of the same name with different content gets retried by the scan
+  fs.writeFileSync(path.join(folder, 'DSC_1.jpg'), await sharp({ create: { width: 60, height: 50, channels: 3, background: '#222' } }).jpeg().toBuffer());
+  s = await waitKind(app, 'ready');
+  assert.equal(s.status.kind, 'ready');
+  assert.deepEqual(names, ['DSC_1.jpg']);
+});
+
+test('unreadable folder shows a banner that clears after a good scan', async (t) => {
+  const client = { last: async () => null, hide: async () => ({}), unhide: async () => ({}), upload: async () => ({}) };
+  const { app } = await launch(t, client);
+  app.engine.emit('error-scan', new Error('EACCES'));
+  let s = await readState(app);
+  assert.equal(s.status.kind, 'folder-unreadable');
+  assert.match(s.status.title, /Can't read the export folder/);
+  s = await waitKind(app, 'ready', 100);
+  assert.equal(s.status.kind, 'ready');
+});
+
+test('offline while retrying, back to normal after success', async (t) => {
+  let down = true;
+  const client = {
+    last: async () => null, hide: async () => ({}), unhide: async () => ({}),
+    upload: async () => { if (down) throw new RetryableError('network'); return { photo: { id: 'p' } }; },
+  };
+  const { app, folder } = await launch(t, client);
+  fs.writeFileSync(path.join(folder, 'a.jpg'), await tinyJpeg());
+  let s = await waitKind(app, 'offline');
+  assert.equal(s.status.kind, 'offline');
+  assert.match(s.status.title, /Offline/);
+  down = false;
+  s = await waitKind(app, 'ready', 120); // engine backs off 2s, then retries
+  assert.equal(s.status.kind, 'ready');
+  assert.equal(s.uploaded, 1);
+});
+
+test('folder-missing when the watched folder disappears', async (t) => {
+  const client = { last: async () => null, hide: async () => ({}), unhide: async () => ({}), upload: async () => ({}) };
+  const { app, folder } = await launch(t, client);
+  fs.rmSync(folder, { recursive: true, force: true });
+  const s = await readState(app);
+  assert.equal(s.status.kind, 'folder-missing');
+});

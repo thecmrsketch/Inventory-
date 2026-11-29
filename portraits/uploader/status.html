@@ -111,7 +111,7 @@ let opened = false;
 
 function render(s) {
   const k = s.status.kind;
-  const level = (k === 'setup-problem' || k === 'folder-missing') ? 'bad' : (k === 'offline' || k === 'setup-needed') ? 'warn' : 'ok';
+  const level = (k === 'setup-problem' || k === 'folder-missing' || k === 'folder-unreadable' || k === 'file-error') ? 'bad' : (k === 'offline' || k === 'setup-needed') ? 'warn' : 'ok';
   const banner = $('banner');
   if (level === 'ok' || k === 'uploading') banner.style.display = 'none';
   else { banner.style.display = 'block'; banner.className = 'banner' + (level === 'warn' ? ' warn' : ''); $('banner-t').textContent = s.status.title; $('banner-d').textContent = s.status.detail; }
@@ -157,8 +157,10 @@ async function post(url, body) {
 $('hide-btn').onclick = () => { $('hide-msg').textContent = ''; $('confirm').classList.add('show'); };
 $('confirm-no').onclick = () => $('confirm').classList.remove('show');
 $('confirm-yes').onclick = async () => {
+  $('confirm-yes').disabled = true;
   $('confirm').classList.remove('show');
   const r = await post('/hide-last');
+  $('confirm-yes').disabled = false;
   setMsg($('hide-msg'), r.message, r.ok);
 };
 $('form').onsubmit = async (e) => {
