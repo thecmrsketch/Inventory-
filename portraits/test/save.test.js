@@ -16,7 +16,12 @@ test('no share support -> download (ready or not)', () => {
   assert.equal(saveAction(file, { share: () => {} }), 'download');
   assert.equal(saveAction(file, undefined), 'download');
 });
-test('canShare rejects files, or preparing failed -> download', () => {
+test('canShare rejects the file -> download', () => {
   assert.equal(saveAction(file, canNav(false)), 'download');
-  assert.equal(saveAction(null, canNav(), true), 'download');
+});
+test('prepare failed on a share-capable device -> retry, never download', () => {
+  assert.equal(saveAction(null, canNav(), true), 'retry');
+});
+test('prepare failed without share support -> download', () => {
+  assert.equal(saveAction(null, {}, true), 'download');
 });

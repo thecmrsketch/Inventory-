@@ -15,6 +15,7 @@
   const fresh = new Set();       // ids that arrived while the page was open and haven't been opened yet
   const tiles = new Map();       // id -> { el, version }
   let openId = null;
+  let shownKey = null;           // id:version the viewer is showing
   let toastTimer = null;
 
   const fileName = (p) => `portrait-${String(p.id).padStart(4, '0')}.jpg`;
@@ -56,7 +57,7 @@
     if (openId !== null) {
       const p = photos.find((x) => x.id === openId);
       if (!p) closeViewer();
-      else if (lbImg.getAttribute('src') !== p.full) { lbImg.src = p.full; prepareFile(p); }
+      else if (shownKey !== p.id + ':' + p.version) { shownKey = p.id + ':' + p.version; setViewerSrc(p.thumb); prepareFile(p); }
     }
   }
 
@@ -79,8 +80,13 @@
     if (!p) return;
     openId = id;
     fresh.delete(id);
-    lbImg.src = p.full;
+    setViewerSrc(p.thumb);
+    shownKey = p.id + ':' + p.version;
     prepareFile(p);
+    if (prep && prep.key === shownKey) { // reopened: prefetch may already be done (or failed)
+      if (prep.file) { const u = URL.createObjectURL(prep.file); setViewerSrc(u, u); }
+      else if (prep.failed) lbImg.src = p.full;
+    }
     lbFrame.textContent = fileName(p);
     toast.hidden = true;
     lb.hidden = false;
@@ -91,6 +97,7 @@
 
   function closeViewer() {
     openId = null;
+    shownKey = null;
     lb.hidden = true;
     document.body.style.overflow = '';
   }
@@ -100,22 +107,41 @@
   const saveBtn = document.getElementById('lb-save');
   let prep = null; // { key, file, failed }
 
+  const PREP_TIMEOUT_MS = 25000;
+  let shownUrl = null; // object URL currently in the viewer, revoked when replaced
+
+  function setViewerSrc(src, objectUrl) {
+    lbImg.src = src;
+    if (shownUrl) URL.revokeObjectURL(shownUrl);
+    shownUrl = objectUrl || null;
+  }
+
   function updateSaveBtn() {
-    const waiting = prep && !prep.file && !prep.failed && PortraitSave.saveAction(null, navigator) === 'preparing';
-    saveBtn.disabled = !!waiting;
+    const waiting = !!prep && !prep.file && !prep.failed
+      && PortraitSave.saveAction(null, navigator) === 'preparing';
+    saveBtn.disabled = waiting;
     saveBtn.textContent = waiting ? 'Preparing\u2026' : 'Save to Photos';
   }
 
-  function prepareFile(p) {
+  // One full download per photo: the viewer shows the thumbnail, then swaps to the prefetched blob.
+  function prepareFile(p, force) {
     const key = p.id + ':' + p.version;
-    if (prep && prep.key === key) return;
+    if (prep && prep.key === key && !(force && prep.failed)) return;
     const mine = { key, file: null, failed: false };
     prep = mine;
-    fetch(p.full)
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), PREP_TIMEOUT_MS);
+    fetch(p.full, { signal: ac.signal })
       .then((res) => { if (!res.ok) throw new Error('fetch failed'); return res.blob(); })
-      .then((blob) => { mine.file = new File([blob], fileName(p), { type: 'image/jpeg' }); })
-      .catch(() => { mine.failed = true; })
-      .then(() => { if (prep === mine) updateSaveBtn(); });
+      .then((blob) => {
+        mine.file = new File([blob], fileName(p), { type: 'image/jpeg' });
+        if (prep === mine && openId === p.id) { const u = URL.createObjectURL(blob); setViewerSrc(u, u); }
+      })
+      .catch(() => {
+        mine.failed = true;
+        if (prep === mine && openId === p.id && !shownUrl) lbImg.src = p.full; // let the browser show it directly
+      })
+      .then(() => { clearTimeout(timer); if (prep === mine) updateSaveBtn(); });
     updateSaveBtn();
   }
 
@@ -141,7 +167,10 @@
         showToast('Could not open the share sheet. Press and hold the photo and tap "Save to Photos".');
       });
     } else if (action === 'download') download(p);
-    else { prepareFile(p); showToast('Getting your photo ready. Tap again in a moment.'); }
+    else if (action === 'retry') {
+      prepareFile(p, true);
+      showToast('Hmm, that did not load. Trying again. You can also press and hold the photo and tap "Save to Photos".');
+    } else { prepareFile(p); showToast('Getting your photo ready. Tap again in a moment.'); }
   }
 
   document.getElementById('lb-close').addEventListener('click', closeViewer);
