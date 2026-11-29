@@ -39,7 +39,7 @@ Success: guests scan a QR code, see their portrait appear in a live gallery shor
 ## Constraints
 
 - It has to be ready and tested before the wedding next week (around December 5, 2026).
-- Evoto runs on the photographer's laptop. The uploader must run alongside it on that laptop. *(My call: macOS, Node-based. Confirm.)*
+- Evoto runs on the photographer's laptop. The uploader must run alongside it on that laptop, which is a Mac (confirmed). The uploader is Node-based.
 - Uploads may go over a phone hotspot, so file sizes matter.
 - Hosting: the same as the studio's Inventory app (Node.js + Express, hosted on Railway) so there's one way of running things.
 
@@ -59,6 +59,10 @@ The photographer picked approach 1, with approach 2 possible later.
   - **Reception slideshow (optional):** the newest two portraits side by side, cycling, with the couple's names, the QR code, "Scan to save your portrait", and a count.
   - **Laptop uploader:** online/offline status, the folder being watched, the gallery link, the gallery count and the number waiting to upload, recent exports with their status, a "Hide last photo" button and a "Show QR sign" button.
 - **Visual direction:** monochrome to match the photos: a white gallery, Bodoni-style serif for the names, a clean sans for everything else.
+
+## Known Evoto behavior
+
+- Exports keep the exact file name the camera gave the frame (for example `DSC_1234.jpg`), so names can repeat after a counter rollover or a new card.
 
 ## Calls I made (correct any of them)
 
@@ -85,5 +89,5 @@ The photographer picked approach 1, with approach 2 possible later.
 
 ## Open questions for the photographer
 
-- Confirm the laptop is a Mac, and that Evoto can export to a fixed folder automatically or with one click per batch.
+- Does re-exporting a shot overwrite the earlier file? (The uploader handles either case.)
 - Should the gallery show any branding (studio logo, the couple's monogram)?
