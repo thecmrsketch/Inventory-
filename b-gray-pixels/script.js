@@ -10,7 +10,10 @@
     if (!document.getElementById(id)) id = 'work';
     panels.forEach(function (p) { p.classList.toggle('is-open', p.id === id); });
     links.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('href') === '#' + id) {
+        a.setAttribute('aria-current', 'page');
+        a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 16;
+      }
       else a.removeAttribute('aria-current');
     });
     window.scrollTo(0, 0);
