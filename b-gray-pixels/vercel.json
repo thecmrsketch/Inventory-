@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/img/:file",
-      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@07d2b7fa5654a1acf58c1e7475e764d99d866c3f/b-gray-pixels/img/:file"
+      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@cac95abb48e74cdbe75081c5b47b2068277fce3f/b-gray-pixels/img/:file"
     },
     {
       "source": "/og-image.jpg",
-      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@07d2b7fa5654a1acf58c1e7475e764d99d866c3f/b-gray-pixels/og-image.jpg"
+      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@cac95abb48e74cdbe75081c5b47b2068277fce3f/b-gray-pixels/og-image.jpg"
     },
     {
       "source": "/apple-touch-icon.png",
-      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@07d2b7fa5654a1acf58c1e7475e764d99d866c3f/b-gray-pixels/apple-touch-icon.png"
+      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@cac95abb48e74cdbe75081c5b47b2068277fce3f/b-gray-pixels/apple-touch-icon.png"
     },
     {
       "source": "/((?!api/).*)",
