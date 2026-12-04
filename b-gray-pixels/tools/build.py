@@ -201,16 +201,33 @@ reels = ''.join(f'<li><a class="reel" href="{IG}_trendyreels/" target="_blank" r
 sband = ''.join(f'<figure class="hs-ph">{ph(s, "(min-width: 900px) 30vw, 33vw", False, "ph")}</figure>' for s in (STUDIO[0][1], STUDIO[1][1], STUDIO[4][1]))
 faq = ''.join(f'<details class="reveal"><summary><span>{q}</span><span class="pm" aria-hidden="true">+</span></summary><p>{a}</p></details>' for q, a in FAQ)
 
+
+HERO_COLS = [
+    ['DdW7h0BjIk1-1', 'Dd4HvFMDH-O-7', 'DfvEIH2DSq7-1', 'DbOWB4qDJC1-4'],
+    ['DTuiFKFDb4C-1', 'DbOWB4qDJC1-1', 'b.gray.pixels-4', 'DHoT4YvIUDR-5'],
+    ['DHoT4YvIUDR-1', 'Dbfl1ZmjPTs-1', 'DS-T33SDE7x-1', 'DbU2N6TDFcv-1'],
+    ['DS-T33SDE7x-4', 'Dd4HvFMDH-O-6', '___makingmemories-4', 'Dc3uX9yDEHf-3'],
+    ['DTSLW10DGtl-3', 'DaFBjIMDKZ3-1', 'DbU2N6TDFcv-3', 'Dd4HvFMDH-O-2'],
+    ['Dc3uX9yDEHf-5', 'DdW7h0BjIk1-3', 'Dc3uX9yDEHf-1', 'DTSLW10DGtl-2'],
+]
+SRCMAP = {src: slug for grp in (PHOTO, HERO, WED, REELS, STUDIO, ABOUT) for src, slug, _ in grp}
+def hero_tile(slug, first):
+    w, h, sw = dims(slug)
+    load = 'loading="eager"' + (' fetchpriority="high"' if first else '')
+    return (f'<picture><source type="image/avif" srcset="/img/{slug}-720.avif {sw}w" sizes="(min-width: 900px) 17vw, 34vw">'
+            f'<img src="/img/{slug}-720.jpg" width="{sw}" height="{round(h * sw / w)}" alt="" {load} decoding="async"></picture>')
+hero_cols = ''.join(
+    f'<div class="hc hc{i+1}">' + ''.join(hero_tile(SRCMAP[src], i < 3 and j == 0) for _ in range(2) for j, src in enumerate(col)) + '</div>'
+    for i, col in enumerate(HERO_COLS))
+
 home = f'''
 <section id="top" class="hero" aria-label="Introduction">
-<picture><source media="(max-width: 640px)" type="image/avif" srcset="/img/bgray-pixels-portrait-collage-accra-phone.avif"><source media="(max-width: 640px)" srcset="/img/bgray-pixels-portrait-collage-accra-phone.jpg"><source type="image/avif" srcset="/img/bgray-pixels-portrait-collage-accra-1200.avif 1200w, /img/bgray-pixels-portrait-collage-accra-2400.avif 2400w" sizes="100vw"><img class="kb" fetchpriority="high" src="/img/bgray-pixels-portrait-collage-accra-1200.jpg" srcset="/img/bgray-pixels-portrait-collage-accra-1200.jpg 1200w, /img/bgray-pixels-portrait-collage-accra-2400.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="A grid of eighteen portraits by B Gray Pixels: editorial, fashion, brides, maternity and men's portraits"></picture>
+<div class="hero-cols" aria-hidden="true">{hero_cols}</div>
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="hero-in">
-<div class="hero-copy">
 <p class="eyebrow rise d1">B Gray Pixels</p>
 <h1 class="h1 rise d2">Elegance isn’t loud.<br><em>It’s intentional.</em></h1>
 <p class="hero-sub rise d3">Fashion, portraits, weddings and reels by Brian Ankapong-Gray, made in Accra, Ghana.</p>
-</div>
 <div class="hero-acts rise d4"><a class="pill pill-ghost" href="/gallery">View the work</a><a class="pill pill-light" href="#book">Book a session</a></div>
 </div>
 </section>

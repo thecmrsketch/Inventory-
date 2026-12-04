@@ -88,15 +88,32 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--ac); }
 .kb { animation: kb 5s var(--ease) both; }
 .rise { animation: rise .8s var(--ease) both; }
 .d1 { animation-delay: .2s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .65s; } .d4 { animation-delay: .85s; }
-.hero { position: relative; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 560px; max-height: 1200px; overflow: hidden; display: flex; align-items: flex-end; background: var(--bg); }
-.hero picture { display: contents; }
-.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,11,.93) 0%, rgba(10,10,11,.68) 38%, rgba(10,10,11,.4) 70%, rgba(10,10,11,.32) 100%); }
-.hero-in { position: relative; width: 100%; max-width: 1360px; margin: 0 auto; padding: clamp(28px, 6vw, 88px) var(--pad); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.hero-copy { max-width: 900px; }
-.hero .eyebrow { margin-bottom: 16px; color: #d6d7d8; }
-.hero-sub { margin-top: 20px; font-size: clamp(15px, 1.4vw, 17px); color: #d6d7d8; }
-.hero-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero { position: relative; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 600px; max-height: 1100px; overflow: hidden; display: grid; place-items: center; background: var(--bg); }
+
+/* Six columns of his photographs drifting slowly, alternate columns in opposite directions.
+   Each column holds its set twice, so moving it by half its height loops without a seam. */
+.hero-cols { position: absolute; inset: -4% -2%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.hc { display: flex; flex-direction: column; gap: 10px; animation: drift-up 70s linear infinite; will-change: transform; }
+.hc:nth-child(even) { animation-name: drift-down; }
+.hc2 { animation-duration: 84s; } .hc3 { animation-duration: 62s; } .hc4 { animation-duration: 90s; } .hc5 { animation-duration: 76s; } .hc6 { animation-duration: 66s; }
+.hc picture { display: block; }
+.hc img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 4px; display: block; }
+@keyframes drift-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-50% - 5px), 0); } }
+@keyframes drift-down { from { transform: translate3d(0, calc(-50% - 5px), 0); } to { transform: translate3d(0, 0, 0); } }
+@media (max-width: 900px) { .hero-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hc { gap: 8px; } .hc4, .hc5, .hc6 { display: none; }
+  @keyframes drift-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-50% - 4px), 0); } }
+  @keyframes drift-down { from { transform: translate3d(0, calc(-50% - 4px), 0); } to { transform: translate3d(0, 0, 0); } } }
+
+/* Dim the wall evenly, a little more in the middle where the words sit */
+.hero-shade { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 62% 58% at 50% 50%, rgba(10,10,11,.8) 0%, rgba(10,10,11,.62) 55%, rgba(10,10,11,.5) 100%),
+  linear-gradient(to bottom, rgba(10,10,11,.35), rgba(10,10,11,0) 25%, rgba(10,10,11,0) 75%, rgba(10,10,11,.6)); }
+.hero-in { position: relative; z-index: 2; max-width: 980px; padding: 0 var(--pad); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero .eyebrow { margin-bottom: 20px; color: #d6d7d8; }
+.hero .h1 { font-size: clamp(44px, 7vw, 108px); }
+@media (max-width: 520px) { .hero .h1 { font-size: 9.4vw; } }
+.hero-sub { margin-top: 24px; font-size: clamp(16px, 1.5vw, 19px); color: #d6d7d8; max-width: 34em; }
+.hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 
 /* Mobile brand tabs (phones see these instead of the brand cards) */
 .brandtabs { display: none; flex-direction: column; gap: 10px; padding: 20px 20px 28px; }
@@ -334,6 +351,7 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hc { transform: translate3d(0, -12%, 0); }
   .zs { height: auto; } .zs-pin { position: relative; top: 0; height: 80vh; } .zs-win { display: none; } .zs-shade, .zs-copy { opacity: 1; transform: none; }
 }
 
