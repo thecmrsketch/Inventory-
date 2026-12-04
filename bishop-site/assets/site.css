@@ -196,7 +196,7 @@ a:hover { text-decoration-thickness: 2px; }
 .dark .placeholder { background-color: var(--plum-soft); color: var(--stone); }
 .dark .placeholder span { color: var(--brass-light); }
 .photo { width: 100%; object-fit: cover; }
-.side-photo { max-width: 22rem; border-bottom: 6px solid var(--brass); }
+.side-photo { max-width: 22rem; align-self: start; border-bottom: 6px solid var(--brass); }
 .prose .placeholder, .prose .photo { margin-top: 1.5rem; }
 
 /* Books */

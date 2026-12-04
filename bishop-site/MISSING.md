@@ -2,11 +2,10 @@
 
 This file is rewritten every time the site is built. It lists every placeholder still showing.
 
-## Photos and covers (22)
+## Photos and covers (21)
 
 Save each file under the exact name shown, then run `node build.mjs`.
 
-- [ ] `assets/img/portrait.jpg` — Portrait of Bishop N.A. Tackie-Yarboi
 - [ ] `assets/img/family.jpg` — Bishop and Rev. Mrs Dora Tackie-Yarboi
 - [ ] `assets/img/book-the-believers-mind.jpg` — Cover of The Believer’s Mind
 - [ ] `assets/img/book-overcoming-depression.jpg` — Cover of Overcoming Depression
