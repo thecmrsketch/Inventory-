@@ -22,6 +22,9 @@ Confirm with the Bishop, his family or the church office:
 - [ ] Every quotation, checked against the recording or the published page. They were collected from press reports.
 - [ ] The book list. Six titles are on the church's own page; four more (Why We Speak in Tongues, God's Eternal Purpose, Heaven on Earth, Tyrant) come from 2024 press coverage. Add years, covers and where to buy.
 - [ ] Church figures: the site uses about 250 sanctuaries; one 2025 press release says over 500.
+- [ ] Attendance at the first service: the site uses 62 (vbcint.com); the North America site says 89.
+- [ ] The three embedded videos on the Messages page, especially that the Black Star Square stream contains the sermon and that the "Lost Diamond of Honour" video is from his own channel
+- [ ] 2027 dates for the Wonderful Jesus Conference and Supernatural Impartation
 - [ ] Titles of the Apostolic Council members on the Ministry page
 - [ ] What the site should say about his family. Children are mentioned but not named.
 - [ ] His consecration as bishop (date, place, consecrators). It is not on the site because no public source records it.
