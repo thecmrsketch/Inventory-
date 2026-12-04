@@ -1,6 +1,6 @@
 // Bundles the built site into one self-contained file, preview.html, for easy sharing and review.
 // Run after build.mjs: node preview.mjs
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 const css = readFileSync('dist/assets/site.css', 'utf8');
 const dataUri = (f) => `data:image/${f.endsWith('.svg') ? 'svg+xml' : 'jpeg'};base64,${readFileSync('dist/' + f).toString('base64')}`;
 const files = readdirSync('dist').filter((f) => f.endsWith('.html') && f !== '404.html');
@@ -32,4 +32,7 @@ window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
 </script></body></html>`;
 writeFileSync('preview.html', html);
+// Hosted preview pages cannot load remote images, so video thumbnails are dropped there.
+mkdirSync('hosted-preview', { recursive: true });
+writeFileSync('hosted-preview/index.html', html.replace(/<img src="https:\/\/i\.ytimg\.com[^>]*>/g, ''));
 console.log('preview.html', Math.round(html.length / 1024) + ' KB');
