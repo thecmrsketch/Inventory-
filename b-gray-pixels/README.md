@@ -10,6 +10,7 @@ these names and they appear, no code changes needed:
 
 - `hero.jpg` (landscape, 3:2)
 - `work-01.jpg` to `work-08.jpg`
+- `wedding-01.jpg` to `wedding-05.jpg` (landscape; `wedding-01` is a wide banner)
 - `estate-01.jpg` to `estate-05.jpg` (landscape; `estate-01` is a wide banner)
 - `studio-01.jpg` to `studio-03.jpg`
 - `about.jpg` (portrait, 4:5)
@@ -19,5 +20,5 @@ Export around 2000px on the long edge. To add more slots, copy a
 
 ## Tabs
 
-Photography, Real estate, Studio, About, Contact. Each is a `<section class="panel">`
+Photography, Weddings, Real estate, Studio, About, Contact. Each is a `<section class="panel">`
 in `index.html`; add a section and a matching link in the top bar to add a tab.
