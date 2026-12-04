@@ -336,3 +336,10 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .zs { height: auto; } .zs-pin { position: relative; top: 0; height: 80vh; } .zs-win { display: none; } .zs-shade, .zs-copy { opacity: 1; transform: none; }
 }
+
+/* Phones: photo strips lead with one large frame instead of three thumbnails */
+@media (max-width: 640px) {
+  .bk-band { grid-template-columns: 1fr 1fr; }
+  .bk-band > :first-child { grid-column: 1 / -1; }
+  .bk-band > :first-child img, .bk-band > :first-child .ph { aspect-ratio: 4 / 5; }
+}

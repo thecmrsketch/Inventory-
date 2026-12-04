@@ -124,7 +124,7 @@ def page(path, title, desc, body, faq=None, noindex=False, home=False):
 def book_section(n):
     svcs = ['Portraits', 'Fashion or brand', 'Wedding', 'Birthday', 'Maternity', 'Reels', 'Studio time']
     radios = ''.join(f'<label class="svc-pill"><input type="radio" name="service" value="{s}"{" checked" if i == 0 else ""}><span>{s}</span></label>' for i, s in enumerate(svcs))
-    band = ''.join(pic(s, '(min-width: 900px) 30vw, 33vw') for s in (PHOTO[5][1], WED[1][1], PHOTO[0][1]))
+    band = ''.join(pic(s, '(min-width: 900px) 30vw, 33vw') for s in (PHOTO[12][1], PHOTO[15][1], PHOTO[22][1]))
     return f'''<section id="book" class="wrap sec sec-last">
 {chap(n, "Book")}
 <div class="bk-head"><h2 class="h2 reveal">Let’s make it <em>happen.</em></h2><p>Pick what you need and your dates. Your message opens in WhatsApp, ready to send to Brian.</p></div>
@@ -169,26 +169,29 @@ FAQ = [
     ('How do I book?', 'Use the booking form on this page or message Brian on WhatsApp with what you need, your dates and the location. He will confirm availability and the details.'),
 ]
 
+# Wedding frames without the Instagram cover titles burned in
+CLEAN_WED = [WED[i] for i in (5, 6, 8, 9, 10, 11)]
+
 P = {}
 # ================= Home
 mtabs = [('/gallery', 'B Gray Pixels', 'Portraits, fashion, editorial', PHOTO[1][1]),
-         ('#weddings', 'Making Memories', 'Weddings, start to finish', WED[0][1]),
+         ('#weddings', 'Making Memories', 'Weddings, start to finish', WED[6][1]),
          ('#reels', 'Trendy Reels', 'Reels for brands and spaces', REELS[3][1]),
          ('#studio', 'Black and White Studio', 'Studio hire in Accra', STUDIO[0][1])]
 btabs = ''.join(f'<a class="btab" href="{u}">{pic(s, "100vw")}<span class="btab-t"><span class="btab-n">{i+1:02d}</span><b>{t}</b><span>{d}</span></span><span class="btab-go">{CHEV}</span></a>' for i, (u, t, d, s) in enumerate(mtabs))
 brands = ''.join(f'''<a class="brand lift reveal" href="{u}"><span class="brand-img">{pic(s, "(min-width: 900px) 24vw, 50vw")}</span>
 <span class="brand-row"><span class="bname">{t}</span><span class="brand-n">{i+1:02d}</span></span><span class="brand-d">{d}.</span></a>''' for i, (u, t, d, s) in enumerate([
     ('/gallery', 'B Gray Pixels', 'Fashion, portrait and commercial photography', PHOTO[13][1]),
-    ('#weddings', 'Making Memories', 'Wedding photography, from bridal prep to the last dance', WED[1][1]),
+    ('#weddings', 'Making Memories', 'Wedding photography, from bridal prep to the last dance', WED[5][1]),
     ('#reels', 'Trendy Reels', 'Short-form video for brands, salons, spaces and events', REELS[1][1]),
     ('#studio', 'Black and White Studio', 'A creative space for photographers and videographers', STUDIO[2][1])]))
 # portfolio spread: one big, three small, then the gallery tile
-sp = [PHOTO[1][1], PHOTO[0][1], PHOTO[6][1], PHOTO[4][1]]
+sp = [PHOTO[1][1], PHOTO[10][1], PHOTO[6][1], PHOTO[4][1]]
 spread = ''.join(f'<figure class="pf{" big" if i == 0 else ""}">{ph(s, "(min-width: 900px) 50vw, 100vw" if i == 0 else "(min-width: 900px) 25vw, 50vw", False, "ph zoom")}</figure>' for i, s in enumerate(sp))
 spread += f'<a class="pf more" href="/gallery">{pic(PHOTO[2][1], "25vw")}<b>See the full gallery</b><span>{len(PHOTO)} photographs <i aria-hidden="true">→</i></span></a>'
 pdata = json.dumps([{'s': s, 'c': cat(s), 'a': META[s]['alt'], 'w': dims(s)[0], 'h': dims(s)[1], 'sw': dims(s)[2]} for _, s, _ in PHOTO], ensure_ascii=False)
 ftabs = ''.join(f'<button type="button" class="ftab" data-f="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ['All', 'Portraits', 'Fashion', 'Birthdays', 'Maternity'])
-wph = ''.join(f'<figure class="hs-ph">{ph(s, "(min-width: 900px) 22vw, 50vw", False, "ph")}</figure>' for s in (WED[0][1], WED[2][1], WED[5][1], WED[8][1]))
+wph = ''.join(f'<figure class="hs-ph">{ph(s, "(min-width: 900px) 22vw, 50vw", False, "ph")}</figure>' for s in (WED[6][1], WED[9][1], WED[5][1], WED[8][1]))
 cover = [('Bridal prep', 'Hair, make-up, the dress and the people in the room.'),
          ('Ceremony and portraits', 'The vows, the couple and the families, posed and as it happens.'),
          ('Reception', 'The second look, the entrances and the party.'),
@@ -200,7 +203,7 @@ faq = ''.join(f'<details class="reveal"><summary><span>{q}</span><span class="pm
 
 home = f'''
 <section id="top" class="hero" aria-label="Introduction">
-<picture><source type="image/avif" srcset="/img/bgray-pixels-portrait-collage-accra-1200.avif 1200w, /img/bgray-pixels-portrait-collage-accra-2400.avif 2400w" sizes="100vw"><img class="kb" fetchpriority="high" src="/img/bgray-pixels-portrait-collage-accra-1200.jpg" srcset="/img/bgray-pixels-portrait-collage-accra-1200.jpg 1200w, /img/bgray-pixels-portrait-collage-accra-2400.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="A grid of eighteen portraits by B Gray Pixels: editorial, fashion, brides, maternity and men's portraits"></picture>
+<picture><source media="(max-width: 640px)" type="image/avif" srcset="/img/bgray-pixels-portrait-collage-accra-phone.avif"><source media="(max-width: 640px)" srcset="/img/bgray-pixels-portrait-collage-accra-phone.jpg"><source type="image/avif" srcset="/img/bgray-pixels-portrait-collage-accra-1200.avif 1200w, /img/bgray-pixels-portrait-collage-accra-2400.avif 2400w" sizes="100vw"><img class="kb" fetchpriority="high" src="/img/bgray-pixels-portrait-collage-accra-1200.jpg" srcset="/img/bgray-pixels-portrait-collage-accra-1200.jpg 1200w, /img/bgray-pixels-portrait-collage-accra-2400.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="A grid of eighteen portraits by B Gray Pixels: editorial, fashion, brides, maternity and men's portraits"></picture>
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="hero-in">
 <div class="hero-copy">
@@ -278,7 +281,7 @@ P['index.html'] = page('/', 'B Gray Pixels | Fashion, portrait and wedding photo
     home, faq=FAQ, home=True)
 
 # ================= Gallery
-gitems = ''.join(f'<figure class="g-item reveal">{ph(s, "(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 46vw", i < 4, "ph zoom")}</figure>' for i, (_, s, _) in enumerate(PHOTO + WED))
+gitems = ''.join(f'<figure class="g-item reveal">{ph(s, "(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 46vw", i < 4, "ph zoom")}</figure>' for i, (_, s, _) in enumerate(PHOTO + CLEAN_WED))
 P['gallery.html'] = page('/gallery', 'Photography gallery | B Gray Pixels, Accra',
     'The full B Gray Pixels gallery: portraits, fashion, birthday, maternity and wedding photography by Brian Ankapong-Gray in Accra.',
     f'''<section class="wrap g-head">
@@ -289,7 +292,7 @@ P['gallery.html'] = page('/gallery', 'Photography gallery | B Gray Pixels, Accra
 <section class="wrap g-wall-wrap"><div class="g-wall">{gitems.replace('data-cat="Portraits">', 'data-cat="Portraits">') }</div></section>
 <section class="wrap sec sec-last g-cta"><h2 class="h2">Like what you see? <em>Book a session.</em></h2><div class="acts"><a class="pill pill-light" href="/book">Book a session</a><a class="pill pill-line" href="{IG}b.gray.pixels/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div></section>''')
 # wedding photos in the gallery belong to the Weddings filter
-for _, s, _ in WED:
+for _, s, _ in CLEAN_WED:
     P['gallery.html'] = P['gallery.html'].replace(f'data-avif="/img/{s}-1440.avif" data-cat="Portraits"', f'data-avif="/img/{s}-1440.avif" data-cat="Weddings"')
 
 # ================= Book
