@@ -80,6 +80,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   column-gap: var(--pad);
   padding: var(--pad) var(--pad) 0;
 }
+.hero-strip .slot { aspect-ratio: 3 / 4; }
 .hero-strip { grid-area: shot; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, .8vw, .75rem); }
 .hero-line {
   grid-area: line; align-self: start;
@@ -101,20 +102,11 @@ h2 { font-size: 1.35rem; font-weight: 700; font-stretch: 112%; letter-spacing: -
 
 /* Grids */
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); }
-.grid-work .slot { grid-column: span 4; }
-.grid-work .slot:nth-child(1) { grid-column: span 5; }
-.grid-work .slot:nth-child(2) { grid-column: span 7; aspect-ratio: auto; }
-.grid-work .slot:nth-child(6) { grid-column: span 8; aspect-ratio: auto; }
-.grid-work .slot:nth-child(7), .grid-work .slot:nth-child(8) { grid-column: span 6; aspect-ratio: 3 / 2; }
-
-.grid-port .slot { grid-column: span 4; }
-.grid-reels .slot { grid-column: span 3; aspect-ratio: 9 / 16; }
+.grid-work .slot { grid-column: span 3; }
+.grid-port .slot { grid-column: span 4; aspect-ratio: 3 / 4; }
+.grid-tall .slot { grid-column: span 2; aspect-ratio: 9 / 16; }
+.grid-port, .grid-tall { padding: 0 var(--pad) var(--pad); }
 .slot.square { aspect-ratio: 1; align-self: start; }
-.grid-estate, .grid-studio, .grid-port, .grid-reels { padding: 0 var(--pad) var(--pad); }
-.grid-estate .slot { grid-column: span 6; aspect-ratio: 3 / 2; }
-.grid-estate .slot:nth-child(1) { grid-column: span 12; aspect-ratio: 21 / 9; }
-.grid-studio .slot { grid-column: span 4; }
-.grid-studio .slot:nth-child(1) { grid-column: span 8; aspect-ratio: auto; }
 .panel[data-tone="black"] .slot { background: #222; }
 
 /* Section leads */
@@ -172,10 +164,7 @@ h2 { font-size: 1.35rem; font-weight: 700; font-stretch: 112%; letter-spacing: -
   .hero { grid-template-columns: 1fr; grid-template-areas: "shot" "word" "line"; }
   .wordmark { margin-top: -.1em; }
   .hero-line { padding: .5rem 0 1.5rem; }
-  .grid-work .slot, .grid-work .slot:nth-child(n) { grid-column: span 6; aspect-ratio: 4 / 5; }
-  .grid-work .slot:nth-child(3n+1), .grid-work .slot:nth-child(8) { grid-column: span 12; aspect-ratio: 3 / 2; }
-  .grid-estate .slot:nth-child(n), .grid-studio .slot:nth-child(n) { grid-column: span 12; aspect-ratio: 3 / 2; }
-  .grid-port .slot, .grid-reels .slot { grid-column: span 6; }
+  .grid-work .slot, .grid-port .slot, .grid-tall .slot { grid-column: span 6; }
   .lead, .about { grid-template-columns: 1fr; }
   .threads a, .lines a { grid-template-columns: 1fr; gap: .15rem; }
 }
