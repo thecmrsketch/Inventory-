@@ -240,3 +240,18 @@ h2 + .year { margin-top: 0; }
   .book-page, .message { grid-template-columns: minmax(0, 1fr); }
   .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Events */
+.events-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem clamp(2rem, 5vw, 4rem); max-width: 60rem; }
+.events-list li { border-top: 3px solid var(--brass); padding-top: 1rem; }
+.events-list h3 { margin: 0 0 0.3rem; }
+.events-list .meta { color: var(--ink-soft); font-size: 1rem; margin-bottom: 0.6rem; }
+.events-list p:last-child { margin-bottom: 0; }
+
+/* Press kit */
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem clamp(2rem, 4vw, 3.5rem); margin-top: 2.5rem; align-items: start; }
+.kit article { background: var(--white); padding: 1.5rem 1.6rem; border-top: 3px solid var(--brass); }
+.kit h3 { margin: 0 0 0.6rem; }
+.kit h3:not(:first-child) { margin-top: 1.75rem; }
+.kit p { font-size: 1rem; }
+.kit p:last-child { margin-bottom: 0; }

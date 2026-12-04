@@ -46,6 +46,7 @@ const books = data('books');
 const messages = data('messages');
 const press = data('press');
 const gallery = data('gallery');
+const events = data('events');
 
 const bookCard = (b) => `<li><a href="book-${b.slug}.html">${img(`book-${b.slug}.jpg`, `Cover of ${b.title}`, '2/3', 'Cover')}<strong>${b.title}</strong></a><span>${b.theme}</span></li>`;
 
@@ -64,6 +65,10 @@ const blocks = {
   messages: () => `<ul class="messages">${messages.map(messageCard).join('')}</ul>`,
   latestMessage: () => `<ul class="messages">${messageCard(messages[0])}</ul>`,
   press: () => [...new Set(press.map((p) => p.year))].map((year) => `<h3 class="year">${year}</h3><ul class="press">${press.filter((p) => p.year === year).map((p) => `<li><a href="${p.url}">${p.title}</a><span>${p.outlet}, ${p.date} ${p.year}</span></li>`).join('')}</ul>`).join(''),
+  events: () => `<ul class="events-list">${events.map((e) => {
+    if (!e.when) missing.details.push(`Dates for the event "${e.title}" (src/data/events.json)`);
+    return `<li><h3>${e.title}</h3><p class="meta">${e.when || 'Dates to be announced'}. ${e.where}.</p><p>${e.summary}</p></li>`;
+  }).join('')}</ul>`,
   gallery: () => `<ul class="gallery">${gallery.map((g) => `<li><figure>${img(g.file, g.caption, g.ratio)}<figcaption>${g.caption}</figcaption></figure></li>`).join('')}</ul>`,
 };
 

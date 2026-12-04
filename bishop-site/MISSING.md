@@ -28,8 +28,10 @@ Save each file under the exact name shown, then run `node build.mjs`.
 - [ ] `assets/img/gallery-black-star-square-2025.jpg` — 40th anniversary thanksgiving, Black Star Square, November 2025
 - [ ] `assets/img/gallery-wonderful-jesus.jpg` — Wonderful Jesus Conference
 
-## Details (42)
+## Details (44)
 
+- [ ] Dates for the event "Wonderful Jesus Conference" (src/data/events.json)
+- [ ] Dates for the event "Supernatural Impartation" (src/data/events.json)
 - [ ] Video link for the message "Thy Will Be Done on Earth" (add `youtubeId` in src/data/messages.json)
 - [ ] Video link for the message "The Lost Diamond of Honour" (add `youtubeId` in src/data/messages.json)
 - [ ] Description for the book "The Believer’s Mind" (src/data/books.json)

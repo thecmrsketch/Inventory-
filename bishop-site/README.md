@@ -1,6 +1,6 @@
 # Bishop N.A. Tackie-Yarboi personal website (draft)
 
-A static site with no dependencies: eight main pages plus one page per book.
+A static site with no dependencies: eight main pages, one page per book and a not-found page.
 
 - Edit page content in `src/pages/`, the shared header and footer in `src/layout.html`, and styles in `assets/site.css`.
 - Books, messages, press coverage and gallery slots are lists in `src/data/`. Add an entry there and rebuild.
@@ -30,4 +30,4 @@ Confirm with the Bishop, his family or the church office:
 - [ ] Approved portraits and photographs, with written permission (see `MISSING.md`)
 - [ ] Which church site (vbcint.org or vbcint.com) the links should point to
 
-Not built yet: a contact or prayer-request form (it needs somewhere to send submissions), a downloadable press kit, and an events calendar.
+Not built yet: a contact or prayer-request form. It needs an email address or service to receive submissions.
