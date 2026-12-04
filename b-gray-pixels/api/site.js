@@ -5,7 +5,7 @@
 const SHA = 'a74faf7bbaffd01a9365d7f55ec565f299a83bc7';
 const BASE = 'https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@' + SHA + '/b-gray-pixels/';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8',
-  svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', avif: 'image/avif', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8' };
+  svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', avif: 'image/avif', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
 
 module.exports = async (req, res) => {
   let p = String((req.query && req.query.p) || '').replace(/^\/+/, '');
@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
   const body = Buffer.from(await r.arrayBuffer());
   res.statusCode = status;
   res.setHeader('Content-Type', status === 404 ? TYPES.html : TYPES[ext]);
-  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.setHeader('Cache-Control', ext === 'woff2' ? 'public, max-age=31536000, immutable' : 'public, max-age=300');
   res.setHeader('CDN-Cache-Control', 'public, s-maxage=31536000, stale-while-revalidate=604800');
   res.end(body);
 };

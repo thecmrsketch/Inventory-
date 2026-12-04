@@ -13,7 +13,7 @@ framework, no build step needed to serve it:
 | About | `about.html` |
 | Book a shoot | `book.html` |
 
-`site.css` and `site.js` are shared. The script is only an enhancement: menu
+`site.css` and `site.js` are shared. The typeface is Satoshi (Indian Type Foundry, free licence via Fontshare), self-hosted in `fonts/`. The script is only an enhancement: menu
 closing, the photo viewer and the WhatsApp booking message. Every page works
 with JavaScript off.
 

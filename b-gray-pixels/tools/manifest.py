@@ -65,3 +65,19 @@ STUDIO=[
  (f'{BW}-6', f'{S}-black-and-white-studio-space-accra', 'Wide view of the studio space with lights and a crew at work'),
 ]
 ABOUT=[('linktree-portrait', f'{S}-brian-ankapong-gray-photographer-accra', 'Brian Ankapong-Gray, photographer, smiling in sunglasses and a linen shirt')]
+
+# Category for each photography image (used by the filter on the Work page).
+CATS = {
+ 'gold-editorial-afro-portrait-accra':'Fashion', 'incredible-zigi-black-and-white-portrait':'Portraits',
+ 'birthday-portrait-black-dress-brown-backdrop':'Birthdays', 'black-and-white-mens-portrait-glasses':'Portraits',
+ 'maternity-silhouette-black-and-white':'Maternity', 'bespoke-by-keller-houndstooth-tuxedo':'Fashion',
+ 'gold-and-rust-gown-bvey-space':'Fashion', 'incredible-zigi-seated-studio-portrait':'Portraits',
+ 'mens-portrait-white-jacket-glasses':'Portraits', 'leopard-print-beauty-portrait-red':'Birthdays',
+ 'beach-sunset-birthday-shoot-ghana':'Birthdays', 'gold-editorial-beauty-closeup':'Fashion',
+ 'black-dress-studio-portrait-brown':'Birthdays', 'bespoke-by-keller-full-length-tuxedo':'Fashion',
+ 'maternity-studio-portrait-seated':'Maternity', 'leopard-print-portrait-deep-red':'Birthdays',
+ 'black-and-white-chain-detail':'Portraits', 'gold-gown-seated-lounge':'Fashion',
+ 'mens-editorial-printed-trousers':'Portraits', 'white-dress-window-light-portrait':'Birthdays',
+ 'leopard-print-floor-pose-red':'Birthdays', 'houndstooth-tuxedo-seated-portrait':'Fashion',
+ 'white-beaded-dress-architecture':'Fashion', 'white-dress-golden-hour-balcony':'Birthdays',
+}
