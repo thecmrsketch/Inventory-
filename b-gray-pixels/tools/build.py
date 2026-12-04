@@ -179,12 +179,19 @@ mtabs = [('/gallery', 'B Gray Pixels', 'Portraits, fashion, editorial', PHOTO[1]
          ('#reels', 'Trendy Reels', 'Reels for brands and spaces', REELS[3][1]),
          ('#studio', 'Black and White Studio', 'Studio hire in Accra', STUDIO[0][1])]
 btabs = ''.join(f'<a class="btab" href="{u}">{pic(s, "100vw")}<span class="btab-t"><span class="btab-n">{i+1:02d}</span><b>{t}</b><span>{d}</span></span><span class="btab-go">{CHEV}</span></a>' for i, (u, t, d, s) in enumerate(mtabs))
-brands = ''.join(f'''<a class="brand lift reveal" href="{u}"><span class="brand-img">{pic(s, "(min-width: 900px) 24vw, 50vw")}</span>
-<span class="brand-row"><span class="bname">{t}</span><span class="brand-n">{i+1:02d}</span></span><span class="brand-d">{d}.</span></a>''' for i, (u, t, d, s) in enumerate([
-    ('/gallery', 'B Gray Pixels', 'Fashion, portrait and commercial photography', PHOTO[13][1]),
-    ('#weddings', 'Making Memories', 'Wedding photography, from bridal prep to the last dance', WED[5][1]),
-    ('#reels', 'Trendy Reels', 'Short-form video for brands, salons, spaces and events', REELS[1][1]),
-    ('#studio', 'Black and White Studio', 'A creative space for photographers and videographers', STUDIO[2][1])]))
+NAMES = [
+    ('/gallery', 'B Gray Pixels', 'Fashion, portrait and commercial photography for people and brands.', PHOTO[5][1], 'See the photography'),
+    ('#weddings', 'Making Memories', 'Wedding photography, from bridal prep to the last dance.', WED[5][1], 'See the weddings'),
+    ('#reels', 'Trendy Reels', 'Short-form video for salons, studios, stores and events.', REELS[0][1], 'Watch the reels'),
+    ('#studio', 'Black and White Studio', 'A creative space in Accra for photographers and videographers.', STUDIO[5][1], 'See the studio'),
+]
+ARROW = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+stage = ''.join(f'<figure class="nm-frame{" on" if i == 0 else ""}" data-i="{i}">{pic(s, "(min-width: 900px) 40vw, 30vw")}</figure>' for i, (_, _, _, s, _) in enumerate(NAMES))
+rows = ''.join(f'''<li><a class="nm-row{" on" if i == 0 else ""}" href="{u}" data-i="{i}">
+<span class="nm-thumb">{pic(s, "96px")}</span>
+<span class="nm-n">{i+1:02d}</span>
+<span class="nm-body"><span class="nm-t">{t}</span><span class="nm-d">{d}</span></span>
+<span class="nm-go"><span class="nm-go-l">{l}</span>{ARROW}</span></a></li>''' for i, (u, t, d, s, l) in enumerate(NAMES))
 # portfolio spread: one big, three small, then the gallery tile
 sp = [PHOTO[1][1], PHOTO[10][1], PHOTO[6][1], PHOTO[4][1]]
 spread = ''.join(f'<figure class="pf{" big" if i == 0 else ""}">{ph(s, "(min-width: 900px) 50vw, 100vw" if i == 0 else "(min-width: 900px) 25vw, 50vw", False, "ph zoom")}</figure>' for i, s in enumerate(sp))
@@ -231,17 +238,11 @@ home = f'''
 <div class="hero-acts rise d4"><a class="pill pill-ghost" href="/gallery">View the work</a><a class="pill pill-light" href="#book">Book a session</a></div>
 </div>
 </section>
-<nav class="brandtabs" aria-label="His work">{btabs}</nav>
-<section class="services wrap" aria-label="Services"><div class="g-brands">{brands}</div></section>
-<section class="zs" aria-label="The B Gray Pixels eye">
-<div class="zs-pin">
-{pic(PHOTO[0][1], "100vw")}
-<div class="zs-shade"></div><div class="zs-win" aria-hidden="true"></div>
-<div class="zs-copy">
-<p class="eyebrow">The B Gray Pixels eye</p>
-<h2 class="h2xl">Styled, lit<br><em>and directed.</em></h2>
-<div class="zs-row"><p>Every shoot is planned around light, wardrobe and pose, so the photographs feel finished before they are edited.</p><a href="#photography">See the work</a></div>
-</div>
+<section class="names wrap" aria-label="Four ways to work with Brian">
+<div class="nm-stage" aria-hidden="true">{stage}<div class="nm-count"><b>01</b> / 04</div></div>
+<div class="nm-side">
+<h2 class="h2 reveal">One eye, <em>four ways to work with him.</em></h2>
+<ol class="nm-list">{rows}</ol>
 </div>
 </section>
 <section id="photography" class="wrap sec">

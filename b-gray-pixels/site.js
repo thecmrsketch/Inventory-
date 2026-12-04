@@ -37,6 +37,18 @@
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   }
 
+
+  // ---- Four names: the frame follows the row you point at, and steps on by itself otherwise
+  const nrows = [...document.querySelectorAll('.nm-row')], frames = [...document.querySelectorAll('.nm-frame')];
+  if (nrows.length && frames.length) {
+    const num = document.querySelector('.nm-count b'); let cur = 0, timer = 0, paused = false;
+    const set = i => { cur = i; nrows.forEach((r, k) => r.classList.toggle('on', k === i)); frames.forEach((f, k) => f.classList.toggle('on', k === i)); if (num) num.textContent = String(i + 1).padStart(2, '0'); };
+    const tick = () => { if (!paused && !document.hidden) set((cur + 1) % nrows.length); };
+    nrows.forEach((r, i) => { r.addEventListener('mouseenter', () => { paused = true; set(i); }); r.addEventListener('focus', () => { paused = true; set(i); }); });
+    document.querySelector('.nm-list').addEventListener('mouseleave', () => { paused = false; });
+    if (!still && matchMedia('(min-width: 901px)').matches) timer = setInterval(tick, 4200);
+  }
+
   // ---- Photo viewer (works on every photo link; without JS a tap opens the large file)
   const lb = document.getElementById('lb');
   let list = [], at = 0, back = null;
