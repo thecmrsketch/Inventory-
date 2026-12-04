@@ -4,7 +4,7 @@
 import sys, os, json, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from manifest import PHOTO, HERO, WED, REELS, STUDIO, ABOUT, CATS
+from manifest import PHOTO, HERO, WED, REELS, STUDIO, ABOUT, CATS, WED_EXTRA
 ROOT = os.path.dirname(HERE) + '/'
 SITE = 'https://b-gray-pixels.vercel.app'
 META = json.load(open(ROOT + '.imgmeta.json'))
@@ -53,7 +53,7 @@ def ld(name, path, faq=None):
 
 def page(path, title, desc, body, faq=None, noindex=False, home=False):
     h = '' if home else '/'
-    nav = [(f'/gallery', 'Photography'), (f'{h}#weddings', 'Weddings'), (f'{h}#reels', 'Reels'), (f'{h}#studio', 'Studio'), (f'{h}#about', 'About')]
+    nav = [(f'/gallery', 'Photography'), ('/weddings', 'Weddings'), (f'{h}#reels', 'Reels'), (f'{h}#studio', 'Studio'), (f'{h}#about', 'About')]
     links = ''.join(f'<a href="{u}">{t}</a>' for u, t in nav)
     mlinks = ''.join(f'<a class="mi" href="{u}" data-close style="--i:{i+1}"><span>{t}</span><span class="mi-n">{i+1:02d}</span></a>' for i, (u, t) in enumerate(nav))
     book = '#book' if home else '/book'
@@ -263,7 +263,7 @@ home = f'''
 <div class="hs-intro"><h2 class="h2 reveal">Weddings, start <em>to finish.</em></h2><p>Making Memories is Brian’s wedding photography: the getting ready, the vows, the people who make the day and the portraits you will keep.</p></div>
 <div class="hs-photos">{wph}</div>
 <div class="hs-packs"><div class="pks">{packs}</div>
-<div class="acts"><a class="pill pill-light" href="#book" data-service="Wedding">Check your date</a><a class="pill pill-line" href="{IG}___makingmemories/" target="_blank" rel="noopener">More on Instagram <span aria-hidden="true">↗</span></a></div></div>
+<div class="acts"><a class="pill pill-light" href="#book" data-service="Wedding">Check your date</a><a class="pill pill-line" href="/weddings">See the wedding page</a></div></div>
 </section>
 <section id="reels" class="wrap sec rl">
 {chap("03", "Trendy Reels")}
@@ -326,6 +326,63 @@ P['gallery.html'] = page('/gallery', 'Photography gallery | B Gray Pixels, Accra
 for _, s, _ in CLEAN_WED:
     P['gallery.html'] = P['gallery.html'].replace(f'data-avif="/img/{s}-1440.avif" data-cat="Portraits"', f'data-avif="/img/{s}-1440.avif" data-cat="Weddings"')
 
+# ================= Weddings (Making Memories)
+WS = {src: slug for grp in (WED, WED_EXTRA, HERO, PHOTO) for src, slug, _ in grp}
+def W(src): return WS[src]
+w_slides = ['Dd4HvFMDH-O-1', '___makingmemories-6', '___makingmemories-3', 'Dd4HvFMDH-O-7']
+w_hero = ''.join(f'<figure class="wh-s{" on" if i == 0 else ""}">{pic(W(x), "100vw", i == 0)}</figure>' for i, x in enumerate(w_slides))
+steps = [('Getting ready', 'Hair, make-up, the dress going on and the people in the room before anyone else sees her.', '___makingmemories-2'),
+         ('Ceremony and portraits', 'The vows and the families, then time set aside for the two of you, posed and as it happens.', '___makingmemories-3'),
+         ('The reception', 'The second look, the entrances, the speeches and the dance floor.', 'Dd4HvFMDH-O-5'),
+         ('Pre-wedding', 'A styled session before the day, for invitations, announcements and your own walls.', '___makingmemories-5')]
+steps_html = ''.join(f'''<li class="w-step reveal"><span class="w-step-img">{ph(W(x), "(min-width: 900px) 24vw, 80vw", False, "ph")}</span>
+<span class="w-step-n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d, x) in enumerate(steps))
+feat = ['Dd4HvFMDH-O-1', 'Dd4HvFMDH-O-7', 'Dd4HvFMDH-O-9', 'Dd4HvFMDH-O-3', 'Dd4HvFMDH-O-10']
+feat_html = ''.join(f'<figure class="wf wf{i+1}">{ph(W(x), "(min-width: 900px) 33vw, 50vw" if i else "(min-width: 900px) 50vw, 100vw", False, "ph zoom")}</figure>' for i, x in enumerate(feat))
+wall = ['Dd4HvFMDH-O-6', '___makingmemories-6', 'Dd4HvFMDH-O-2', '___makingmemories-4', 'Dd4HvFMDH-O-8', '___makingmemories-3',
+        'Dd4HvFMDH-O-4', '___makingmemories-2', 'Dd4HvFMDH-O-5']
+wall_html = ''.join(f'<figure class="g-item reveal">{ph(W(x), "(min-width: 1100px) 31vw, 46vw", False, "ph zoom")}</figure>' for x in wall)
+wbook = book_section('05').replace('value="Portraits" checked', 'value="Portraits"').replace('value="Wedding"', 'value="Wedding" checked')
+import re as _re
+wbook = _re.sub(r'<div class="bk-band">.*?</div>\n', '', wbook, count=1, flags=_re.S)
+wbook = wbook.replace('Let’s make it <em>happen.</em>', 'Check <em>your date.</em>').replace('Pick what you need and your dates.', 'Send your date and venue.')
+P['weddings.html'] = page('/weddings', 'Wedding photography in Accra | Making Memories by B Gray Pixels',
+    'Making Memories is Brian Ankapong-Gray’s wedding photography in Accra, Ghana: getting ready, the ceremony, portraits, the reception and pre-wedding shoots.',
+    f'''<section class="wh" aria-label="Making Memories">
+<div class="wh-slides" aria-hidden="true">{w_hero}</div>
+<div class="wh-shade" aria-hidden="true"></div>
+<div class="wh-in">
+<p class="eyebrow rise d1">Making Memories</p>
+<h1 class="h1 rise d2">Your day, <em>as it felt.</em></h1>
+<p class="hero-sub rise d3">Wedding photography by Brian Ankapong-Gray in Accra, from getting ready to the last dance.</p>
+<div class="hero-acts rise d4"><a class="pill pill-light" href="#book">Check your date</a><a class="pill pill-ghost" href="#w-gallery">See the weddings</a></div>
+</div>
+</section>
+<section class="wrap sec w-intro">
+{chap("01", "The approach")}
+<div class="w-intro-in">
+<p class="w-lead reveal">Brian photographs weddings the way he shoots fashion: <em>lit, styled and directed,</em> without losing what actually happened.</p>
+<div class="w-intro-txt"><p>Making Memories is the wedding side of his work. He plans the light and the portraits ahead, then stays out of the way for the moments that only happen once.</p><p>Bridal looks, couples, families and the details all get the same care as an editorial shoot.</p></div>
+</div>
+</section>
+<section class="wrap sec">
+{chap("02", "The day")}
+<h2 class="h2 reveal w-h">From the first look <em>to the last dance.</em></h2>
+<ol class="w-steps">{steps_html}</ol>
+</section>
+<section class="wrap sec">
+{chap("03", "Featured")}
+<div class="w-feat-head"><h2 class="h2 reveal">Glamour in <em>every detail.</em></h2>
+<dl class="w-credits"><div><dt>Look</dt><dd>Bridal reception</dd></div><div><dt>Outfit</dt><dd>@hemaagroove_</dd></div><div><dt>Make-up</dt><dd>@calkay_gh</dd></div><div><dt>Hair</dt><dd>@lux_hair_gh</dd></div></dl></div>
+<div class="w-feat">{feat_html}</div>
+</section>
+<section id="w-gallery" class="wrap sec">
+{chap("04", "Gallery")}
+<div class="sec-head"><h2 class="h2 reveal">More from <em>Making Memories.</em></h2><a class="pill pill-line" href="{IG}___makingmemories/" target="_blank" rel="noopener">More on Instagram <span aria-hidden="true">↗</span></a></div>
+<div class="g-wall">{wall_html}</div>
+</section>
+{wbook}''')
+
 # ================= Book
 P['book.html'] = page('/book', 'Book a session | B Gray Pixels, Accra',
     'Book a portrait, fashion, wedding, reels or studio session with B Gray Pixels in Accra. Your request opens in WhatsApp, ready to send.',
@@ -336,6 +393,6 @@ P['404.html'] = page('/404', 'Page not found | B Gray Pixels', 'This page does n
 
 for n, d in P.items():
     open(ROOT + n, 'w').write(d)
-for old in ('photography.html', 'weddings.html', 'reels.html', 'studio.html', 'about.html'):
+for old in ('photography.html', 'reels.html', 'studio.html', 'about.html'):
     if os.path.exists(ROOT + old): os.remove(ROOT + old)
 print('built', list(P))

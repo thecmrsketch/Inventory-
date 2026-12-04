@@ -81,3 +81,13 @@ CATS = {
  'leopard-print-floor-pose-red':'Birthdays', 'houndstooth-tuxedo-seated-portrait':'Fashion',
  'white-beaded-dress-architecture':'Fashion', 'white-dress-golden-hour-balcony':'Birthdays',
 }
+
+# Extra wedding frames for the Weddings page (no Instagram titles burned in).
+WED_EXTRA = [
+ ('Dd4HvFMDH-O-3', 'bgray-pixels-making-memories-beaded-bodice-detail', 'Close detail of a bride’s beaded halter bodice, hand on hip'),
+ ('Dd4HvFMDH-O-4', 'bgray-pixels-making-memories-bride-fascinator-terrace', 'Bride in a white beaded dress and feather fascinator on a glass terrace'),
+ ('Dd4HvFMDH-O-5', 'bgray-pixels-making-memories-reception-dress-armchair', 'Bride in a white reception dress perched on an armchair in golden light'),
+ ('Dd4HvFMDH-O-8', 'bgray-pixels-making-memories-bride-staircase', 'Bride in a ruffled white dress at the foot of a dark staircase'),
+ ('Dd4HvFMDH-O-10', 'bgray-pixels-making-memories-bride-corridor-night', 'Bride walking away down a warmly lit corridor'),
+ ('___makingmemories-6', 'bgray-pixels-making-memories-ball-gown-garden', 'Bride in an off-shoulder ball gown holding a bouquet on a lawn'),
+]

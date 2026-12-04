@@ -74,6 +74,14 @@
     go(0);
   }
 
+
+  // ---- Weddings hero: slow crossfade between frames
+  const whs = [...document.querySelectorAll('.wh-s')];
+  if (whs.length > 1 && !still) {
+    let wi = 0;
+    setInterval(() => { if (document.hidden) return; whs[wi].classList.remove('on'); wi = (wi + 1) % whs.length; whs[wi].classList.add('on'); }, 5500);
+  }
+
   // ---- Photo viewer (works on every photo link; without JS a tap opens the large file)
   const lb = document.getElementById('lb');
   let list = [], at = 0, back = null;
@@ -92,7 +100,7 @@
     const a = e.target.closest('a.ph');
     if (!a || !lb || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    const scope = a.closest('#gallery, .g-wall, .hs-photos, .bk-band') || document;
+    const scope = a.closest('#gallery, .g-wall, .hs-photos, .bk-band, .w-feat, .w-steps') || document;
     list = [...scope.querySelectorAll('a.ph')].filter(x => !x.closest('[hidden]'));
     back = a; show(list.indexOf(a)); lb.hidden = false; doc.style.overflow = 'hidden';
     document.getElementById('lbclose').focus();
