@@ -2,7 +2,7 @@
 
 This file is rewritten every time the site is built. It lists every placeholder still showing.
 
-## Photos and covers (21)
+## Photos and covers (20)
 
 Save each file under the exact name shown, then run `node build.mjs`.
 
@@ -17,7 +17,6 @@ Save each file under the exact name shown, then run `node build.mjs`.
 - [ ] `assets/img/book-why-we-speak-in-tongues.jpg` — Cover of Why We Speak in Tongues
 - [ ] `assets/img/book-heaven-on-earth.jpg` — Cover of Heaven on Earth
 - [ ] `assets/img/book-tyrant.jpg` — Cover of Tyrant
-- [ ] `assets/img/gallery-portrait.jpg` — Official portrait
 - [ ] `assets/img/gallery-teaching.jpg` — Teaching at Dominion Sanctuary
 - [ ] `assets/img/gallery-with-dora.jpg` — With Rev. Mrs Dora Tackie-Yarboi
 - [ ] `assets/img/gallery-early-years.jpg` — The early years at Kokomlemle
