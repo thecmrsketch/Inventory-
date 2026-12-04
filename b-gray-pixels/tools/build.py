@@ -227,6 +227,13 @@ hero_cols = ''.join(
     f'<div class="hc hc{i+1}">' + ''.join(hero_tile(SRCMAP[src], i < 3 and j == 0) for _ in range(2) for j, src in enumerate(col)) + '</div>'
     for i, col in enumerate(HERO_COLS))
 
+RL = [('A birthday portrait', 'Portrait reel', REELS[0][1]), ('Hairday and Beauty Bar', 'Salon', REELS[1][1]),
+      ('Luxe Hair by ET', 'Salon', REELS[2][1]), ('BVEY Space', 'Creative studio', REELS[3][1]),
+      ('Talensi', 'Storefront', REELS[4][1]), ('A traditional ceremony', 'Event', REELS[5][1])]
+rl_screens = ''.join(f'<figure class="rl-s{" on" if i == 0 else ""}" data-i="{i}">{pic(sl, "(min-width: 900px) 360px, 80vw")}</figure>' for i, (_, _, sl) in enumerate(RL))
+rl_bars = ''.join('<span><i></i></span>' for _ in RL)
+rl_list = ''.join(f'<li><a class="rl-it{" on" if i == 0 else ""}" href="{IG}_trendyreels/" target="_blank" rel="noopener" data-i="{i}"><span class="rl-t">{t}</span><span class="rl-k">{k}</span></a></li>' for i, (t, k, _) in enumerate(RL))
+
 home = f'''
 <section id="top" class="hero" aria-label="Introduction">
 <div class="hero-cols" aria-hidden="true">{hero_cols}</div>
@@ -258,12 +265,26 @@ home = f'''
 <div class="hs-packs"><div class="pks">{packs}</div>
 <div class="acts"><a class="pill pill-light" href="#book" data-service="Wedding">Check your date</a><a class="pill pill-line" href="{IG}___makingmemories/" target="_blank" rel="noopener">More on Instagram <span aria-hidden="true">↗</span></a></div></div>
 </section>
-<section id="reels" class="sec shelf">
-<div class="wrap">{chap("03", "Trendy Reels")}
-<div class="sec-head"><div><h2 class="h2 reveal">Reels for <em>brands and spaces.</em></h2><p class="sub">Short-form video for salons, studios, stores and events, made for Instagram and TikTok.</p></div>
-<div class="shelf-nav"><button type="button" class="lbbtn shelf-b" data-dir="-1" aria-label="Scroll reels back"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lbbtn shelf-b" data-dir="1" aria-label="Scroll reels forward"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
-<ul class="track">{reels}</ul>
-<div class="wrap"><div class="acts"><a class="pill pill-light" href="#book" data-service="Reels">Book reels</a><a class="pill pill-line" href="{IG}_trendyreels/" target="_blank" rel="noopener">Watch on Instagram <span aria-hidden="true">↗</span></a></div></div>
+<section id="reels" class="wrap sec rl">
+{chap("03", "Trendy Reels")}
+<div class="rl-grid">
+<div class="rl-copy">
+<h2 class="h2 reveal">Short films for <em>brands and spaces.</em></h2>
+<p class="sub">Trendy Reels is Brian’s short-form video for salons, studios, stores and events, cut for Instagram and TikTok.</p>
+<ol class="rl-list">{rl_list}</ol>
+<div class="acts"><a class="pill pill-light" href="#book" data-service="Reels">Book reels</a><a class="pill pill-line" href="{IG}_trendyreels/" target="_blank" rel="noopener">Watch on Instagram <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="rl-phone">
+<div class="rl-screen">
+{rl_screens}
+<div class="rl-bars" aria-hidden="true">{rl_bars}</div>
+<div class="rl-head"><span class="rl-av" aria-hidden="true"></span><span>_trendyreels</span></div>
+<button type="button" class="rl-tap rl-prev" aria-label="Previous reel"></button>
+<button type="button" class="rl-tap rl-next" aria-label="Next reel"></button>
+<a class="rl-watch" href="{IG}_trendyreels/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 11 6 2 11Z" fill="currentColor"/></svg>Watch on Instagram</a>
+</div>
+</div>
+</div>
 </section>
 <section id="studio" class="wrap sec">
 {chap("04", "Black and White Studio")}

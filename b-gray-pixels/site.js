@@ -49,6 +49,31 @@
     if (!still && matchMedia('(min-width: 901px)').matches) timer = setInterval(tick, 4200);
   }
 
+
+  // ---- Trendy Reels: covers advance like stories; tap a side or a name to jump
+  const rlS = [...document.querySelectorAll('.rl-s')];
+  if (rlS.length) {
+    const bars = [...document.querySelectorAll('.rl-bars span')], items = [...document.querySelectorAll('.rl-it')], barsBox = document.querySelector('.rl-bars');
+    const DUR = 4500; let cur = 0, t = 0, hold = false;
+    const go = i => {
+      cur = (i + rlS.length) % rlS.length;
+      rlS.forEach((x, k) => x.classList.toggle('on', k === cur));
+      items.forEach((x, k) => x.classList.toggle('on', k === cur));
+      bars.forEach((b, k) => { b.classList.remove('run'); b.classList.toggle('done', k < cur); });
+      void barsBox.offsetWidth; bars[cur].classList.add('run');
+      clearTimeout(t); if (!still) t = setTimeout(next, DUR);
+    };
+    const next = () => { if (hold || document.hidden) { t = setTimeout(next, 600); return; } go(cur + 1); };
+    document.querySelector('.rl-prev').addEventListener('click', () => go(cur - 1));
+    document.querySelector('.rl-next').addEventListener('click', () => go(cur + 1));
+    items.forEach((it, i) => it.addEventListener('mouseenter', () => go(i)));
+    const phone = document.querySelector('.rl-phone');
+    phone.addEventListener('mouseenter', () => { hold = true; barsBox.classList.add('paused'); });
+    phone.addEventListener('mouseleave', () => { hold = false; barsBox.classList.remove('paused'); });
+    barsBox.style.setProperty('--rl-dur', DUR + 'ms');
+    go(0);
+  }
+
   // ---- Photo viewer (works on every photo link; without JS a tap opens the large file)
   const lb = document.getElementById('lb');
   let list = [], at = 0, back = null;
@@ -117,7 +142,7 @@
   // ---- Reels shelf arrows
   const track = document.querySelector('.track');
   document.querySelectorAll('.shelf-b').forEach(b => b.addEventListener('click', () => {
-    track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+    track && track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
   }));
 
   // ---- Booking: service links preselect, dates become chips, the request opens in WhatsApp

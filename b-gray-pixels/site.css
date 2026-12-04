@@ -403,3 +403,40 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
 }
 .nm-list { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 900px) { .nm-row .nm-d, .nm-row.on .nm-d { max-height: none; opacity: 1; } }
+
+/* Trendy Reels: covers play in a phone screen like stories, with the list of who he has filmed beside it */
+.rl-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+.rl-copy .sub { margin-top: 18px; max-width: 30em; }
+.rl-list { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; border-top: 1px solid var(--ln2); }
+.rl-it { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--ln2); color: var(--dim); transition: color .3s, padding-left .4s var(--ease); }
+.rl-t { font-size: clamp(19px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.02em; }
+.rl-k { font-size: 14px; color: var(--dim); }
+.rl-it.on, .rl-it:hover { color: var(--hi); }
+.rl-it.on { padding-left: 14px; }
+.rl-it.on .rl-k { color: var(--ac); }
+.rl-phone { justify-self: center; width: min(100%, 320px); padding: 10px; border-radius: 44px; background: #050506; border: 1px solid #2a2a2e; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), inset 0 0 0 2px #121214; }
+.rl-screen { position: relative; aspect-ratio: 9 / 19.5; border-radius: 34px; overflow: hidden; background: var(--s2); }
+.rl-s { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.04); transition: opacity .6s var(--ease), transform 5s linear; }
+.rl-s.on { opacity: 1; transform: scale(1.1); }
+.rl-s picture { display: contents; }
+.rl-s img { width: 100%; height: 100%; object-fit: cover; }
+.rl-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0) 18%, rgba(0,0,0,0) 72%, rgba(0,0,0,.55)); pointer-events: none; }
+.rl-bars { position: absolute; z-index: 3; top: 14px; left: 14px; right: 14px; display: flex; gap: 4px; }
+.rl-bars span { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.32); overflow: hidden; }
+.rl-bars i { display: block; height: 100%; width: 0; background: #fff; }
+.rl-bars span.done i { width: 100%; }
+.rl-bars span.run i { animation: rl-fill var(--rl-dur, 4.5s) linear forwards; }
+.rl-bars.paused span.run i { animation-play-state: paused; }
+@keyframes rl-fill { to { width: 100%; } }
+.rl-head { position: absolute; z-index: 3; top: 28px; left: 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #fff; }
+.rl-av { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(from 200deg, #fff, var(--ac), #6d727a, #fff); border: 2px solid rgba(0,0,0,.4); }
+.rl-tap { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%; border: 0; background: transparent; cursor: pointer; }
+.rl-prev { left: 0; } .rl-next { right: 0; }
+.rl-watch { position: absolute; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(12,12,13,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.3); font-size: 13px; color: #fff; white-space: nowrap; }
+.rl-watch:hover { background: rgba(255,255,255,.9); color: #111; }
+.no-js .rl-bars span:first-child i { width: 100%; }
+@media (max-width: 900px) {
+  .rl-grid { grid-template-columns: 1fr; }
+  .rl-phone { order: -1; width: min(78vw, 320px); }
+  .rl-list { display: none; }
+}
