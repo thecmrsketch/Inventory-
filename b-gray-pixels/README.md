@@ -11,7 +11,7 @@ these names and they appear, no code changes needed:
 - `hero-1.jpg` to `hero-3.jpg`
 - `work-01.jpg` to `work-24.jpg`
 - `wedding-01.jpg` to `wedding-12.jpg`
-- `reel-01.jpg` to `reel-06.jpg`, `estate-01.jpg` to `estate-06.jpg`, `studio-01.jpg` to `studio-06.jpg` (tall, 9:16)
+- `reel-01.jpg` to `reel-06.jpg`, `studio-01.jpg` to `studio-06.jpg` (tall, 9:16)
 - `about.jpg` (square)
 
 All slots are portrait. Export around 2000px on the long edge. To add more slots, copy a
@@ -19,7 +19,7 @@ All slots are portrait. Export around 2000px on the long edge. To add more slots
 
 ## Tabs
 
-Photography, Weddings, Reels, Real estate, Studio, About, Book. Each is a `<section class="panel">`
+Photography, Weddings, Reels, Studio, About, Book. Each is a `<section class="panel">`
 in `index.html`; add a section and a matching link in the top bar to add a tab.
 
 The photos currently in `images/` were saved from his public Instagram posts for the pitch. Replace them with his originals before launch.
