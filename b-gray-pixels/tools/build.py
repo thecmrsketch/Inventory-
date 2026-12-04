@@ -232,7 +232,6 @@ home = f'''
 </div>
 </section>
 <nav class="brandtabs" aria-label="His work">{btabs}</nav>
-<section class="trust" aria-label="Clients and collaborators"><div class="trust-in"><span class="trust-k">Worked with</span><ul>{"".join(f"<li>{c}</li>" for c in CLIENTS)}</ul></div></section>
 <section class="services wrap" aria-label="Services"><div class="g-brands">{brands}</div></section>
 <section class="zs" aria-label="The B Gray Pixels eye">
 <div class="zs-pin">
