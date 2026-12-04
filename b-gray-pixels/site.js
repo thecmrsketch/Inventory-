@@ -15,15 +15,23 @@
   var lb = document.querySelector('.lb');
   var photos = [].slice.call(document.querySelectorAll('a.ph'));
   if (lb && photos.length && typeof lb.showModal === 'function') {
-    var src = lb.querySelector('source'), img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
+    var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
+    var srcEl = lb.querySelector('source'); if (srcEl) srcEl.remove();
     var at = 0, back = null;
+    function big(a) {
+      var t = a.querySelector('img');
+      return /\.avif$/.test(t.currentSrc || '') ? a.getAttribute('data-avif') : a.href;
+    }
     function show(i) {
       at = (i + photos.length) % photos.length;
-      var a = photos[at], alt = a.querySelector('img').alt;
-      src.srcset = a.getAttribute('data-avif');
-      img.src = a.href; img.alt = alt;
-      cap.textContent = alt + '  (' + (at + 1) + ' of ' + photos.length + ')';
-      var n = photos[(at + 1) % photos.length]; new Image().src = n.href;
+      var a = photos[at], t = a.querySelector('img'), k = at, url = big(a);
+      img.src = t.currentSrc || t.src;          // the small copy is already loaded: show it at once
+      img.alt = t.alt;
+      cap.textContent = t.alt + '  (' + (at + 1) + ' of ' + photos.length + ')';
+      var L = new Image();
+      L.onload = function () { if (k === at) img.src = url; };   // then swap in the sharp one
+      L.src = url;
+      new Image().src = big(photos[(at + 1) % photos.length]);
     }
     photos.forEach(function (a, i) {
       a.addEventListener('click', function (e) {

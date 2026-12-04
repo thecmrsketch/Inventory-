@@ -1,0 +1,52 @@
+{
+  "rewrites": [
+    {
+      "source": "/img/:file",
+      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@64359de8577192e6bff7d0f631df6a0e7a41d86b/b-gray-pixels/img/:file"
+    },
+    {
+      "source": "/og-image.jpg",
+      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@64359de8577192e6bff7d0f631df6a0e7a41d86b/b-gray-pixels/og-image.jpg"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@64359de8577192e6bff7d0f631df6a0e7a41d86b/b-gray-pixels/apple-touch-icon.png"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/api/site?p=$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    }
+  ]
+}
