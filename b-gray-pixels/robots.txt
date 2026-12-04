@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://b-gray-pixels.vercel.app/sitemap.xml
