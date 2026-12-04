@@ -1,10 +1,10 @@
-# Builds the B Gray Pixels site (home, gallery, book, 404) from the photo manifest.
-# Structure follows the CMR Studios build: one long home page in chapters, a full gallery page,
-# a booking page, shared header/footer, photo viewer and progressive enhancement throughout.
+# B Gray Pixels: "the gray card".
+# His name is Gray; a gray card is the photographer's exposure reference. The site is a mid-gray studio wall
+# with his photographs hung as matted prints, shoots told with his own captions, and a contact-sheet gallery.
 import sys, os, json, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from manifest import PHOTO, HERO, WED, REELS, STUDIO, ABOUT, CATS
+from manifest import PHOTO, HERO, WED, REELS, STUDIO, ABOUT, EXTRA
 ROOT = os.path.dirname(HERE) + '/'
 SITE = 'https://b-gray-pixels.vercel.app'
 META = json.load(open(ROOT + '.imgmeta.json'))
@@ -13,50 +13,59 @@ FORM = 'https://forms.gle/oUj2tc1qLAAHU4TH8'
 IG = 'https://www.instagram.com/'
 TT = 'https://www.tiktok.com/@iambgray564'
 e = html.escape
-def cat(s): return CATS.get(s.replace('bgray-pixels-', ''), 'Portraits')
+SRC = {src: slug for grp in (PHOTO, HERO, WED, REELS, STUDIO, ABOUT, EXTRA) for src, slug, _ in grp}
+def S(src): return SRC[src]
 
+# Shoots, titled with his own captions where he wrote one.
+SHOOTS = [
+    ('gold', 'Dipped in gold', 'Editorial, The Black and White Studio', ['DdW7h0BjIk1-1', 'DdW7h0BjIk1-3', 'DdW7h0BjIk1-5', 'DdW7h0BjIk1-4']),
+    ('zigi', 'Incredible Zigi', 'Portrait session', ['DTuiFKFDb4C-1', 'DTuiFKFDb4C-3', 'DTuiFKFDb4C-4']),
+    ('keller', 'Bespoke by Keller', 'Menswear campaign', ['DTSLW10DGtl-3', 'DTSLW10DGtl-2', 'DTSLW10DGtl-5']),
+    ('softness', 'Softness and strength', 'Editorial, The Black and White Studio', ['Dbfl1ZmjPTs-1', 'Dbfl1ZmjPTs-2', 'Dbfl1ZmjPTs-3', 'Dbfl1ZmjPTs-4']),
+    ('leopard', 'In leopard, on red', 'Birthday portraits', ['Dc3uX9yDEHf-1', 'Dc3uX9yDEHf-5', 'Dc3uX9yDEHf-3']),
+    ('glamour', 'Glamour in every detail', 'Bridal reception look', ['Dd4HvFMDH-O-1', 'Dd4HvFMDH-O-2', 'Dd4HvFMDH-O-6', 'Dd4HvFMDH-O-7', 'Dd4HvFMDH-O-9']),
+    ('heartbeat', 'A new heartbeat', 'Maternity', ['DaFBjIMDKZ3-1', 'DaFBjIMDKZ3-5']),
+    ('golden', 'Golden hour', 'Birthday, by the sea', ['DbOWB4qDJC1-4', 'DbOWB4qDJC1-1', 'DbOWB4qDJC1-7']),
+    ('white', 'In white', 'Birthday portraits', ['DS-T33SDE7x-4', 'DS-T33SDE7x-1', 'DS-T33SDE7x-9', 'DS-T33SDE7x-7']),
+    ('rust', 'Gold and rust', 'At BVEY Space', ['DbU2N6TDFcv-3', 'DbU2N6TDFcv-1']),
+    ('brown', 'Black, on brown', 'Birthday portraits', ['DHoT4YvIUDR-1', 'DHoT4YvIUDR-5']),
+    ('runway', 'Glitz Africa Fashion Show', 'Runway, in Fashion Fivar', ['DfvEIH2DSq7-1']),
+    ('wedding', 'The couple', 'Wedding, by Making Memories', ['DgN4mUCCAdi-1', 'DgN4mUCCAdi-2', 'DgN4mUCCAdi-3', 'DgN4mUCCAdi-4', 'DgN4mUCCAdi-6']),
+]
+HOME_SHOOTS = ['gold', 'zigi', 'keller', 'softness', 'leopard', 'glamour']
 CLIENTS = ['Incredible Zigi', 'Glitz Africa Fashion Show', 'Fashion Fivar', 'Bespoke by Keller', 'BVEY Space', 'Luxe Hair by ET']
-CHEV = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-PLAY = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 11 6 2 11Z" fill="currentColor"/></svg>'
-WAI = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-5.6 9.8L1.5 14.5l3.3-.9A6.5 6.5 0 1 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>'
 
-def dims(s):
-    m = META[s]; return m['w'], m['h'], min(720, m['w'])
+def dims(s): m = META[s]; return m['w'], m['h'], min(720, m['w'])
 
-def pic(s, sizes, eager=False, cls='', style=''):
+def pic(s, sizes, eager=False):
     w, h, sw = dims(s)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-    c = f' class="{cls}"' if cls else ''
-    st = f' style="{style}"' if style else ''
     return (f'<picture><source type="image/avif" srcset="/img/{s}-720.avif {sw}w, /img/{s}-1440.avif {w}w" sizes="{sizes}">'
-            f'<img{c}{st} src="/img/{s}-720.jpg" srcset="/img/{s}-720.jpg {sw}w, /img/{s}-1440.jpg {w}w" sizes="{sizes}" '
+            f'<img src="/img/{s}-720.jpg" srcset="/img/{s}-720.jpg {sw}w, /img/{s}-1440.jpg {w}w" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="{e(META[s]["alt"])}" {load} decoding="async"></picture>')
 
-def ph(s, sizes, eager=False, cls='ph'):
-    return f'<a class="{cls}" href="/img/{s}-1440.jpg" data-avif="/img/{s}-1440.avif" data-cat="{cat(s)}">{pic(s, sizes, eager)}</a>'
+def ph(s, sizes, eager=False, cls='ph', extra=''):
+    return f'<a class="{cls}" href="/img/{s}-1440.jpg" data-avif="/img/{s}-1440.avif"{extra}>{pic(s, sizes, eager)}</a>'
 
-def chap(n, name): return f'<div class="chap" aria-hidden="true"><span>{n}</span><i></i><span>{name}</span></div>'
+def card(cls=''):   # the gray-card mark: white, 18% gray, black
+    return f'<span class="gc{(" " + cls) if cls else ""}" aria-hidden="true"><i></i><i></i><i></i></span>'
 
-def ld(name, path, faq=None):
+WAI = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-5.6 9.8L1.5 14.5l3.3-.9A6.5 6.5 0 1 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>'
+
+def ld(name, path):
     g = [{"@type": "ProfessionalService", "@id": SITE + "/#business", "name": "B Gray Pixels",
           "alternateName": ["B.Gray.Pixels", "Making Memories", "Trendy Reels", "The Black and White Studio"],
-          "description": "Fashion, portrait and commercial photography in Accra, Ghana, by Brian Ankapong-Gray, with weddings by Making Memories, reels by Trendy Reels and studio hire at The Black and White Studio.",
+          "description": "Fashion, portrait and commercial photography in Accra, Ghana, by Brian Ankapong-Gray.",
           "founder": {"@type": "Person", "name": "Brian Ankapong-Gray", "jobTitle": "Photographer and content creator"},
           "telephone": "+" + WA, "address": {"@type": "PostalAddress", "addressLocality": "Accra", "addressCountry": "GH"},
-          "areaServed": {"@type": "Country", "name": "Ghana"}, "url": SITE + "/", "image": SITE + "/og-image.jpg",
-          "sameAs": [IG + "b.gray.pixels/", IG + "___makingmemories/", IG + "_trendyreels/", IG + "theblackandwhitestudio_/", TT, "https://linktr.ee/bgraypixels"]}]
-    if faq:
-        g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
-    else:
-        g.append({"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": name, "about": {"@id": SITE + "/#business"}})
+          "url": SITE + "/", "image": SITE + "/og-image.jpg",
+          "sameAs": [IG + "b.gray.pixels/", IG + "___makingmemories/", IG + "_trendyreels/", IG + "theblackandwhitestudio_/", TT]},
+         {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": name, "about": {"@id": SITE + "/#business"}}]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False) + '</script>'
 
-def page(path, title, desc, body, faq=None, noindex=False, home=False):
-    h = '' if home else '/'
-    nav = [(f'/gallery', 'Photography'), (f'{h}#weddings', 'Weddings'), (f'{h}#reels', 'Reels'), (f'{h}#studio', 'Studio'), (f'{h}#about', 'About'), (f'{h}#faq', 'FAQ')]
-    links = ''.join(f'<a href="{u}">{t}</a>' for u, t in nav)
-    mlinks = ''.join(f'<a class="mi" href="{u}" data-close style="--i:{i+1}"><span>{t}</span><span class="mi-n">{i+1:02d}</span></a>' for i, (u, t) in enumerate(nav))
-    book = '#book' if home else '/book'
+def page(path, title, desc, body, cur='', noindex=False, cls=''):
+    nav = [('/#shoots', 'Shoots'), ('/contact-sheet', 'Contact sheet'), ('/#names', 'Weddings, reels, studio'), ('/#about', 'About')]
+    links = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == cur else ""}>{t}</a>' for u, t in nav)
     return f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -64,244 +73,168 @@ def page(path, title, desc, body, faq=None, noindex=False, home=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#0c0c0d">
+<meta name="theme-color" content="#646567">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{SITE}{path}">'}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="B Gray Pixels">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:locale" content="en_GB">
-<meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:site_name" content="B Gray Pixels">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
-{'' if noindex else ld(title, path, faq)}
+{'' if noindex else ld(title, path)}
 </head>
-<body>
+<body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr">
-<nav class="hdr-in" aria-label="Main">
-<a class="logo" href="/" aria-label="B Gray Pixels home">B<i></i>Gray<i></i>Pixels</a>
-<div class="navlinks">{links}</div>
-<div class="hdr-r">
-<a class="pill pill-light pill-sm" href="{book}">Book a session</a>
-<button type="button" class="menubtn" aria-expanded="false" aria-controls="menupanel" aria-label="Menu"><span class="mline a"></span><span class="mline b"></span></button>
-</div>
-</nav>
-</header>
-<div class="menupanel" id="menupanel" aria-hidden="true">
-<nav aria-label="Menu">{mlinks}
-<a class="mi pill pill-light" href="{book}" data-close style="--i:7">Book a session</a>
-<p class="mi mi-foot" style="--i:8"><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a><span>Accra, Ghana</span></p>
-</nav>
-</div>
+<header class="hdr"><div class="hdr-in">
+<a class="logo" href="/">{card()}<span>B Gray Pixels</span></a>
+<nav class="nav" aria-label="Main">{links}</nav>
+<a class="hdr-book" href="/book">Book a shoot</a>
+<details class="mnav"><summary aria-label="Menu"><span></span><span></span></summary><nav class="mnav-p" aria-label="Main">{links}<a href="/book">Book a shoot</a></nav></details>
+</div></header>
 <main id="main">
 {body}
 </main>
-<footer class="ftr">
-<div class="ftr-in">
-<span class="ftr-l"><a class="logo logo-sm" href="/">B<i></i>Gray<i></i>Pixels</a><span>© <span data-year>2026</span> B Gray Pixels. Making Memories. Trendy Reels. The Black and White Studio.</span></span>
-<span class="ftr-r"><a href="{IG}b.gray.pixels/" target="_blank" rel="noopener">Instagram</a><a href="{TT}" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a></span>
-</div>
-</footer>
+<footer class="ftr"><div class="wrap ftr-in">
+<div class="ftr-a">{card("gc-lg")}<p>B Gray Pixels is the photography of Brian Ankapong-Gray in Accra, Ghana.</p></div>
+<nav class="ftr-l" aria-label="Elsewhere">
+<a href="{IG}b.gray.pixels/" target="_blank" rel="noopener">Instagram</a>
+<a href="{IG}___makingmemories/" target="_blank" rel="noopener">Making Memories</a>
+<a href="{IG}_trendyreels/" target="_blank" rel="noopener">Trendy Reels</a>
+<a href="{IG}theblackandwhitestudio_/" target="_blank" rel="noopener">Black and White Studio</a>
+<a href="{TT}" target="_blank" rel="noopener">TikTok</a>
+<a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<p class="ftr-c">© <span data-year>2026</span> B Gray Pixels</p>
+</div></footer>
 <div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-<div class="lb-top"><span id="lbcount"></span><button type="button" class="lbbtn" id="lbclose" aria-label="Close photo viewer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 15 15M15 3 3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
-<div class="lb-stage"><img id="lbimg" alt="">
-<button type="button" class="lbbtn lb-nav" id="lbprev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button type="button" class="lbbtn lb-nav" id="lbnext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<p id="lbalt"></p>
+<div class="lb-top"><span id="lbcount"></span><button type="button" class="lb-b" id="lbclose" aria-label="Close">Close</button></div>
+<div class="lb-stage"><img id="lbimg" alt=""></div>
+<div class="lb-bot"><button type="button" class="lb-b" id="lbprev" aria-label="Previous photo">Previous</button><p id="lbalt"></p><button type="button" class="lb-b" id="lbnext" aria-label="Next photo">Next</button></div>
 </div>
 <script src="/site.js" defer></script>
 </body>
 </html>
 '''
 
-def book_section(n):
+def booking(first=False):
     svcs = ['Portraits', 'Fashion or brand', 'Wedding', 'Birthday', 'Maternity', 'Reels', 'Studio time']
-    radios = ''.join(f'<label class="svc-pill"><input type="radio" name="service" value="{s}"{" checked" if i == 0 else ""}><span>{s}</span></label>' for i, s in enumerate(svcs))
-    band = ''.join(pic(s, '(min-width: 900px) 30vw, 33vw') for s in (PHOTO[5][1], WED[1][1], PHOTO[0][1]))
-    return f'''<section id="book" class="wrap sec sec-last">
-{chap(n, "Book")}
-<div class="bk-head"><h2 class="h2 reveal">Let’s make it <em>happen.</em></h2><p>Pick what you need and your dates. Your message opens in WhatsApp, ready to send to Brian.</p></div>
-<div class="bk-band">{band}</div>
-<div class="bk-card">
-<div class="bk-side">
-<div class="bk-list">
-<div><span>Portraits and fashion</span><em>B Gray Pixels</em></div>
-<div><span>Weddings</span><em>Making Memories</em></div>
-<div><span>Reels</span><em>Trendy Reels</em></div>
-<div><span>Studio hire</span><em>Black and White Studio</em></div>
+    radios = ''.join(f'<label class="opt"><input type="radio" name="service" value="{s}"{" checked" if i == 0 else ""}><span>{s}</span></label>' for i, s in enumerate(svcs))
+    return f'''<section id="book" class="book{" book-first" if first else ""}"><div class="wrap book-in">
+<div class="book-l">
+<h2 class="h-big">Book a shoot.</h2>
+<p class="lead">Tell Brian what you have in mind and when. Your request opens in WhatsApp, written out and ready to send.</p>
+<dl class="book-dl">
+<div><dt>WhatsApp</dt><dd><a href="https://wa.me/{WA}" target="_blank" rel="noopener">+233 24 224 6854</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="{IG}b.gray.pixels/" target="_blank" rel="noopener">@b.gray.pixels</a></dd></div>
+<div><dt>Prefer a form</dt><dd><a href="{FORM}" target="_blank" rel="noopener">Inquiry form</a></dd></div>
+<div><dt>Studio</dt><dd>Accra, Ghana</dd></div>
+</dl>
 </div>
-<a class="pill pill-line" href="https://wa.me/{WA}" target="_blank" rel="noopener">{WAI}Chat on WhatsApp</a>
-<div class="bk-contact"><a href="{FORM}" target="_blank" rel="noopener">Prefer a form? Use the inquiry form</a><span>Based in Accra, Ghana</span></div>
-</div>
-<div class="bk-main">
-<div id="sent" hidden>
-<p class="sent-h">Your message is ready.</p>
-<p class="sent-p">WhatsApp has opened with your request to Brian. Press send there and he will get back to you.</p>
-<button type="button" class="pill pill-line" id="resetbtn">Start a new request</button>
-</div>
+<div class="book-r">
+<div id="sent" hidden><p class="sent-h">Your message is ready in WhatsApp.</p><p>Press send there and Brian will reply.</p><button type="button" class="btn btn-line" id="resetbtn">Start a new request</button></div>
 <form id="bookform" action="https://wa.me/{WA}" method="get" target="_blank">
-<fieldset><legend>What do you need?</legend><div class="svc-pills">{radios}</div></fieldset>
-<div class="g-fields">
-<label class="fld">Name<input required type="text" name="n" autocomplete="name"></label>
-<div class="fld"><label for="datepick">Preferred dates <span>(pick as many as you like)</span></label><input type="date" id="datepick" form="datepick-only"><div id="datebox"><span id="datehint">Each date you pick is added here.</span></div></div>
+<fieldset><legend>What is the shoot?</legend><div class="opts">{radios}</div></fieldset>
+<div class="row">
+<label class="fld"><span>Your name</span><input required name="n" autocomplete="name"></label>
+<div class="fld"><label for="datepick">Dates you have in mind</label><input type="date" id="datepick" form="datepick-only"><div id="datebox"><span id="datehint">Add as many dates as you like.</span></div></div>
 </div>
-<label class="fld">Tell Brian about the shoot<textarea name="text" rows="4" required placeholder="Location, number of people, the look you want"></textarea></label>
-<div><button type="submit" class="pill pill-light" id="bookbtn">{WAI}Continue in WhatsApp</button></div>
-<p class="fine">Nothing is sent until you press send in WhatsApp.</p>
+<label class="fld"><span>The idea</span><textarea name="text" rows="4" required placeholder="Where, how many people, the look you want"></textarea></label>
+<button type="submit" class="btn btn-white" id="bookbtn">{WAI}<span>Continue in WhatsApp</span></button>
 </form>
 </div>
-</div>
-</section>'''
-
-FAQ = [
-    ('Where is Brian based?', 'Brian Ankapong-Gray is based in Accra, Ghana, and shoots in studio and on location.'),
-    ('What does B Gray Pixels photograph?', 'Fashion, portrait and commercial work: editorial shoots, brand and product campaigns, birthday shoots, maternity sessions and portraits of artists and public figures.'),
-    ('Do you photograph weddings?', 'Yes. Weddings are photographed under the Making Memories name, from bridal prep and the groom getting ready to portraits, the ceremony, the reception and pre-wedding shoots.'),
-    ('Can you make reels for my business?', 'Yes. Trendy Reels makes short-form video for brands, salons, spaces and events, ready for Instagram and TikTok.'),
-    ('Can I rent the studio?', 'Yes. The Black and White Studio in Accra is a creative space for photographers and videographers. Send your date, hours and what you are shooting to check availability.'),
-    ('How do I book?', 'Use the booking form on this page or message Brian on WhatsApp with what you need, your dates and the location. He will confirm availability and the details.'),
-]
+</div></section>'''
 
 P = {}
+SH = {k: (k, t, n, imgs) for k, t, n, imgs in SHOOTS}
+
 # ================= Home
-mtabs = [('/gallery', 'B Gray Pixels', 'Portraits, fashion, editorial', PHOTO[1][1]),
-         ('#weddings', 'Making Memories', 'Weddings, start to finish', WED[0][1]),
-         ('#reels', 'Trendy Reels', 'Reels for brands and spaces', REELS[3][1]),
-         ('#studio', 'Black and White Studio', 'Studio hire in Accra', STUDIO[0][1])]
-btabs = ''.join(f'<a class="btab" href="{u}">{pic(s, "100vw")}<span class="btab-t"><span class="btab-n">{i+1:02d}</span><b>{t}</b><span>{d}</span></span><span class="btab-go">{CHEV}</span></a>' for i, (u, t, d, s) in enumerate(mtabs))
-brands = ''.join(f'''<a class="brand lift reveal" href="{u}"><span class="brand-img">{pic(s, "(min-width: 900px) 24vw, 50vw")}</span>
-<span class="brand-row"><span class="bname">{t}</span><span class="brand-n">{i+1:02d}</span></span><span class="brand-d">{d}.</span></a>''' for i, (u, t, d, s) in enumerate([
-    ('/gallery', 'B Gray Pixels', 'Fashion, portrait and commercial photography', PHOTO[13][1]),
-    ('#weddings', 'Making Memories', 'Wedding photography, from bridal prep to the last dance', WED[1][1]),
-    ('#reels', 'Trendy Reels', 'Short-form video for brands, salons, spaces and events', REELS[1][1]),
-    ('#studio', 'Black and White Studio', 'A creative space for photographers and videographers', STUDIO[2][1])]))
-# portfolio spread: one big, three small, then the gallery tile
-sp = [PHOTO[1][1], PHOTO[0][1], PHOTO[6][1], PHOTO[4][1]]
-spread = ''.join(f'<figure class="pf{" big" if i == 0 else ""}">{ph(s, "(min-width: 900px) 50vw, 100vw" if i == 0 else "(min-width: 900px) 25vw, 50vw", False, "ph zoom")}</figure>' for i, s in enumerate(sp))
-spread += f'<a class="pf more" href="/gallery">{pic(PHOTO[2][1], "25vw")}<b>See the full gallery</b><span>{len(PHOTO)} photographs <i aria-hidden="true">→</i></span></a>'
-pdata = json.dumps([{'s': s, 'c': cat(s), 'a': META[s]['alt'], 'w': dims(s)[0], 'h': dims(s)[1], 'sw': dims(s)[2]} for _, s, _ in PHOTO], ensure_ascii=False)
-ftabs = ''.join(f'<button type="button" class="ftab" data-f="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ['All', 'Portraits', 'Fashion', 'Birthdays', 'Maternity'])
-wph = ''.join(f'<figure class="hs-ph">{ph(s, "(min-width: 900px) 22vw, 50vw", False, "ph")}</figure>' for s in (WED[0][1], WED[2][1], WED[5][1], WED[8][1]))
-cover = [('Bridal prep', 'Hair, make-up, the dress and the people in the room.'),
-         ('Ceremony and portraits', 'The vows, the couple and the families, posed and as it happens.'),
-         ('Reception', 'The second look, the entrances and the party.'),
-         ('Pre-wedding shoots', 'A styled session before the day, for invitations and announcements.')]
-packs = ''.join(f'<div class="pk"><div class="pk-l"><div class="pk-t">{t}</div><div class="pk-d">{d}</div></div><a href="#book" data-service="Wedding">Ask about your date</a></div>' for t, d in cover)
-reels = ''.join(f'<li><a class="reel" href="{IG}_trendyreels/" target="_blank" rel="noopener">{pic(s, "(min-width: 900px) 20vw, 60vw")}<span class="reel-play">{PLAY}</span></a><p>{e(META[s]["alt"].replace("Reel cover: ", "").capitalize())}</p></li>' for _, s, _ in REELS)
-sband = ''.join(f'<figure class="hs-ph">{ph(s, "(min-width: 900px) 30vw, 33vw", False, "ph")}</figure>' for s in (STUDIO[0][1], STUDIO[1][1], STUDIO[4][1]))
-faq = ''.join(f'<details class="reveal"><summary><span>{q}</span><span class="pm" aria-hidden="true">+</span></summary><p>{a}</p></details>' for q, a in FAQ)
-
+hero = S('DdW7h0BjIk1-1')
+index = ''.join(f'<li><a href="#s-{k}" data-k="{k}"><span class="ix-n">{i+1:02d}</span><span class="ix-t">{SH[k][1]}</span></a></li>' for i, k in enumerate(HOME_SHOOTS))
+def shoot_block(k, i):
+    _, t, n, imgs = SH[k]
+    ims = imgs[:3]
+    prints = ''.join(ph(S(src), '(min-width: 1000px) 34vw, 90vw' if j == 0 else '(min-width: 1000px) 22vw, 60vw', False, f'ph print p{j+1}') for j, src in enumerate(ims))
+    return f'''<article class="shoot" id="s-{k}" data-k="{k}">
+<header class="shoot-cap"><span class="ix-n">{i+1:02d}</span><h3>{t}</h3><p>{n}</p></header>
+<div class="shoot-prints n{len(ims)}">{prints}</div>
+</article>'''
+shoots = ''.join(shoot_block(k, i) for i, k in enumerate(HOME_SHOOTS))
+names = [
+    ('Making Memories', 'Weddings, from bridal prep to the reception.', S('DgN4mUCCAdi-2'), '/contact-sheet#wedding', 'See the weddings'),
+    ('Trendy Reels', 'Short-form video for salons, studios, stores and events.', S('_trendyreels-2'), IG + '_trendyreels/', 'Watch on Instagram'),
+    ('The Black and White Studio', 'A creative space in Accra for photographers and videographers.', S('theblackandwhitestudio_-6'), '/book?service=Studio%20time', 'Ask about studio time'),
+]
+names_html = ''.join(f'''<li class="nm">
+<a class="nm-print" href="{u}"{' target="_blank" rel="noopener"' if u.startswith('http') else ''}>{pic(s, "(min-width: 1000px) 28vw, 80vw")}</a>
+<h3>{t}</h3><p>{d}</p><a class="lnk" href="{u}"{' target="_blank" rel="noopener"' if u.startswith('http') else ''}>{l}</a></li>''' for t, d, s, u, l in names)
 home = f'''
-<section id="top" class="hero" aria-label="Introduction">
-<picture><source type="image/avif" srcset="/img/bgray-pixels-portrait-collage-accra-1200.avif 1200w, /img/bgray-pixels-portrait-collage-accra-2400.avif 2400w" sizes="100vw"><img class="kb" fetchpriority="high" src="/img/bgray-pixels-portrait-collage-accra-1200.jpg" srcset="/img/bgray-pixels-portrait-collage-accra-1200.jpg 1200w, /img/bgray-pixels-portrait-collage-accra-2400.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="A grid of eighteen portraits by B Gray Pixels: editorial, fashion, brides, maternity and men's portraits"></picture>
-<div class="hero-shade" aria-hidden="true"></div>
-<div class="hero-in">
-<div class="hero-copy">
-<p class="eyebrow rise d1">B Gray Pixels</p>
-<h1 class="h1 rise d2">Elegance isn’t loud.<br><em>It’s intentional.</em></h1>
-<p class="hero-sub rise d3">Fashion, portraits, weddings and reels by Brian Ankapong-Gray, made in Accra, Ghana.</p>
+<section class="intro"><div class="wrap intro-in">
+<div class="intro-t">
+<p class="kicker">Brian Ankapong-Gray, photographer, Accra</p>
+<h1 class="h-hero">Elegance isn’t loud.<br>It’s intentional.</h1>
+<p class="lead">Fashion, portraits and brand work, lit and styled in studio or on location. Weddings, reels and a studio of his own, too.</p>
+<div class="acts"><a class="btn btn-white" href="#shoots">See the shoots</a><a class="btn btn-line" href="/book">Book a shoot</a></div>
 </div>
-<div class="hero-acts rise d4"><a class="pill pill-ghost" href="/gallery">View the work</a><a class="pill pill-light" href="#book">Book a session</a></div>
-</div>
-</section>
-<nav class="brandtabs" aria-label="His work">{btabs}</nav>
-<section class="trust" aria-label="Clients and collaborators"><div class="trust-in"><span class="trust-k">Worked with</span><ul>{"".join(f"<li>{c}</li>" for c in CLIENTS)}</ul></div></section>
-<section class="services wrap" aria-label="Services"><div class="g-brands">{brands}</div></section>
-<section class="zs" aria-label="The B Gray Pixels eye">
-<div class="zs-pin">
-{pic(PHOTO[0][1], "100vw")}
-<div class="zs-shade"></div><div class="zs-win" aria-hidden="true"></div>
-<div class="zs-copy">
-<p class="eyebrow">The B Gray Pixels eye</p>
-<h2 class="h2xl">Styled, lit<br><em>and directed.</em></h2>
-<div class="zs-row"><p>Every shoot is planned around light, wardrobe and pose, so the photographs feel finished before they are edited.</p><a href="#photography">See the work</a></div>
-</div>
-</div>
-</section>
-<section id="photography" class="wrap sec">
-{chap("01", "B Gray Pixels")}
-<div class="sec-head"><h2 class="h2 reveal">Photography <em>portfolio</em></h2><div id="filters" class="ftabs" role="group" aria-label="Filter photos">{ftabs}</div></div>
-<div id="gallery" class="pgrid">{spread}</div>
-<script type="application/json" id="photos">{pdata}</script>
-</section>
-<section id="weddings" class="wrap sec hs">
-{chap("02", "Making Memories")}
-<div class="hs-intro"><h2 class="h2 reveal">Weddings, start <em>to finish.</em></h2><p>Making Memories is Brian’s wedding photography: the getting ready, the vows, the people who make the day and the portraits you will keep.</p></div>
-<div class="hs-photos">{wph}</div>
-<div class="hs-packs"><div class="pks">{packs}</div>
-<div class="acts"><a class="pill pill-light" href="#book" data-service="Wedding">Check your date</a><a class="pill pill-line" href="{IG}___makingmemories/" target="_blank" rel="noopener">More on Instagram <span aria-hidden="true">↗</span></a></div></div>
-</section>
-<section id="reels" class="sec shelf">
-<div class="wrap">{chap("03", "Trendy Reels")}
-<div class="sec-head"><div><h2 class="h2 reveal">Reels for <em>brands and spaces.</em></h2><p class="sub">Short-form video for salons, studios, stores and events, made for Instagram and TikTok.</p></div>
-<div class="shelf-nav"><button type="button" class="lbbtn shelf-b" data-dir="-1" aria-label="Scroll reels back"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lbbtn shelf-b" data-dir="1" aria-label="Scroll reels forward"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
-<ul class="track">{reels}</ul>
-<div class="wrap"><div class="acts"><a class="pill pill-light" href="#book" data-service="Reels">Book reels</a><a class="pill pill-line" href="{IG}_trendyreels/" target="_blank" rel="noopener">Watch on Instagram <span aria-hidden="true">↗</span></a></div></div>
-</section>
-<section id="studio" class="wrap sec">
-{chap("04", "Black and White Studio")}
-<div class="bk-head"><h2 class="h2 reveal">A studio built <em>for creators.</em></h2><p>The Black and White Studio is Brian’s creative space in Accra for photographers and videographers. Book it for your own shoot.</p></div>
-<div class="bk-band studio-band">{sband}</div>
-<div class="acts"><a class="pill pill-light" href="#book" data-service="Studio time">Ask about studio time</a><a class="pill pill-line" href="{IG}theblackandwhitestudio_/" target="_blank" rel="noopener">See the studio <span aria-hidden="true">↗</span></a></div>
-</section>
-<section id="about" class="wrap sec">
-{chap("05", "About")}
-<div class="about-open"><h2 class="reveal">About <em>Brian.</em></h2><p class="reveal">A commercial photographer and content creator in Accra, Brian Ankapong-Gray runs four names under one eye.</p></div>
-<div class="about-row">
-<div class="about-img zoom">{pic(ABOUT[0][1], "(min-width: 900px) 40vw, 100vw")}</div>
-<div class="about-txt">
-<h3>One photographer. Four ways to work with him.</h3>
-<p>B Gray Pixels is where his fashion, portrait and commercial work lives. Making Memories photographs weddings, Trendy Reels makes short-form video for brands, and The Black and White Studio gives other creators a place to shoot.</p>
-<p>He is also creative head at <a href="{IG}muchvibe/" target="_blank" rel="noopener">Muchvibe</a>.</p>
-<p class="eyebrow">Clients and collaborators</p>
-<p class="clients">{" · ".join(CLIENTS)}</p>
-</div>
-</div>
-</section>
-<section id="faq" class="wrap sec">
-{chap("06", "FAQ")}
-<div class="faq">
-<div class="faq-head"><h2 class="h2 reveal">Good to know</h2><p>Can’t find your answer? <a href="https://wa.me/{WA}" target="_blank" rel="noopener">Message Brian on WhatsApp.</a></p></div>
-<div class="faq-list">{faq}</div>
-</div>
-</section>
-{book_section("07")}'''
-P['index.html'] = page('/', 'B Gray Pixels | Fashion, portrait and wedding photography in Accra',
-    'B Gray Pixels is Brian Ankapong-Gray’s photography in Accra, Ghana: fashion, portraits and brand work, weddings by Making Memories, reels by Trendy Reels and The Black and White Studio.',
-    home, faq=FAQ, home=True)
+<figure class="intro-print">{ph(hero, "(min-width: 1000px) 40vw, 90vw", True, "ph print")}<figcaption><span>Dipped in gold</span><span>The Black and White Studio, Accra</span></figcaption></figure>
+</div></section>
 
-# ================= Gallery
-gitems = ''.join(f'<figure class="g-item reveal">{ph(s, "(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 46vw", i < 4, "ph zoom")}</figure>' for i, (_, s, _) in enumerate(PHOTO + WED))
-P['gallery.html'] = page('/gallery', 'Photography gallery | B Gray Pixels, Accra',
-    'The full B Gray Pixels gallery: portraits, fashion, birthday, maternity and wedding photography by Brian Ankapong-Gray in Accra.',
-    f'''<section class="wrap g-head">
-<h1 class="h2">The <em>gallery.</em></h1>
-<div class="sec-head g-tools"><p class="sub">Portraits, fashion, celebrations and weddings. Tap any photograph to see it large.</p>
-<div class="ftabs" role="group" aria-label="Filter photos">{"".join(f'<button type="button" class="ftab gf" data-f="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ["All", "Portraits", "Fashion", "Birthdays", "Maternity", "Weddings"])}</div></div>
-</section>
-<section class="wrap g-wall-wrap"><div class="g-wall">{gitems.replace('data-cat="Portraits">', 'data-cat="Portraits">') }</div></section>
-<section class="wrap sec sec-last g-cta"><h2 class="h2">Like what you see? <em>Book a session.</em></h2><div class="acts"><a class="pill pill-light" href="/book">Book a session</a><a class="pill pill-line" href="{IG}b.gray.pixels/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div></section>''')
-# wedding photos in the gallery belong to the Weddings filter
-for _, s, _ in WED:
-    P['gallery.html'] = P['gallery.html'].replace(f'data-avif="/img/{s}-1440.avif" data-cat="Portraits"', f'data-avif="/img/{s}-1440.avif" data-cat="Weddings"')
+<section id="shoots" class="shoots"><div class="wrap shoots-in">
+<aside class="ix" aria-label="Shoots on this page">
+<p class="kicker">Recent shoots</p>
+<ol>{index}</ol>
+<a class="lnk" href="/contact-sheet">Every shoot on the contact sheet</a>
+</aside>
+<div class="shoots-list">{shoots}</div>
+</div></section>
 
-# ================= Book
-P['book.html'] = page('/book', 'Book a session | B Gray Pixels, Accra',
-    'Book a portrait, fashion, wedding, reels or studio session with B Gray Pixels in Accra. Your request opens in WhatsApp, ready to send.',
-    book_section('01').replace('class="wrap sec sec-last"', 'class="wrap sec sec-last sec-first"'))
+<section class="worked"><div class="wrap worked-in"><p class="kicker">Worked with</p><ul>{"".join(f"<li>{c}</li>" for c in CLIENTS)}</ul></div></section>
 
+<section id="names" class="names"><div class="wrap">
+<div class="sec-t"><h2 class="h-big">Three more names.</h2><p class="lead">Beyond B Gray Pixels, Brian photographs weddings, makes reels for brands and runs a studio other creators can book.</p></div>
+<ul class="nms">{names_html}</ul>
+</div></section>
+
+<section id="about" class="about"><div class="wrap about-in">
+<figure class="about-print">{ph(S("linktree-portrait"), "(min-width: 1000px) 30vw, 80vw", False, "ph print")}<figcaption><span>Brian Ankapong-Gray</span></figcaption></figure>
+<div class="about-t">
+<h2 class="h-big">About Brian.</h2>
+<p class="lead">Brian Ankapong-Gray is a commercial photographer and content creator in Accra, and creative head at <a href="{IG}muchvibe/" target="_blank" rel="noopener">Muchvibe</a>.</p>
+<p>His shoots are planned before the camera comes out: the light, the backdrop, the wardrobe and the pose. The result is work that looks finished before it is edited, whether it is a campaign for a menswear label, a portrait of an artist or a birthday shoot.</p>
+<p class="small">Clients and collaborators include {", ".join(CLIENTS[:-1])} and {CLIENTS[-1]}.</p>
+</div>
+</div></section>
+{booking()}'''
+P['index.html'] = page('/', 'B Gray Pixels | Photography by Brian Ankapong-Gray, Accra',
+    'Fashion, portrait and brand photography by Brian Ankapong-Gray in Accra, Ghana. Weddings by Making Memories, reels by Trendy Reels, and The Black and White Studio.', home, cls='home')
+
+# ================= Contact sheet (gallery)
+frame = 0
+rows = ''
+tabs = ''.join(f'<a class="cs-tab" href="#{k}">{t}</a>' for k, t, _, _ in SHOOTS)
+for k, t, n, imgs in SHOOTS:
+    cells = ''
+    for src in imgs:
+        frame += 1
+        cells += f'<li class="cs-f">{ph(S(src), "(min-width: 1000px) 18vw, 45vw", frame <= 6, "ph cs-ph")}<span class="cs-n">{frame:02d}</span></li>'
+    rows += f'<section class="cs-strip" id="{k}"><header><h2>{t}</h2><p>{n}</p></header><ol class="cs-row">{cells}</ol></section>'
+P['contact-sheet.html'] = page('/contact-sheet', 'Contact sheet | B Gray Pixels, Accra',
+    'Every shoot by B Gray Pixels on one contact sheet: editorial, portraits, campaigns, birthdays, maternity and weddings in Accra.',
+    f'''<section class="cs-head"><div class="wrap"><p class="kicker">Contact sheet</p><h1 class="h-big">Every shoot, frame by frame.</h1>
+<p class="lead">{frame} frames from {len(SHOOTS)} shoots. Tap a frame to see it large.</p>
+<nav class="cs-tabs" aria-label="Shoots">{tabs}</nav></div></section>
+<section class="cs"><div class="wrap">{rows}</div></section>
+<section class="cs-end"><div class="wrap"><h2 class="h-big">Want a shoot like these?</h2><div class="acts"><a class="btn btn-white" href="/book">Book a shoot</a></div></div></section>''',
+    cur='/contact-sheet', cls='dark')
+
+P['book.html'] = page('/book', 'Book a shoot | B Gray Pixels, Accra',
+    'Book a portrait, fashion, wedding, reels or studio shoot with B Gray Pixels in Accra. Your request opens in WhatsApp, ready to send.', booking(True))
 P['404.html'] = page('/404', 'Page not found | B Gray Pixels', 'This page does not exist.',
-    '<section class="wrap sec sec-last sec-first"><h1 class="h2">Page <em>not found.</em></h1><p class="sub">That address does not match a page on this site.</p><div class="acts"><a class="pill pill-light" href="/">Go to the home page</a></div></section>', noindex=True)
+    '<section class="intro"><div class="wrap"><h1 class="h-big">This page is out of frame.</h1><div class="acts"><a class="btn btn-white" href="/">Go to the home page</a></div></div></section>', noindex=True)
 
 for n, d in P.items():
     open(ROOT + n, 'w').write(d)
-for old in ('photography.html', 'weddings.html', 'reels.html', 'studio.html', 'about.html'):
+for old in ('gallery.html', 'photography.html', 'weddings.html', 'reels.html', 'studio.html', 'about.html'):
     if os.path.exists(ROOT + old): os.remove(ROOT + old)
-print('built', list(P))
+print('built', list(P), 'frames', frame)

@@ -1,66 +1,54 @@
-// B Gray Pixels. Everything here is an enhancement: pages read, link and book without it.
+// B Gray Pixels. Enhancements only: every page reads, links and books without this file.
 {
   const doc = document.documentElement;
   doc.classList.remove('no-js');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yr = document.querySelector('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 
-  // ---- Mobile menu
-  const mb = document.querySelector('.menubtn'), mp = document.getElementById('menupanel');
-  if (mb && mp) {
-    const setMenu = o => { mb.classList.toggle('open', o); mp.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); mp.setAttribute('aria-hidden', String(!o)); doc.style.overflow = o ? 'hidden' : ''; };
-    mb.addEventListener('click', () => setMenu(!mp.classList.contains('open')));
-    mp.addEventListener('click', e => { if (e.target.closest('[data-close], a')) setMenu(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-    addEventListener('resize', () => { if (innerWidth > 900) setMenu(false); });
+  // Mobile menu closes after a choice or Escape.
+  const mnav = document.querySelector('.mnav');
+  if (mnav) {
+    mnav.addEventListener('toggle', () => { doc.style.overflow = mnav.open ? 'hidden' : ''; });
+    mnav.addEventListener('click', e => { if (e.target.closest('a')) mnav.open = false; });
+    addEventListener('keydown', e => { if (e.key === 'Escape') mnav.open = false; });
+    addEventListener('resize', () => { if (innerWidth > 980) mnav.open = false; });
   }
 
-  // ---- "Styled, lit and directed": the window opens over the photo, eased so trackpad steps glide
-  const zs = document.querySelector('.zs');
-  if (zs && !still) {
-    const win = zs.querySelector('.zs-win'), shade = zs.querySelector('.zs-shade'), copy = zs.querySelector('.zs-copy');
-    let cur = 0, target = 0, raf = 0;
-    const clamp = v => Math.max(0, Math.min(1, v));
-    const measure = () => { const r = zs.getBoundingClientRect(); const span = r.height - innerHeight; target = clamp(-r.top / (span > 0 ? span : 1)); };
-    const paint = () => {
-      cur += (target - cur) * 0.14; if (Math.abs(target - cur) < 0.0005) cur = target;
-      const p = clamp(cur / 0.6), e = 1 - Math.pow(1 - p, 3);
-      win.style.transform = 'scale(' + (0.62 + 0.38 * e).toFixed(4) + ')';
-      win.style.borderRadius = (44 * (1 - e)).toFixed(1) + 'px';
-      const t = clamp((cur - 0.45) / 0.3);
-      shade.style.opacity = t.toFixed(3);
-      copy.style.opacity = t.toFixed(3);
-      copy.style.transform = 'translate3d(0,' + (24 * (1 - t)).toFixed(1) + 'px,0)';
-      raf = cur !== target ? requestAnimationFrame(paint) : 0;
-    };
-    const kick = () => { measure(); if (!raf) raf = requestAnimationFrame(paint); };
-    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
+  // Shoot index follows the shoot in view.
+  const ixLinks = [...document.querySelectorAll('.ix a[data-k]')];
+  if (ixLinks.length && 'IntersectionObserver' in window) {
+    const seen = new Map();
+    const io = new IntersectionObserver(es => {
+      es.forEach(en => seen.set(en.target.dataset.k, en.isIntersecting ? en.intersectionRatio : 0));
+      let best = null, r = 0; seen.forEach((v, k) => { if (v > r) { r = v; best = k; } });
+      if (best) ixLinks.forEach(a => a.classList.toggle('on', a.dataset.k === best));
+    }, { threshold: [0, .15, .3, .5, .7], rootMargin: '-20% 0px -30% 0px' });
+    document.querySelectorAll('.shoot').forEach(s => io.observe(s));
   }
 
-  // ---- Photo viewer (works on every photo link; without JS a tap opens the large file)
+  // Photo viewer. Each photo is a link to the large file, so without this a tap still opens it.
   const lb = document.getElementById('lb');
-  let list = [], at = 0, back = null;
-  const img = document.getElementById('lbimg'), alt = document.getElementById('lbalt'), count = document.getElementById('lbcount');
-  const big = a => { const t = a.querySelector('img'); return /\.avif$/.test(t.currentSrc || '') ? a.dataset.avif : a.href; };
-  const show = i => {
-    at = (i + list.length) % list.length;
-    const a = list[at], t = a.querySelector('img'), k = at, url = big(a);
-    img.src = t.currentSrc || t.src; img.alt = t.alt; alt.textContent = t.alt;
-    count.textContent = String(at + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
-    const L = new Image(); L.onload = () => { if (k === at) img.src = url; }; L.src = url;
-    new Image().src = big(list[(at + 1) % list.length]);
-  };
-  const close = () => { lb.hidden = true; doc.style.overflow = ''; img.removeAttribute('src'); if (back) back.focus(); };
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a.ph');
-    if (!a || !lb || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault();
-    const scope = a.closest('#gallery, .g-wall, .hs-photos, .bk-band') || document;
-    list = [...scope.querySelectorAll('a.ph')].filter(x => !x.closest('[hidden]'));
-    back = a; show(list.indexOf(a)); lb.hidden = false; doc.style.overflow = 'hidden';
-    document.getElementById('lbclose').focus();
-  });
   if (lb) {
+    const img = document.getElementById('lbimg'), alt = document.getElementById('lbalt'), count = document.getElementById('lbcount');
+    let list = [], at = 0, back = null;
+    const big = a => { const t = a.querySelector('img'); return /\.avif$/.test(t.currentSrc || '') ? a.dataset.avif : a.href; };
+    const show = i => {
+      at = (i + list.length) % list.length;
+      const a = list[at], t = a.querySelector('img'), k = at, url = big(a);
+      img.src = t.currentSrc || t.src; img.alt = t.alt; alt.textContent = t.alt;
+      count.textContent = 'Frame ' + (at + 1) + ' of ' + list.length;
+      const L = new Image(); L.onload = () => { if (k === at) img.src = url; }; L.src = url;
+      new Image().src = big(list[(at + 1) % list.length]);
+    };
+    const close = () => { lb.hidden = true; doc.style.overflow = ''; img.removeAttribute('src'); if (back) back.focus(); };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a.ph');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      const scope = a.closest('.shoot-prints, .cs, .intro-print, .about-print') || document;
+      list = [...scope.querySelectorAll('a.ph')];
+      back = a; show(list.indexOf(a)); lb.hidden = false; doc.style.overflow = 'hidden';
+      document.getElementById('lbclose').focus();
+    });
     document.getElementById('lbclose').onclick = close;
     document.getElementById('lbprev').onclick = () => show(at - 1);
     document.getElementById('lbnext').onclick = () => show(at + 1);
@@ -77,50 +65,17 @@
     lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
   }
 
-  // ---- Home portfolio: filters re-fill the spread (one big, three small, gallery tile)
-  const data = document.getElementById('photos'), grid = document.getElementById('gallery');
-  if (data && grid) {
-    const P = JSON.parse(data.textContent);
-    const pic = (p, sizes) => `<picture><source type="image/avif" srcset="/img/${p.s}-720.avif ${p.sw}w, /img/${p.s}-1440.avif ${p.w}w" sizes="${sizes}"><img src="/img/${p.s}-720.jpg" srcset="/img/${p.s}-720.jpg ${p.sw}w, /img/${p.s}-1440.jpg ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${p.a.replace(/"/g, '&quot;')}" decoding="async"></picture>`;
-    const more = grid.querySelector('.more').outerHTML;
-    document.querySelectorAll('#filters .ftab').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#filters .ftab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      const f = b.dataset.f, own = f === 'All' ? P : P.filter(p => p.c === f), pick = own.concat(P.filter(p => !own.includes(p))).slice(0, 4);   // never leave a gap
-      grid.innerHTML = pick.map((p, i) => `<figure class="pf${i === 0 ? ' big' : ''}"><a class="ph zoom" href="/img/${p.s}-1440.jpg" data-avif="/img/${p.s}-1440.avif" data-cat="${p.c}">${pic(p, i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw')}</a></figure>`).join('') + more.replace('href="/gallery"', 'href="/gallery#' + f.toLowerCase() + '"');
-    }));
-  }
-
-  // ---- Gallery page filters (hash survives reloads: /gallery#fashion)
-  const gtabs = [...document.querySelectorAll('.gf')];
-  if (gtabs.length) {
-    const apply = f => {
-      gtabs.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
-      document.querySelectorAll('.g-item').forEach(it => { it.hidden = !(f === 'All' || it.querySelector('a.ph').dataset.cat === f); });
-    };
-    gtabs.forEach(b => b.addEventListener('click', () => { apply(b.dataset.f); history.replaceState(null, '', b.dataset.f === 'All' ? location.pathname : '#' + b.dataset.f.toLowerCase()); }));
-    const h = decodeURIComponent(location.hash.slice(1)); const m = gtabs.find(x => x.dataset.f.toLowerCase() === h);
-    if (m) apply(m.dataset.f);
-  }
-
-  // ---- Reels shelf arrows
-  const track = document.querySelector('.track');
-  document.querySelectorAll('.shelf-b').forEach(b => b.addEventListener('click', () => {
-    track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
-  }));
-
-  // ---- Booking: service links preselect, dates become chips, the request opens in WhatsApp
+  // Booking: preselect from ?service=, dates become chips, the request opens in WhatsApp.
   const form = document.getElementById('bookform');
-  const pickService = v => { if (!form) return; const r = [...form.querySelectorAll('input[name="service"]')].find(x => x.value.toLowerCase() === String(v).toLowerCase()); if (r) r.checked = true; };
-  document.addEventListener('click', e => { const a = e.target.closest('[data-service]'); if (a) pickService(a.dataset.service); });
   if (form) {
-    const q = new URLSearchParams(location.search).get('service'); if (q) pickService(q);
-    const dp = document.getElementById('datepick'), box = document.getElementById('datebox'), hint = document.getElementById('datehint');
-    const dates = [];
+    const want = new URLSearchParams(location.search).get('service');
+    if (want) { const r = [...form.querySelectorAll('input[name="service"]')].find(x => x.value.toLowerCase() === want.toLowerCase()); if (r) r.checked = true; }
+    const dp = document.getElementById('datepick'), box = document.getElementById('datebox'), hint = document.getElementById('datehint'), dates = [];
     const fmt = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
     const draw = () => {
       box.querySelectorAll('.chip').forEach(c => c.remove()); hint.hidden = dates.length > 0;
       dates.forEach(d => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = fmt(d);
-        const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + fmt(d)); x.textContent = '×';
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + fmt(d));
         x.onclick = () => { dates.splice(dates.indexOf(d), 1); draw(); }; c.appendChild(x); box.appendChild(c); });
     };
     dp.min = new Date().toISOString().slice(0, 10);
@@ -128,8 +83,8 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const s = form.querySelector('input[name="service"]:checked');
-      const lines = ['Hi Brian, I would like to book a session.', '', 'Service: ' + (s ? s.value : ''), 'Name: ' + form.n.value];
-      if (dates.length) lines.push('Preferred dates: ' + dates.map(fmt).join(', '));
+      const lines = ['Hi Brian, I would like to book a shoot.', '', 'Shoot: ' + (s ? s.value : ''), 'Name: ' + form.n.value];
+      if (dates.length) lines.push('Dates: ' + dates.map(fmt).join(', '));
       lines.push('', form.text.value);
       window.open(form.action + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       form.hidden = true; document.getElementById('sent').hidden = false;
