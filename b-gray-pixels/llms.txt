@@ -16,5 +16,5 @@ Brian Ankapong-Gray is a commercial photographer and content creator based in Ac
 
 ## Pages
 - https://b-gray-pixels.vercel.app/
-- https://b-gray-pixels.vercel.app/contact-sheet
+- https://b-gray-pixels.vercel.app/gallery
 - https://b-gray-pixels.vercel.app/book

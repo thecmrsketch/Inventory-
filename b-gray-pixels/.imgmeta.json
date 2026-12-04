@@ -466,32 +466,5 @@
    720,
    1440
   ]
- },
- "bgray-pixels-gold-editorial-seated-floor": {
-  "alt": "Model in gold seated on the floor, legs stretched out, against a gold backdrop",
-  "w": 1080,
-  "h": 1440,
-  "sizes": [
-   720,
-   1440
-  ]
- },
- "bgray-pixels-mens-portrait-white-jacket-lapels": {
-  "alt": "Man in tinted glasses holding the lapels of a white jacket, on white",
-  "w": 1080,
-  "h": 1346,
-  "sizes": [
-   720,
-   1440
-  ]
- },
- "bgray-pixels-gold-editorial-standing-pose": {
-  "alt": "Model in a gold mesh two-piece standing on one leg against a gold backdrop",
-  "w": 1080,
-  "h": 1440,
-  "sizes": [
-   720,
-   1440
-  ]
  }
 }

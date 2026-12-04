@@ -81,10 +81,3 @@ CATS = {
  'leopard-print-floor-pose-red':'Birthdays', 'houndstooth-tuxedo-seated-portrait':'Fashion',
  'white-beaded-dress-architecture':'Fashion', 'white-dress-golden-hour-balcony':'Birthdays',
 }
-
-# Extra frames used only on the contact sheet.
-EXTRA = [
- ('DdW7h0BjIk1-4', 'bgray-pixels-gold-editorial-seated-floor', 'Model in gold seated on the floor, legs stretched out, against a gold backdrop'),
- ('DdW7h0BjIk1-5', 'bgray-pixels-gold-editorial-standing-pose', 'Model in a gold mesh two-piece standing on one leg against a gold backdrop'),
- ('DS-T33SDE7x-7', 'bgray-pixels-mens-portrait-white-jacket-lapels', 'Man in tinted glasses holding the lapels of a white jacket, on white'),
-]
