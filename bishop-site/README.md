@@ -1,8 +1,12 @@
 # Bishop N.A. Tackie-Yarboi personal website (draft)
 
-A static site: five pages, one stylesheet, no dependencies.
+A static site with no dependencies: eight main pages plus one page per book.
 
 - Edit page content in `src/pages/`, the shared header and footer in `src/layout.html`, and styles in `assets/site.css`.
+- Books, messages, press coverage and gallery slots are lists in `src/data/`. Add an entry there and rebuild.
+- **Photos and covers:** save the file in `assets/img/` under the name given in `MISSING.md` and rebuild. The placeholder is replaced automatically.
+- **Videos:** add a `youtubeId` to the message in `src/data/messages.json`.
+- `MISSING.md` is rewritten on every build and lists every placeholder still showing.
 - Run `node build.mjs` to rebuild. The finished site is in `dist/` and can be uploaded to any static host.
 - Open `dist/index.html` in a browser to preview.
 
@@ -23,7 +27,7 @@ Confirm with the Bishop, his family or the church office:
 - [ ] His consecration as bishop (date, place, consecrators). It is not on the site because no public source records it.
 - [ ] "Voice of Victory" stations and times, for the Teaching page
 - [ ] Whether the YouTube channel @bishoptackie-yarboi2420 and TikTok @bishoptackieyarboi are his. They are not linked until confirmed.
-- [ ] Approved portraits and photographs, with written permission. The Biography page has a placeholder.
+- [ ] Approved portraits and photographs, with written permission (see `MISSING.md`)
 - [ ] Which church site (vbcint.org or vbcint.com) the links should point to
 
-Still to add once material is supplied: a sermon library, book pages, a photo gallery and a press page.
+Not built yet: a contact or prayer-request form (it needs somewhere to send submissions), a downloadable press kit, and an events calendar.
