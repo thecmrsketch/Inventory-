@@ -1,17 +1,13 @@
 # B Gray Pixels website
 
-A static site for Brian Ankapong-Gray (B Gray Pixels), Accra. Real pages, no
-framework, no build step needed to serve it:
+A static site for Brian Ankapong-Gray (B Gray Pixels), Accra, built on the same
+structure as the CMR Studios site. No framework, no build step needed to serve it:
 
 | Page | File |
 | --- | --- |
-| Home | `index.html` |
-| Photography | `photography.html` |
-| Weddings (Making Memories) | `weddings.html` |
-| Reels (Trendy Reels) | `reels.html` |
-| Studio (The Black and White Studio) | `studio.html` |
-| About | `about.html` |
-| Book a shoot | `book.html` |
+| Home: hero, brands, portfolio, weddings, reels, studio, about, FAQ, booking | `index.html` |
+| Full gallery with filters | `gallery.html` |
+| Booking | `book.html` |
 
 `site.css` and `site.js` are shared. The typeface is Satoshi (Indian Type Foundry, free licence via Fontshare), self-hosted in `fonts/`. The script is only an enhancement: menu
 closing, the photo viewer and the WhatsApp booking message. Every page works

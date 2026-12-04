@@ -1,131 +1,139 @@
-// B Gray Pixels. Enhancements only: every page reads and navigates without this file.
-(function () {
-  var doc = document.documentElement;
+// B Gray Pixels. Everything here is an enhancement: pages read, link and book without it.
+{
+  const doc = document.documentElement;
   doc.classList.remove('no-js');
-  var y = document.querySelector('[data-year]');
-  if (y) y.textContent = new Date().getFullYear();
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const yr = document.querySelector('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 
-  // Header gains a hairline once the page scrolls.
-  var hdr = document.querySelector('.hdr');
-  function onScroll() { if (hdr) hdr.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Mobile menu: close on link, Escape, or when the screen widens.
-  var mnav = document.querySelector('.mnav');
-  if (mnav) {
-    mnav.addEventListener('toggle', function () { doc.style.overflow = mnav.open ? 'hidden' : ''; });
-    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) mnav.open = false; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mnav.open = false; });
-    window.addEventListener('resize', function () { if (window.innerWidth > 960) mnav.open = false; });
+  // ---- Mobile menu
+  const mb = document.querySelector('.menubtn'), mp = document.getElementById('menupanel');
+  if (mb && mp) {
+    const setMenu = o => { mb.classList.toggle('open', o); mp.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); mp.setAttribute('aria-hidden', String(!o)); doc.style.overflow = o ? 'hidden' : ''; };
+    mb.addEventListener('click', () => setMenu(!mp.classList.contains('open')));
+    mp.addEventListener('click', e => { if (e.target.closest('[data-close], a')) setMenu(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    addEventListener('resize', () => { if (innerWidth > 900) setMenu(false); });
   }
 
-  // Home slideshow: one frame, stepping through his work every few seconds.
-  var slides = [].slice.call(document.querySelectorAll('.slide'));
-  if (slides.length > 1) {
-    var cap = document.querySelector('.slide-cap'), num = document.querySelector('.slide-n b'), cur = 0, timer;
-    slides.forEach(function (s) { var i = s.querySelector('img'); i.loading = 'eager'; });
-    function go(n) {
-      slides[cur].classList.remove('on');
-      cur = (n + slides.length) % slides.length;
-      slides[cur].classList.add('on');
-      if (cap) cap.textContent = slides[cur].getAttribute('data-cap');
-      if (num) num.textContent = ('0' + (cur + 1)).slice(-2);
-    }
-    function start() { if (!still) timer = setInterval(function () { go(cur + 1); }, 5000); }
-    function stop() { clearInterval(timer); }
-    var box = document.querySelector('.slides');
-    box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    start();
+  // ---- "Styled, lit and directed": the window opens over the photo, eased so trackpad steps glide
+  const zs = document.querySelector('.zs');
+  if (zs && !still) {
+    const win = zs.querySelector('.zs-win'), shade = zs.querySelector('.zs-shade'), copy = zs.querySelector('.zs-copy');
+    let cur = 0, target = 0, raf = 0;
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const measure = () => { const r = zs.getBoundingClientRect(); const span = r.height - innerHeight; target = clamp(-r.top / (span > 0 ? span : 1)); };
+    const paint = () => {
+      cur += (target - cur) * 0.14; if (Math.abs(target - cur) < 0.0005) cur = target;
+      const p = clamp(cur / 0.6), e = 1 - Math.pow(1 - p, 3);
+      win.style.transform = 'scale(' + (0.62 + 0.38 * e).toFixed(4) + ')';
+      win.style.borderRadius = (44 * (1 - e)).toFixed(1) + 'px';
+      const t = clamp((cur - 0.45) / 0.3);
+      shade.style.opacity = t.toFixed(3);
+      copy.style.opacity = t.toFixed(3);
+      copy.style.transform = 'translate3d(0,' + (24 * (1 - t)).toFixed(1) + 'px,0)';
+      raf = cur !== target ? requestAnimationFrame(paint) : 0;
+    };
+    const kick = () => { measure(); if (!raf) raf = requestAnimationFrame(paint); };
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   }
 
-  // Photography filter.
-  var chips = [].slice.call(document.querySelectorAll('.chip'));
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.getAttribute('data-f');
-      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-      [].forEach.call(document.querySelectorAll('.masonry .ph'), function (p) {
-        p.hidden = !(f === 'All' || p.getAttribute('data-cat') === f);
-      });
-    });
+  // ---- Photo viewer (works on every photo link; without JS a tap opens the large file)
+  const lb = document.getElementById('lb');
+  let list = [], at = 0, back = null;
+  const img = document.getElementById('lbimg'), alt = document.getElementById('lbalt'), count = document.getElementById('lbcount');
+  const big = a => { const t = a.querySelector('img'); return /\.avif$/.test(t.currentSrc || '') ? a.dataset.avif : a.href; };
+  const show = i => {
+    at = (i + list.length) % list.length;
+    const a = list[at], t = a.querySelector('img'), k = at, url = big(a);
+    img.src = t.currentSrc || t.src; img.alt = t.alt; alt.textContent = t.alt;
+    count.textContent = String(at + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    const L = new Image(); L.onload = () => { if (k === at) img.src = url; }; L.src = url;
+    new Image().src = big(list[(at + 1) % list.length]);
+  };
+  const close = () => { lb.hidden = true; doc.style.overflow = ''; img.removeAttribute('src'); if (back) back.focus(); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.ph');
+    if (!a || !lb || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const scope = a.closest('#gallery, .g-wall, .hs-photos, .bk-band') || document;
+    list = [...scope.querySelectorAll('a.ph')].filter(x => !x.closest('[hidden]'));
+    back = a; show(list.indexOf(a)); lb.hidden = false; doc.style.overflow = 'hidden';
+    document.getElementById('lbclose').focus();
   });
-
-  // Photo viewer. Each photo is a link to the large file, so without this a tap opens it directly.
-  var lb = document.querySelector('.lb');
-  var all = [].slice.call(document.querySelectorAll('a.ph'));
-  if (lb && all.length) {
-    var img = lb.querySelector('img'), fc = lb.querySelector('figcaption'), count = lb.querySelector('.lb-count');
-    var list = all, at = 0, back = null;
-    function big(a) {
-      var t = a.querySelector('img');
-      return /\.avif$/.test(t.currentSrc || '') ? a.getAttribute('data-avif') : a.href;
-    }
-    function show(i) {
-      at = (i + list.length) % list.length;
-      var a = list[at], t = a.querySelector('img'), k = at, url = big(a);
-      img.src = t.currentSrc || t.src;                 // small copy, already loaded: instant
-      img.alt = t.alt; fc.textContent = t.alt;
-      count.textContent = (at + 1) + ' / ' + list.length;
-      var L = new Image(); L.onload = function () { if (k === at) img.src = url; }; L.src = url;   // then the sharp one
-      new Image().src = big(list[(at + 1) % list.length]);
-    }
-    function open(a) {
-      list = all.filter(function (x) { return !x.hidden; });
-      back = a; show(list.indexOf(a));
-      lb.hidden = false; doc.style.overflow = 'hidden';
-      requestAnimationFrame(function () { lb.classList.add('show'); });
-      lb.querySelector('.lb-x').focus();
-    }
-    function close() {
-      lb.classList.remove('show'); doc.style.overflow = '';
-      setTimeout(function () { lb.hidden = true; img.removeAttribute('src'); }, still ? 0 : 250);
-      if (back) back.focus();
-    }
-    all.forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        e.preventDefault(); open(a);
-      });
-    });
-    lb.querySelector('.lb-x').addEventListener('click', close);
-    lb.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
-    lb.querySelector('.lb-next').addEventListener('click', function () { show(at + 1); });
-    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
-    document.addEventListener('keydown', function (e) {
+  if (lb) {
+    document.getElementById('lbclose').onclick = close;
+    document.getElementById('lbprev').onclick = () => show(at - 1);
+    document.getElementById('lbnext').onclick = () => show(at + 1);
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+    addEventListener('keydown', e => {
       if (lb.hidden) return;
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowRight') show(at + 1);
       if (e.key === 'ArrowLeft') show(at - 1);
-      if (e.key === 'Tab') {   // keep focus inside the viewer
-        var f = [].slice.call(lb.querySelectorAll('button')), i = f.indexOf(document.activeElement);
-        e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-      }
+      if (e.key === 'Tab') { const f = [...lb.querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
     });
-    var sx = null;
-    lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', function (e) {
-      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
-    });
+    let sx = null;
+    lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
   }
 
-  // Booking: fold the answers into one WhatsApp message. Without this the
-  // form still opens WhatsApp with the text box filled in.
-  var form = document.querySelector('.bform');
+  // ---- Home portfolio: filters re-fill the spread (one big, three small, gallery tile)
+  const data = document.getElementById('photos'), grid = document.getElementById('gallery');
+  if (data && grid) {
+    const P = JSON.parse(data.textContent);
+    const pic = (p, sizes) => `<picture><source type="image/avif" srcset="/img/${p.s}-720.avif ${p.sw}w, /img/${p.s}-1440.avif ${p.w}w" sizes="${sizes}"><img src="/img/${p.s}-720.jpg" srcset="/img/${p.s}-720.jpg ${p.sw}w, /img/${p.s}-1440.jpg ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${p.a.replace(/"/g, '&quot;')}" decoding="async"></picture>`;
+    const more = grid.querySelector('.more').outerHTML;
+    document.querySelectorAll('#filters .ftab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#filters .ftab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.f, own = f === 'All' ? P : P.filter(p => p.c === f), pick = own.concat(P.filter(p => !own.includes(p))).slice(0, 4);   // never leave a gap
+      grid.innerHTML = pick.map((p, i) => `<figure class="pf${i === 0 ? ' big' : ''}"><a class="ph zoom" href="/img/${p.s}-1440.jpg" data-avif="/img/${p.s}-1440.avif" data-cat="${p.c}">${pic(p, i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw')}</a></figure>`).join('') + more.replace('href="/gallery"', 'href="/gallery#' + f.toLowerCase() + '"');
+    }));
+  }
+
+  // ---- Gallery page filters (hash survives reloads: /gallery#fashion)
+  const gtabs = [...document.querySelectorAll('.gf')];
+  if (gtabs.length) {
+    const apply = f => {
+      gtabs.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
+      document.querySelectorAll('.g-item').forEach(it => { it.hidden = !(f === 'All' || it.querySelector('a.ph').dataset.cat === f); });
+    };
+    gtabs.forEach(b => b.addEventListener('click', () => { apply(b.dataset.f); history.replaceState(null, '', b.dataset.f === 'All' ? location.pathname : '#' + b.dataset.f.toLowerCase()); }));
+    const h = decodeURIComponent(location.hash.slice(1)); const m = gtabs.find(x => x.dataset.f.toLowerCase() === h);
+    if (m) apply(m.dataset.f);
+  }
+
+  // ---- Reels shelf arrows
+  const track = document.querySelector('.track');
+  document.querySelectorAll('.shelf-b').forEach(b => b.addEventListener('click', () => {
+    track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+  }));
+
+  // ---- Booking: service links preselect, dates become chips, the request opens in WhatsApp
+  const form = document.getElementById('bookform');
+  const pickService = v => { if (!form) return; const r = [...form.querySelectorAll('input[name="service"]')].find(x => x.value.toLowerCase() === String(v).toLowerCase()); if (r) r.checked = true; };
+  document.addEventListener('click', e => { const a = e.target.closest('[data-service]'); if (a) pickService(a.dataset.service); });
   if (form) {
-    var want = new URLSearchParams(location.search).get('service');
-    if (want) [].forEach.call(form.querySelectorAll('input[name="s"]'), function (r) {
-      if (r.value.toLowerCase() === want.toLowerCase() || (want === 'Studio time' && r.value === 'Studio time')) r.checked = true;
-    });
-    form.addEventListener('submit', function (e) {
+    const q = new URLSearchParams(location.search).get('service'); if (q) pickService(q);
+    const dp = document.getElementById('datepick'), box = document.getElementById('datebox'), hint = document.getElementById('datehint');
+    const dates = [];
+    const fmt = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    const draw = () => {
+      box.querySelectorAll('.chip').forEach(c => c.remove()); hint.hidden = dates.length > 0;
+      dates.forEach(d => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = fmt(d);
+        const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + fmt(d)); x.textContent = '×';
+        x.onclick = () => { dates.splice(dates.indexOf(d), 1); draw(); }; c.appendChild(x); box.appendChild(c); });
+    };
+    dp.min = new Date().toISOString().slice(0, 10);
+    dp.addEventListener('change', () => { if (dp.value && !dates.includes(dp.value)) { dates.push(dp.value); dates.sort(); draw(); } dp.value = ''; });
+    form.addEventListener('submit', e => {
       e.preventDefault();
-      var s = form.querySelector('input[name="s"]:checked');
-      var lines = ['Hi Brian, I would like to book a shoot.', 'Name: ' + form.n.value, 'Shoot: ' + (s ? s.value : '')];
-      if (form.d.value) lines.push('Date: ' + new Date(form.d.value + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+      const s = form.querySelector('input[name="service"]:checked');
+      const lines = ['Hi Brian, I would like to book a session.', '', 'Service: ' + (s ? s.value : ''), 'Name: ' + form.n.value];
+      if (dates.length) lines.push('Preferred dates: ' + dates.map(fmt).join(', '));
       lines.push('', form.text.value);
       window.open(form.action + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      form.hidden = true; document.getElementById('sent').hidden = false;
     });
+    document.getElementById('resetbtn').addEventListener('click', () => { form.reset(); dates.length = 0; draw(); form.hidden = false; document.getElementById('sent').hidden = true; });
   }
-})();
+}
