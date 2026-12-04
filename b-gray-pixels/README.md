@@ -9,7 +9,7 @@ slot shows a gray pixel mosaic with the file name it wants. Drop JPGs in with
 these names and they appear, no code changes needed:
 
 - `hero-1.jpg` to `hero-3.jpg`
-- `work-01.jpg` to `work-20.jpg`
+- `work-01.jpg` to `work-24.jpg`
 - `wedding-01.jpg` to `wedding-12.jpg`
 - `reel-01.jpg` to `reel-06.jpg`, `estate-01.jpg` to `estate-06.jpg`, `studio-01.jpg` to `studio-06.jpg` (tall, 9:16)
 - `about.jpg` (square)
