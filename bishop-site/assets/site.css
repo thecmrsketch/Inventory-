@@ -218,7 +218,10 @@ a:hover { text-decoration-thickness: 2px; }
 .message h3 { margin: 0 0 0.4rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
 .message .meta { color: var(--ink-soft); font-size: 1rem; }
 .video-slot, .video { aspect-ratio: 16 / 9; }
-.video iframe { width: 100%; height: 100%; border: 0; }
+.video { position: relative; display: block; background: var(--plum); overflow: hidden; }
+.video img { width: 100%; height: 100%; object-fit: cover; }
+.video span { position: absolute; left: 0; bottom: 0; padding: 0.55rem 1rem; background: var(--brass-light); color: var(--plum); font-weight: 700; font-size: 0.95rem; }
+.video:hover span { background: var(--white); }
 
 /* Press */
 .year { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 2.5rem 0 0.5rem; }

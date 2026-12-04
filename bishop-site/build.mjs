@@ -36,7 +36,7 @@ function img(file, alt, ratio = '4/3', kind = 'Photo') {
 function video(m) {
   if (m.textOnly) return '<div class="text-only">Written address</div>';
   if (m.youtubeId) {
-    return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m.youtubeId}" title="${esc(m.title)}" loading="lazy" allowfullscreen></iframe></div>`;
+    return `<a class="video" href="https://www.youtube.com/watch?v=${m.youtubeId}"><img src="https://i.ytimg.com/vi/${m.youtubeId}/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a>`;
   }
   missing.details.push(`Video link for the message "${m.title}" (add \`youtubeId\` in src/data/messages.json)`);
   return `<div class="placeholder video-slot" role="img" aria-label="Video to come: ${esc(m.title)}"><span>Video to come</span>${esc(m.title)}</div>`;
