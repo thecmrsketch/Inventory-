@@ -53,7 +53,7 @@ def ld(name, path, faq=None):
 
 def page(path, title, desc, body, faq=None, noindex=False, home=False):
     h = '' if home else '/'
-    nav = [(f'/gallery', 'Photography'), (f'{h}#weddings', 'Weddings'), (f'{h}#reels', 'Reels'), (f'{h}#studio', 'Studio'), (f'{h}#about', 'About'), (f'{h}#faq', 'FAQ')]
+    nav = [(f'/gallery', 'Photography'), (f'{h}#weddings', 'Weddings'), (f'{h}#reels', 'Reels'), (f'{h}#studio', 'Studio'), (f'{h}#about', 'About')]
     links = ''.join(f'<a href="{u}">{t}</a>' for u, t in nav)
     mlinks = ''.join(f'<a class="mi" href="{u}" data-close style="--i:{i+1}"><span>{t}</span><span class="mi-n">{i+1:02d}</span></a>' for i, (u, t) in enumerate(nav))
     book = '#book' if home else '/book'
@@ -306,17 +306,10 @@ home = f'''
 </div>
 </div>
 </section>
-<section id="faq" class="wrap sec">
-{chap("06", "FAQ")}
-<div class="faq">
-<div class="faq-head"><h2 class="h2 reveal">Good to know</h2><p>Can’t find your answer? <a href="https://wa.me/{WA}" target="_blank" rel="noopener">Message Brian on WhatsApp.</a></p></div>
-<div class="faq-list">{faq}</div>
-</div>
-</section>
-{book_section("07")}'''
+{book_section("06")}'''
 P['index.html'] = page('/', 'B Gray Pixels | Fashion, portrait and wedding photography in Accra',
     'B Gray Pixels is Brian Ankapong-Gray’s photography in Accra, Ghana: fashion, portraits and brand work, weddings by Making Memories, reels by Trendy Reels and The Black and White Studio.',
-    home, faq=FAQ, home=True)
+    home, home=True)
 
 # ================= Gallery
 gitems = ''.join(f'<figure class="g-item reveal">{ph(s, "(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 46vw", i < 4, "ph zoom")}</figure>' for i, (_, s, _) in enumerate(PHOTO + CLEAN_WED))
