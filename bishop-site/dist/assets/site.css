@@ -130,14 +130,12 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
   .hero-note { display: none; }
 }
 @media (max-width: 860px) {
-  .hero { min-height: max(100svh, 47rem); padding-top: 6rem; }
-  .hero-bg { object-position: 50% 30%; }
-  .hero::after { height: 55%; background: linear-gradient(to top, rgba(6, 10, 24, 1) 28%, rgba(6, 10, 24, 0)); }
+  .hero { min-height: max(100svh, 47rem); padding-top: 6rem; justify-content: flex-end; gap: 1.5rem; }
+  .hero-bg { object-position: 50% 0; }
+  .hero::after { height: 68%; background: linear-gradient(to top, rgba(6, 10, 24, 1) 30%, rgba(6, 10, 24, 0.72) 62%, rgba(6, 10, 24, 0)); }
   .hero-role { font-size: 0.9rem; max-width: 17rem; margin-bottom: 0.8rem; }
-  .hero-name { font-size: 8.9vw; margin-bottom: 0; }
+  .hero-name { font-size: 8.9vw; margin-bottom: 1.25rem; }
   .hero-name b { margin-left: 0; }
-  .hero-head { position: static; }
-  .hero-head .hero-cta { position: absolute; z-index: 2; left: var(--gutter); bottom: 15.25rem; }
   .hero-foot { flex-direction: column; align-items: stretch; gap: 0.75rem; }
   .hero-facts { justify-content: space-between; }
   .hero-facts li { flex: 1; padding: 0 0.5rem; }
