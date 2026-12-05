@@ -148,9 +148,21 @@ def book_section(n):
 </div>
 <form id="bookform" action="https://wa.me/{WA}" method="get" target="_blank">
 <fieldset><legend>What do you need?</legend><div class="svc-pills">{radios}</div></fieldset>
-<div class="g-fields">
 <label class="fld">Name<input required type="text" name="n" autocomplete="name"></label>
-<div class="fld"><label for="datepick">Preferred dates <span>(pick as many as you like)</span></label><input type="date" id="datepick" form="datepick-only"><div id="datebox"><span id="datehint">Each date you pick is added here.</span></div></div>
+<div class="fld cal-fld">
+<span class="cal-l" id="cal-l">Dates to check or book <span>(tap as many days as you like)</span></span>
+<div class="cal-wrap">
+<div class="cal" role="group" aria-labelledby="cal-l">
+<div class="cal-top"><button type="button" class="cal-nav" data-d="-1" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b class="cal-m" aria-live="polite"></b><button type="button" class="cal-nav" data-d="1" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="cal-wd" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div class="cal-grid"></div>
+</div>
+<div class="cal-picked">
+<div class="cal-picked-h"><span id="cal-count">No dates yet</span><button type="button" class="cal-clear" hidden>Clear all</button></div>
+<div id="datebox"><span id="datehint">Tap days on the calendar. Each one you pick shows up here, and all of them go in your message.</span></div>
+</div>
+</div>
+<noscript><label class="fld">Dates<input type="text" name="dates" placeholder="For example 14 and 20 March"></label></noscript>
 </div>
 <label class="fld">Tell Brian about the shoot<textarea name="text" rows="4" required placeholder="Location, number of people, the look you want"></textarea></label>
 <div><button type="submit" class="pill pill-light" id="bookbtn">{WAI}Continue in WhatsApp</button></div>

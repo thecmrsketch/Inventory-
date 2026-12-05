@@ -153,9 +153,21 @@
 </div>
 <form id="bookform" action="https://wa.me/233242246854" method="get" target="_blank">
 <fieldset><legend>What do you need?</legend><div class="svc-pills"><label class="svc-pill"><input type="radio" name="service" value="Portraits" checked><span>Portraits</span></label><label class="svc-pill"><input type="radio" name="service" value="Fashion or brand"><span>Fashion or brand</span></label><label class="svc-pill"><input type="radio" name="service" value="Wedding"><span>Wedding</span></label><label class="svc-pill"><input type="radio" name="service" value="Birthday"><span>Birthday</span></label><label class="svc-pill"><input type="radio" name="service" value="Maternity"><span>Maternity</span></label><label class="svc-pill"><input type="radio" name="service" value="Reels"><span>Reels</span></label><label class="svc-pill"><input type="radio" name="service" value="Studio time"><span>Studio time</span></label></div></fieldset>
-<div class="g-fields">
 <label class="fld">Name<input required type="text" name="n" autocomplete="name"></label>
-<div class="fld"><label for="datepick">Preferred dates <span>(pick as many as you like)</span></label><input type="date" id="datepick" form="datepick-only"><div id="datebox"><span id="datehint">Each date you pick is added here.</span></div></div>
+<div class="fld cal-fld">
+<span class="cal-l" id="cal-l">Dates to check or book <span>(tap as many days as you like)</span></span>
+<div class="cal-wrap">
+<div class="cal" role="group" aria-labelledby="cal-l">
+<div class="cal-top"><button type="button" class="cal-nav" data-d="-1" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b class="cal-m" aria-live="polite"></b><button type="button" class="cal-nav" data-d="1" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="cal-wd" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div class="cal-grid"></div>
+</div>
+<div class="cal-picked">
+<div class="cal-picked-h"><span id="cal-count">No dates yet</span><button type="button" class="cal-clear" hidden>Clear all</button></div>
+<div id="datebox"><span id="datehint">Tap days on the calendar. Each one you pick shows up here, and all of them go in your message.</span></div>
+</div>
+</div>
+<noscript><label class="fld">Dates<input type="text" name="dates" placeholder="For example 14 and 20 March"></label></noscript>
 </div>
 <label class="fld">Tell Brian about the shoot<textarea name="text" rows="4" required placeholder="Location, number of people, the look you want"></textarea></label>
 <div><button type="submit" class="pill pill-light" id="bookbtn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-5.6 9.8L1.5 14.5l3.3-.9A6.5 6.5 0 1 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Continue in WhatsApp</button></div>

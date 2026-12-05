@@ -494,3 +494,26 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
 .wh-shade { background: linear-gradient(to bottom, rgba(10,10,11,.25) 0%, rgba(10,10,11,0) 30%, rgba(10,10,11,0) 48%, rgba(10,10,11,.7) 72%, rgba(10,10,11,.92) 100%); }
 .wh-in { padding-bottom: clamp(40px, 7vh, 88px); }
 .wh .h1 { font-size: clamp(42px, 6vw, 92px); }
+
+/* Booking calendar: tap any number of days */
+.cal-fld { gap: 10px; }
+.cal-l span { color: var(--dim); }
+.cal-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.cal { background: var(--bg); border: 1px solid #333338; border-radius: 6px; padding: 14px; }
+.cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-m { font-size: 15px; font-weight: 500; color: var(--hi); }
+.cal-nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ln3); background: none; color: var(--tx); display: grid; place-items: center; cursor: pointer; }
+.cal-nav:hover { border-color: var(--mu); }
+.cal-nav:disabled { opacity: .3; cursor: default; }
+.cal-wd, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-wd span { text-align: center; font-size: 12px; color: var(--dim); padding-bottom: 4px; }
+.cal-d { aspect-ratio: 1; min-height: 36px; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--tx); font-size: 14px; cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color .15s, color .15s, border-color .15s; }
+.cal-d:hover:not(:disabled) { border-color: var(--mu); }
+.cal-d.today { border-color: var(--ln3); }
+.cal-d.on { background: var(--hi); color: var(--bg); border-color: var(--hi); font-weight: 500; }
+.cal-d:disabled { color: #4a4a4f; cursor: default; }
+.cal-picked { display: flex; flex-direction: column; gap: 10px; }
+.cal-picked-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--tx); min-height: 32px; }
+.cal-clear { background: none; border: 0; color: var(--mu); font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--ln3); padding: 2px 0; }
+.cal-picked #datebox { align-items: flex-start; }
+@media (max-width: 700px) { .cal-wrap { grid-template-columns: 1fr; } }

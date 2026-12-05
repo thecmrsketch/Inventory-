@@ -159,22 +159,51 @@
   document.addEventListener('click', e => { const a = e.target.closest('[data-service]'); if (a) pickService(a.dataset.service); });
   if (form) {
     const q = new URLSearchParams(location.search).get('service'); if (q) pickService(q);
-    const dp = document.getElementById('datepick'), box = document.getElementById('datebox'), hint = document.getElementById('datehint');
+    // Calendar: tap days to add or take them away; past days are off
+    const box = document.getElementById('datebox'), hint = document.getElementById('datehint'), count = document.getElementById('cal-count'), clr = document.querySelector('.cal-clear');
+    const grid = document.querySelector('.cal-grid'), mLabel = document.querySelector('.cal-m');
     const dates = [];
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const fmt = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-    const draw = () => {
-      box.querySelectorAll('.chip').forEach(c => c.remove()); hint.hidden = dates.length > 0;
-      dates.forEach(d => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = fmt(d);
-        const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + fmt(d)); x.textContent = '×';
-        x.onclick = () => { dates.splice(dates.indexOf(d), 1); draw(); }; c.appendChild(x); box.appendChild(c); });
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+    const toggle = d => { const k = dates.indexOf(d); if (k > -1) dates.splice(k, 1); else { dates.push(d); dates.sort(); } draw(); };
+    const render = () => {
+      mLabel.textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      let h = '';
+      for (let i = 0; i < first; i++) h += '<span></span>';
+      for (let d = 1; d <= days; d++) {
+        const dt = new Date(view.getFullYear(), view.getMonth(), d), k = iso(dt), past = dt < today, on = dates.includes(k);
+        h += `<button type="button" class="cal-d${on ? ' on' : ''}${+dt === +today ? ' today' : ''}" data-k="${k}" aria-pressed="${on}" aria-label="${fmt(k)}"${past ? ' disabled' : ''}>${d}</button>`;
+      }
+      grid.innerHTML = h;
+      document.querySelector('.cal-nav[data-d="-1"]').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
     };
-    dp.min = new Date().toISOString().slice(0, 10);
-    dp.addEventListener('change', () => { if (dp.value && !dates.includes(dp.value)) { dates.push(dp.value); dates.sort(); draw(); } dp.value = ''; });
+    const draw = () => {
+      box.querySelectorAll('.chip').forEach(c => c.remove());
+      hint.hidden = dates.length > 0; clr.hidden = !dates.length;
+      count.textContent = dates.length ? dates.length + (dates.length === 1 ? ' date picked' : ' dates picked') : 'No dates yet';
+      dates.forEach(d => {
+        const c = document.createElement('span'); c.className = 'chip'; c.textContent = fmt(d);
+        const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + fmt(d)); x.textContent = '×';
+        x.onclick = () => toggle(d); c.appendChild(x); box.appendChild(c);
+      });
+      render();
+    };
+    grid.addEventListener('click', e => {
+      const b = e.target.closest('.cal-d');
+      if (b && !b.disabled) { const k = b.dataset.k; toggle(k); const n = grid.querySelector(`[data-k="${k}"]`); if (n) n.focus(); }
+    });
+    document.querySelectorAll('.cal-nav').forEach(n => n.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + Number(n.dataset.d), 1); render(); }));
+    clr.addEventListener('click', () => { dates.length = 0; draw(); });
+    draw();
     form.addEventListener('submit', e => {
       e.preventDefault();
       const s = form.querySelector('input[name="service"]:checked');
       const lines = ['Hi Brian, I would like to book a session.', '', 'Service: ' + (s ? s.value : ''), 'Name: ' + form.n.value];
-      if (dates.length) lines.push('Preferred dates: ' + dates.map(fmt).join(', '));
+      if (dates.length === 1) lines.push('Date: ' + fmt(dates[0]));
+      if (dates.length > 1) lines.push('Dates to check (' + dates.length + '):', ...dates.map(d => '- ' + fmt(d)));
       lines.push('', form.text.value);
       window.open(form.action + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       form.hidden = true; document.getElementById('sent').hidden = false;
