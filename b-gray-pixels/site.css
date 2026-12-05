@@ -486,3 +486,11 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
 .wf4 { grid-column: 7 / span 3; } .wf5 { grid-column: 10 / span 3; }
 .wf2 .ph, .wf3 .ph, .wf4 .ph, .wf5 .ph { aspect-ratio: 4 / 5; }
 @media (max-width: 760px) { .wf1 { grid-column: 1 / -1; grid-row: auto; } .wf1 .ph { aspect-ratio: 4 / 5; } .wf2, .wf4 { grid-column: 1 / span 6; } .wf3, .wf5 { grid-column: 7 / span 6; } }
+
+/* Weddings hero: one fixed image, text along the bottom so it never sits on her face */
+.wh { place-items: end center; }
+.wh-s, .wh-s img, .wh-s.on img { transition: none; transform: none; }
+.wh-s img { object-position: 50% 35%; }
+.wh-shade { background: linear-gradient(to bottom, rgba(10,10,11,.25) 0%, rgba(10,10,11,0) 30%, rgba(10,10,11,0) 48%, rgba(10,10,11,.7) 72%, rgba(10,10,11,.92) 100%); }
+.wh-in { padding-bottom: clamp(40px, 7vh, 88px); }
+.wh .h1 { font-size: clamp(42px, 6vw, 92px); }

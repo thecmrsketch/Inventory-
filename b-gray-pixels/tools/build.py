@@ -329,7 +329,7 @@ for _, s, _ in CLEAN_WED:
 # ================= Weddings (Making Memories)
 WS = {src: slug for grp in (WED, WED_EXTRA, HERO, PHOTO) for src, slug, _ in grp}
 def W(src): return WS[src]
-w_slides = ['Dd4HvFMDH-O-1', '___makingmemories-6', '___makingmemories-3', 'Dd4HvFMDH-O-7']
+w_slides = ['Dd4HvFMDH-O-1']   # one fixed image
 w_hero = ''.join(f'<figure class="wh-s{" on" if i == 0 else ""}">{pic(W(x), "100vw", i == 0)}</figure>' for i, x in enumerate(w_slides))
 steps = [('Getting ready', 'Hair, make-up, the dress going on and the people in the room before anyone else sees her.', '___makingmemories-2'),
          ('Ceremony and portraits', 'The vows and the families, then time set aside for the two of you, posed and as it happens.', '___makingmemories-3'),
