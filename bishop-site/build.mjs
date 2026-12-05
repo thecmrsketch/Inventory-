@@ -48,7 +48,14 @@ const press = data('press');
 const gallery = data('gallery');
 const events = data('events');
 
-const bookCard = (b) => `<li><a href="book-${b.slug}.html">${img(`book-${b.slug}.jpg`, `Cover of ${b.title}`, '2/3', 'Cover')}<strong>${b.title}</strong></a><span>${b.theme}</span></li>`;
+// A book cover if the file has been supplied, otherwise a plain typographic cover.
+function cover(b) {
+  const file = `book-${b.slug}.jpg`;
+  if (existsSync(join(root, 'assets/img', file))) return img(file, `Cover of ${b.title}`, '2/3', 'Cover');
+  missing.photos.push(`\`assets/img/${file}\` — Cover of ${b.title}`);
+  return `<div class="cover" aria-hidden="true"><strong>${b.title}</strong><span>N.A. Tackie-Yarboi</span></div>`;
+}
+const bookCard = (b) => `<li><a href="book-${b.slug}.html">${cover(b)}<strong>${b.title}</strong></a><span>${b.theme}</span></li>`;
 
 const messageCard = (m) => `<li class="message">
   ${video(m)}
@@ -117,7 +124,7 @@ for (const b of books) {
 </section>
 <section class="section white">
   <div class="book-page">
-    ${img(`book-${b.slug}.jpg`, `Cover of ${b.title}`, '2/3', 'Cover')}
+    ${cover(b)}
     <div class="prose">
       <h2>About this book</h2>
       <p>${b.description || 'A description of this book will be added here.'}</p>
@@ -127,7 +134,7 @@ for (const b of books) {
         ${detail('Published', b.year, 'Year of publication')}
         ${detail('Publisher', b.publisher, 'Publisher')}
       </dl>
-      <p style="margin-top:2rem">${b.buyUrl ? `<a class="button dark" href="${b.buyUrl}">Buy this book</a>` : '<a class="button dark" href="https://vbcint.org/contact-us/">Ask the church office for a copy</a>'}</p>
+      <p class="after">${b.buyUrl ? `<a class="button" href="${b.buyUrl}">Buy this book</a>` : '<a class="button" href="https://vbcint.org/contact-us/">Ask the church office for a copy</a>'}</p>
       <p><a href="books.html">See all the books</a></p>
     </div>
   </div>
