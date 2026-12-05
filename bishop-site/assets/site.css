@@ -80,7 +80,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
    very large on the left, the portrait rising from the bottom on the right */
 .hero {
   position: relative; overflow: hidden; background: var(--bg);
-  height: min(100svh, 60rem); min-height: 40rem;
+  --hero-h: clamp(40rem, 100svh, 60rem); height: var(--hero-h);
   display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr) auto;
   padding: 7.5rem var(--gutter) 2rem;
 }
@@ -90,7 +90,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .hero-notes p { font-size: 0.85rem; line-height: 1.55; color: var(--muted); margin: 0 0 0.5rem; }
 .hero-notes a { font-size: 0.85rem; font-weight: 700; color: var(--text); text-decoration: none; }
 .hero-notes a:hover { text-decoration: underline; }
-.hero-name { grid-column: 1 / -1; align-self: center; position: relative; z-index: 1; margin: 0; font-size: clamp(3.5rem, 8.3vw, 9rem); line-height: 0.86; letter-spacing: -0.03em; }
+.hero-name { grid-column: 1 / -1; align-self: center; position: relative; z-index: 1; margin: 0; font-size: min(8.3vw, 9rem, calc((82vw - 0.66 * var(--hero-h)) / 5.2)); line-height: 0.86; letter-spacing: -0.03em; }
 .hero-photo { position: absolute; z-index: 2; right: 9%; bottom: 0; height: 84%; width: auto; max-width: none; }
 .hero-role, .hero-place { position: relative; z-index: 3; align-self: end; margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
 .hero-role strong { color: var(--text); font-size: 0.95rem; }
