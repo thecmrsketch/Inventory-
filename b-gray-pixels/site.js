@@ -100,7 +100,7 @@
     const a = e.target.closest('a.ph');
     if (!a || !lb || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    const scope = a.closest('#gallery, .g-wall, .hs-photos, .bk-band, .w-feat, .w-steps, .w-spot') || document;
+    const scope = a.closest('#gallery, .g-wall, .hs-photos, .bk-band, .w-feat, .w-steps, .w-spot, .bw-photos') || document;
     list = [...scope.querySelectorAll('a.ph')].filter(x => !x.closest('[hidden]'));
     back = a; show(list.indexOf(a)); lb.hidden = false; doc.style.overflow = 'hidden';
     document.getElementById('lbclose').focus();

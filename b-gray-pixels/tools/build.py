@@ -298,11 +298,25 @@ home = f'''
 </div>
 </div>
 </section>
-<section id="studio" class="wrap sec">
-{chap("04", "Black and White Studio")}
-<div class="bk-head"><h2 class="h2 reveal">A studio built <em>for creators.</em></h2><p>The Black and White Studio is Brian’s creative space in Accra for photographers and videographers. Book it for your own shoot.</p></div>
-<div class="bk-band studio-band">{sband}</div>
-<div class="acts"><a class="pill pill-light" href="#book" data-service="Studio time">Ask about studio time</a><a class="pill pill-line" href="{IG}theblackandwhitestudio_/" target="_blank" rel="noopener">See the studio <span aria-hidden="true">↗</span></a></div>
+<section id="studio" class="bw" aria-label="The Black and White Studio">
+<div class="bw-in">
+<div class="bw-top wrap">{chap("04", "Black and White Studio")}</div>
+<h2 class="bw-title" aria-label="The Black and White Studio"><span class="bw-l">Black</span><span class="bw-amp">&amp;</span><span class="bw-r">White</span></h2>
+<div class="bw-grid wrap">
+<div class="bw-copy">
+<p class="bw-k">The studio</p>
+<p class="bw-lede">Brian’s creative space in Accra, open to photographers and videographers.</p>
+<p class="bw-p">Lights, backdrops and room for a crew, ready for portraits, fashion, campaigns and content. Bring your team and your shot list.</p>
+<ul class="bw-list"><li>Photo shoots</li><li>Video and content</li><li>Fashion and campaigns</li><li>Hourly and day bookings</li></ul>
+<div class="acts"><a class="pill bw-btn" href="#book" data-service="Studio time">Book studio time</a><a class="pill bw-btn-line" href="{IG}theblackandwhitestudio_/" target="_blank" rel="noopener">See the studio <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="bw-photos">
+<figure class="bw-main">{ph(STUDIO[5][1], "(min-width: 900px) 46vw, 100vw", False, "ph")}</figure>
+<figure class="bw-a">{ph(STUDIO[0][1], "(min-width: 900px) 22vw, 50vw", False, "ph")}</figure>
+<figure class="bw-b">{ph(STUDIO[1][1], "(min-width: 900px) 22vw, 50vw", False, "ph")}</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="about" class="ab-white"><div class="wrap sec ab">
 {chap("05", "About")}
