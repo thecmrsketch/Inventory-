@@ -613,3 +613,4 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
 .ab-white .ab-img { aspect-ratio: 1; max-width: 560px; background: #fff; border-radius: 4px; }
 .ab-white .ab-img img { object-position: 50% 50%; }
 .ab-white .ab-portrait figcaption { max-width: 560px; }
+.ab-white .ab-img { border-radius: 0; background: #fff; }
