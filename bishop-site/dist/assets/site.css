@@ -113,7 +113,7 @@ a:hover { color: var(--text); }
 /* The commission, set as a poster panel */
 .poster { position: relative; overflow: hidden; margin: clamp(1.5rem, 4vw, 3rem) var(--gutter); border-radius: var(--radius); background: var(--navy); color: #fff; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; min-height: clamp(22rem, 42vw, 36rem); }
 .poster-text { padding: clamp(2rem, 5vw, 4.5rem); align-self: center; }
-.poster p.line { font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 4.75rem); line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 1.5rem; max-width: 13ch; color: var(--gold); }
+.poster p.line { font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 3.9vw, 3.75rem); line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 1.5rem; max-width: 13ch; color: var(--gold); }
 .poster p.ref { color: #bbbbbb; margin: 0; }
 .poster-photo { height: auto; position: relative; align-self: end; justify-self: center; width: min(100%, 34rem); z-index: 1; }
 
