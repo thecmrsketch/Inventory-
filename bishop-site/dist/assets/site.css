@@ -92,8 +92,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .home .site-header:not(.scrolled):not(.open) nav a.pill:hover { background: #fff; color: var(--ink); }
 .home .site-header.scrolled .wordmark img, .home .site-header.open .wordmark img { filter: invert(1); }
 .hero { --acc: #f2b33d; position: relative; overflow: hidden; min-height: max(100svh, 40rem); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(7rem, 10vw, 9.5rem) var(--gutter) calc(clamp(1.5rem, 3vw, 2.5rem) + 2rem); color: #fff; background: #060a18; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.hero-photo { position: absolute; left: 66%; bottom: 0; transform: translateX(-50%); height: calc(100% - 3.5rem); width: auto; max-width: none; object-fit: contain; object-position: 50% 100%; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 66% 12%; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(to top, rgba(6, 10, 24, 0.92), rgba(6, 10, 24, 0)); }
 .hero-head, .hero-foot { position: relative; z-index: 2; }
 .hero-role { margin: 0 0 1.1rem; font-size: 1rem; font-weight: 500; }
@@ -123,18 +122,16 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-head, .hero-foot { animation: hl-in 0.9s var(--ease) both 0.1s; }
-  .hero-photo { animation: photo-in 1.1s var(--ease) both; }
   @keyframes hl-in { from { opacity: 0; transform: translateY(1.5rem); } }
   @keyframes photo-in { from { opacity: 0; transform: translateX(-50%) translateY(2rem); } }
 }
 
 @media (max-width: 1000px) {
   .hero-note { display: none; }
-  .hero-photo { left: 68%; }
 }
 @media (max-width: 860px) {
   .hero { min-height: max(100svh, 47rem); padding-top: 6rem; }
-  .hero-photo { left: 50%; height: auto; width: min(112vw, 38rem); bottom: auto; top: 12.25rem; }
+  .hero-bg { object-position: 50% 30%; }
   .hero::after { height: 55%; background: linear-gradient(to top, rgba(6, 10, 24, 1) 28%, rgba(6, 10, 24, 0)); }
   .hero-role { font-size: 0.9rem; max-width: 17rem; margin-bottom: 0.8rem; }
   .hero-name { font-size: 8.9vw; margin-bottom: 0; }
