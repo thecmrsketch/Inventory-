@@ -386,7 +386,13 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
   @keyframes ticker { to { transform: translateX(-50%); } }
 }
 
-.inner .section.white { background: radial-gradient(circle at 0% 0%, rgba(242, 179, 61, 0.14), rgba(242, 179, 61, 0) min(30rem, 80vw)), radial-gradient(circle at 100% 100%, rgba(242, 179, 61, 0.17), rgba(242, 179, 61, 0) min(30rem, 80vw)), var(--soft); }
+.inner .section.white { background: #ffffff; --bg: #ffffff; --soft: #f4f4f4; --card: #f4f4f4; --line: rgba(0, 0, 0, 0.14); --text: #111111; --body: #333333; --muted: #6b6b6b; --link: #111111; --accent: #111111; --royal: #111111; --purple: #111111; --btn-bg: #111111; --btn-fg: #ffffff; --ribbon: var(--line); }
+.inner .section.white ::selection { background: #111111; color: #ffffff; }
+.inner .section.white .button:hover { color: var(--btn-fg); }
+.inner .section.white .placeholder { border-color: #bdbdbd; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0, 0, 0, 0.035) 14px 15px), #f4f4f4; }
+.inner .section.white .cover { background: linear-gradient(160deg, #1f1f22, #111113); box-shadow: none; }
+.inner .section.white .quotes.scroller { scrollbar-color: #bbb transparent; }
+.inner .section.white .press li:has(a)::after { border-color: #9a9a9a; }
 .inner .section h2::before { content: ""; display: block; width: 3.5rem; height: 1px; background: var(--acc); margin-bottom: 1.4rem; }
 .inner .prose h2, .inner .prose h3 { color: var(--text); }
 .inner .lede { padding-left: 1.25rem; border-left: 2px solid var(--acc); }
