@@ -25,7 +25,7 @@
   --ribbon: #111111;
 
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --menu: "Instrument Serif", "Georgia", "Times New Roman", serif;
+  --menu: "Syne", "Archivo", "Helvetica Neue", Arial, sans-serif;
 
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --measure: 38rem;
@@ -61,7 +61,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .wordmark { font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0; color: var(--text); text-decoration: none; white-space: nowrap; }
 .site-header ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 2rem; list-style: none; margin: 0; padding: 0; }
 .site-header nav:last-child ul { justify-content: flex-end; }
-.site-header nav a { position: relative; display: block; color: var(--text); text-decoration: none; font-family: var(--menu); font-size: 1.2rem; font-weight: 400; line-height: 1.2; padding: 0.3rem 0; }
+.site-header nav a { position: relative; display: block; color: var(--text); text-decoration: none; font-family: var(--menu); font-size: 0.98rem; font-weight: 600; line-height: 1.2; padding: 0.35rem 0; }
 .site-header nav a:not(.pill)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease); }
 .site-header nav a:hover::after, .site-header nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 .site-header nav a[aria-current="page"]:not(.pill) { font-style: italic; }
@@ -379,11 +379,11 @@ h2 + .year { margin-top: 0; }
   .site-header.open nav:first-of-type { margin-top: 2rem; border-top: 1px solid var(--ink); }
   .site-header ul, .site-header nav:last-child ul { display: block; }
   .site-header nav li { counter-increment: m; }
-  .site-header nav a { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.85rem 0 0.95rem; border-bottom: 1px solid var(--line); font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; }
+  .site-header nav a { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.85rem 0 0.95rem; border-bottom: 1px solid var(--line); font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; }
   .site-header nav a:not(.pill)::before { content: "0" counter(m); font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; font-style: normal; }
   .site-header nav a:not(.pill)::after { content: "→"; position: static; margin-left: auto; height: auto; background: none; transform: none; font-family: var(--sans); font-size: 1rem; color: var(--muted); transition: transform 0.4s var(--ease); }
   .site-header nav a:active::after { transform: translateX(5px); }
-  .site-header nav a.pill { display: block; margin-top: 2rem; padding: 1rem; border: 0; text-align: center; font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; background: var(--ink); color: #fff; box-shadow: none; }
+  .site-header nav a.pill { display: block; margin-top: 2rem; padding: 1rem; border: 0; text-align: center; font-size: 1rem; font-weight: 600; letter-spacing: 0; background: var(--ink); color: #fff; box-shadow: none; }
   .site-header.open::after { content: "Sunday services at Dominion Sanctuary, Awoshie, Accra"; grid-column: 1 / -1; margin-top: 1.5rem; padding-bottom: 2rem; font-size: 0.82rem; color: var(--muted); text-align: center; }
   @media (prefers-reduced-motion: no-preference) {
     .site-header.open nav li { animation: menu-in 0.6s var(--ease) both; animation-delay: calc(var(--n, 0) * 55ms); }

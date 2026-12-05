@@ -18,7 +18,7 @@ const pages = files.map((f) => {
 }).join('\n');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bishop N.A. Tackie-Yarboi (site preview)</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Syne:wght@500;600&display=swap" rel="stylesheet">
 <style>${css}</style></head><body class="home">
 ${fix(shell(/<p class="draft-bar">[\s\S]*?<\/p>/))}
 ${fix(shell(/<header class="site-header">[\s\S]*?<\/header>/))}
