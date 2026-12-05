@@ -358,17 +358,19 @@ h2 + .year { margin-top: 0; }
 
 /* Inner pages: dark charcoal with one accent, after the second reference.
    The homepage keeps its own treatment. */
-html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
-.inner { --acc: #f2b33d; --bg: #19191b; --soft: #202023; --card: #242427; --line: rgba(255, 255, 255, 0.13); --text: #ffffff; --body: #c9c9cc; --muted: #97979c; --link: var(--acc); --accent: var(--acc); --royal: var(--acc); --purple: #ffffff; --btn-bg: var(--acc); --btn-fg: #141414; --ribbon: var(--line); }
-.inner ::selection { background: var(--acc); color: #141414; }
+html:has(body.inner) { background: #0a0f24; scrollbar-color: #555 #0a0f24; }
+.inner { --acc: #7ea6ff; --bg: #0a0f24; --soft: #0e1530; --card: #131b3b; --line: rgba(255, 255, 255, 0.13); --text: #ffffff; --body: #c9c9cc; --muted: #97979c; --link: var(--acc); --accent: var(--acc); --royal: var(--acc); --purple: #ffffff; --btn-bg: var(--acc); --btn-fg: #081029; --ribbon: var(--line); }
+html:has(body.inner) .site-footer { background: #060a18; }
+.inner .section.dark { --navy: #060a18; }
+.inner ::selection { background: var(--acc); color: #081029; }
 .inner h1 { text-transform: none; font-stretch: 100%; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
 .inner h2 { font-stretch: 100%; font-weight: 600; letter-spacing: -0.03em; }
-.inner .site-header.scrolled { background: rgba(25, 25, 27, 0.85); }
+.inner .site-header.scrolled { background: rgba(10, 15, 36, 0.85); }
 .inner .site-header nav a.pill { box-shadow: none; border: 1px dashed var(--acc); }
-.inner .site-header nav a.pill:hover, .inner .site-header nav a.pill[aria-current="page"] { background: var(--acc); color: #141414; }
+.inner .site-header nav a.pill:hover, .inner .site-header nav a.pill[aria-current="page"] { background: var(--acc); color: #081029; }
 .inner .site-header nav a[aria-current="page"]:not(.pill) { font-style: normal; color: var(--acc); }
 
-.inner .page-head { padding-bottom: clamp(3rem, 7vw, 5.5rem); background: radial-gradient(circle at 100% 0%, rgba(242, 179, 61, 0.2), rgba(242, 179, 61, 0) min(34rem, 85vw)), var(--bg); }
+.inner .page-head { padding-bottom: clamp(3rem, 7vw, 5.5rem); background: radial-gradient(circle at 100% 0%, rgba(72, 112, 255, 0.42), rgba(72, 112, 255, 0) min(34rem, 85vw)), var(--bg); }
 .inner .page-head::after { display: none; }
 .inner .page-head h1 { font-size: clamp(2.3rem, 5.6vw, 5rem); max-width: 17ch; }
 .inner .page-head p:not(.eyebrow) { color: var(--body); font-size: 1.1rem; }
@@ -402,21 +404,21 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 .inner .section.white ::selection { background: #111111; color: #ffffff; }
 .inner .section.white .button:hover { color: var(--btn-fg); }
 .inner .section.white .placeholder { border-color: #bdbdbd; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0, 0, 0, 0.035) 14px 15px), #f4f4f4; }
-.inner .section.white .cover { background: linear-gradient(160deg, #1f1f22, #111113); box-shadow: none; }
+.inner .section.white .cover { background: linear-gradient(160deg, #16214a, #0a1026); box-shadow: none; }
 .inner .section.white .quotes.scroller { scrollbar-color: #bbb transparent; }
 .inner .section.white .press li:has(a)::after { border-color: #9a9a9a; }
 .inner .section h2::before { content: ""; display: block; width: 3.5rem; height: 1px; background: var(--acc); margin-bottom: 1.4rem; }
 .inner .prose h2, .inner .prose h3 { color: var(--text); }
 .inner .lede { padding-left: 1.25rem; border-left: 2px solid var(--acc); }
 .inner .button:hover { color: var(--acc); }
-.inner .placeholder { border-color: #55555a; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.04) 14px 15px), var(--card); }
+.inner .placeholder { border-color: #45507a; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.04) 14px 15px), var(--card); }
 .inner .quotes.scroller { scrollbar-color: #555 transparent; }
 .inner .quotes.scroller figure { background: var(--card); border: 1px solid var(--line); }
 .inner .era:nth-child(n) { --c: var(--acc); border-top-width: 2px; }
 .inner .plain-list li::marker { color: var(--acc); }
 .inner .theme-list { border-top-color: var(--text); }
 .inner .theme-list li:hover { border-bottom-color: var(--acc); }
-.inner .cover { background: linear-gradient(160deg, #2e2e32, #222225); box-shadow: inset 0 0 0 1px var(--line); }
+.inner .cover { background: linear-gradient(160deg, #1b2752, #0f1736); box-shadow: inset 0 0 0 1px var(--line); }
 .inner .cover span { color: var(--acc); }
 .inner .gallery .cutout { background: var(--card); }
 .inner .facts dt { color: var(--text); }
@@ -428,11 +430,11 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 /* List rows end in a round arrow button, as in the reference */
 .inner .press li:has(a) { position: relative; padding-right: 4.25rem; }
 .inner .press li:has(a) a::before { content: ""; position: absolute; inset: 0; }
-.inner .press li:has(a)::after { content: "↗"; position: absolute; right: 0; top: 50%; width: 2.6rem; height: 2.6rem; margin-top: -1.3rem; display: grid; place-items: center; border-radius: 50%; border: 1px dashed #77777c; color: var(--text); font-size: 1rem; transition: background-color 0.3s, color 0.3s, border-color 0.3s; pointer-events: none; }
-.inner .press li:has(a):hover::after { background: var(--acc); border: 1px solid var(--acc); color: #141414; }
+.inner .press li:has(a)::after { content: "↗"; position: absolute; right: 0; top: 50%; width: 2.6rem; height: 2.6rem; margin-top: -1.3rem; display: grid; place-items: center; border-radius: 50%; border: 1px dashed #6672a0; color: var(--text); font-size: 1rem; transition: background-color 0.3s, color 0.3s, border-color 0.3s; pointer-events: none; }
+.inner .press li:has(a):hover::after { background: var(--acc); border: 1px solid var(--acc); color: #081029; }
 
 @media (max-width: 860px) {
-  .inner .site-header nav a.pill { border: 0; background: var(--acc); color: #141414; }
+  .inner .site-header nav a.pill { border: 0; background: var(--acc); color: #081029; }
 }
 
 /* Footer, closing on the name */
