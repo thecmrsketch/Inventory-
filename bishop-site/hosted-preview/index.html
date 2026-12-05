@@ -13,12 +13,6 @@
   --sky: #d9d9d9;
   --coral: #111111;
 
-  --tint-sky: #dff3fb;
-  --tint-gold: #fdeeb8;
-  --tint-lilac: #e9defa;
-  --tint-mint: #d3f1e6;
-  --tint-peach: #fddccf;
-
   --bg: #ffffff;
   --soft: #f5f5f5;
   --card: #ffffff;
@@ -47,11 +41,15 @@ html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--sans); font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
-h1, h2, .hero-name, .tile-stat strong, .footer-name { font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
+h1, h2, .hero-name, .footer-name { font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
 h1, .hero-name { text-transform: uppercase; line-height: 0.95; }
 p { margin: 0 0 1.1em; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--text); }
+::selection { background: var(--ink); color: #fff; }
+.section.dark ::selection, .poster ::selection, .feature ::selection, .site-footer ::selection, .tile-quote ::selection, .cover ::selection { background: #fff; color: var(--ink); }
+html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
+.events dt, .facts dd, .press span, .message .meta, .events-list .meta { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.5rem 1rem; z-index: 30; }
@@ -100,18 +98,14 @@ a:hover { color: var(--text); }
 .hero-role, .hero-place { position: relative; z-index: 3; align-self: end; margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
 .hero-role strong { color: var(--text); font-size: 0.95rem; }
 .hero-place { justify-self: end; font-weight: 700; color: var(--text); }
-.tag { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
-.tag::before { content: ""; width: 1.5rem; height: 2px; background: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .marquee .track { animation: slide 38s linear infinite; }
-  @keyframes slide { to { transform: translateX(-50%); } }
+  .hero-name { animation: name-in 1s cubic-bezier(.16, 1, .3, 1) both; }
+  .hero-photo { animation: photo-in 1.2s cubic-bezier(.16, 1, .3, 1) both 0.1s; }
+  @keyframes name-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes photo-in { from { opacity: 0; filter: blur(12px); } }
 }
 
-.marquee { overflow: hidden; background: var(--navy); padding: 1.05rem 0; }
-.marquee .track { display: flex; width: max-content; }
-.marquee span { display: inline-flex; align-items: center; font-size: 1.05rem; font-weight: 500; color: #fff; white-space: nowrap; }
-.marquee span::after { content: ""; width: 0.4rem; height: 0.4rem; transform: rotate(45deg); background: var(--gold); margin: 0 1.75rem; }
 
 /* The commission, set as a poster panel */
 .poster { position: relative; overflow: hidden; margin: clamp(1.5rem, 4vw, 3rem) var(--gutter); border-radius: var(--radius); background: var(--navy); color: #fff; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; min-height: clamp(22rem, 42vw, 36rem); }
@@ -151,15 +145,12 @@ a:hover { color: var(--text); }
 /* Home: bento */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
 .tile { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--soft); padding: clamp(1.4rem, 2.4vw, 2.25rem); }
-.tile-photo { grid-column: 1 / span 5; grid-row: 1 / span 3; padding: 0; min-height: 30rem; }
+.tile-photo { grid-column: 1 / span 5; grid-row: 1 / span 2; padding: 0; min-height: 30rem; }
 .tile-photo .photo, .tile-photo .placeholder { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto !important; border-radius: 0; object-position: 50% 20%; }
 .tile-story { grid-column: 6 / -1; }
 .tile-story h2 { margin-bottom: 1rem; }
 .tile-story p { color: var(--body); max-width: 36rem; }
 .tile-story p:last-child { margin: 1.5rem 0 0; }
-.tile-stat { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 10.5rem; background: #fff; color: var(--ink); border: 1px solid var(--ink); }
-.tile-stat:nth-of-type(5) { grid-column: span 3; }
-.tile-stat strong { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
 .tile-stat span { font-size: 0.9rem; margin-top: 0.5rem; line-height: 1.35; opacity: 0.92; }
 .tile-quote { grid-column: 6 / -1; margin: 0; background: var(--ink); color: #fff; }
 .tile-quote blockquote { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 700; font-stretch: 125%; letter-spacing: -0.02em; line-height: 1.12; max-width: 24ch; }
@@ -182,15 +173,10 @@ a:hover { color: var(--text); }
 
 /* Quotes */
 .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-.quotes figure { margin: 0; height: 100%; padding: 1.6rem; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--royal); color: var(--ink); border-radius: var(--radius); display: flex; flex-direction: column; }
-.quotes li:nth-child(5n+2) figure { border-top-color: var(--ink); }
-.quotes li:nth-child(5n+3) figure { border-top-color: var(--purple); }
-.quotes li:nth-child(5n+4) figure { border-top-color: var(--teal); }
-.quotes li:nth-child(5n+5) figure { border-top-color: var(--coral); }
+.quotes figure { margin: 0; height: 100%; padding: 1.25rem 0 0; border-top: 1px solid var(--text); display: flex; flex-direction: column; }
 .quotes blockquote { margin: 0; font-size: clamp(1.2rem, 1.8vw, 1.45rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
-.quotes figcaption { margin-top: auto; padding-top: 1.25rem; font-size: 0.9rem; color: #555555; }
-.quotes h3 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0; margin: 0 0 0.9rem; color: var(--royal); }
-.quotes.scroller { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); scrollbar-width: thin; scrollbar-color: #bdbdbd transparent; }
+.quotes figcaption { margin-top: auto; padding-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+.quotes.scroller { display: flex; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
 .quotes.scroller li { flex: 0 0 min(26rem, 82vw); scroll-snap-align: start; }
 .quotes.scroller figure { min-height: 15rem; }
 .quotes.scroller blockquote { font-size: clamp(1.3rem, 2vw, 1.6rem); }
@@ -216,8 +202,7 @@ a:hover { color: var(--text); }
 .plain-list li { margin-bottom: 0.5rem; }
 .plain-list li::marker { color: var(--ink); }
 .people { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; max-width: 64rem; }
-.people li { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--royal); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
-.people li:nth-child(4n+2) { border-top-color: var(--ink); } .people li:nth-child(4n+3) { border-top-color: var(--purple); } .people li:nth-child(4n+4) { border-top-color: var(--teal); }
+.people li { padding: 1.1rem 0 0; border-top: 1px solid var(--text); }
 .people strong { display: block; font-weight: 600; font-size: 1.1rem; letter-spacing: -0.015em; line-height: 1.25; }
 .people span { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.4; }
 
@@ -281,8 +266,8 @@ h2 + .year { margin-top: 0; }
 .gallery .cutout { object-fit: contain; object-position: bottom; background: #ececec; }
 
 /* Events */
-.events-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; }
-.events-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.events-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+.events-list li { padding: 1.25rem 0 0; border-top: 1px solid var(--text); }
 .events-list h3 { margin: 0 0 0.4rem; }
 .events-list .meta { color: var(--link); font-size: 0.92rem; margin-bottom: 0.6rem; }
 .events-list p:last-child { margin-bottom: 0; color: var(--muted); }
@@ -302,10 +287,6 @@ h2 + .year { margin-top: 0; }
 /* Motion */
 .card-row .video, .gallery .photo, .book-grid .placeholder, .book-grid .photo { transition: transform 0.35s cubic-bezier(.2, .7, .2, 1); }
 .card-row li:hover .video, .gallery li:hover .photo, .book-grid a:hover .placeholder, .book-grid a:hover .photo { transform: translateY(-6px); }
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(.2, .7, .2, 1), transform 0.7s cubic-bezier(.2, .7, .2, 1); }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .bento .reveal:nth-child(2), .js .card-row .reveal:nth-child(2), .js .people .reveal:nth-child(2n) { transition-delay: 0.08s; }
-.js .bento .reveal:nth-child(n+3), .js .card-row .reveal:nth-child(3) { transition-delay: 0.16s; }
 
 @media (max-width: 860px) {
   .split, .footer-grid, .themes, .book-page, .message, .poster, .feature { grid-template-columns: minmax(0, 1fr); }
@@ -337,8 +318,6 @@ h2 + .year { margin-top: 0; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile-photo, .tile-story, .tile-quote { grid-column: 1 / -1; grid-row: auto; }
   .tile-photo { min-height: 0; aspect-ratio: 4 / 5; }
-  .tile-stat, .tile-stat:nth-of-type(5) { grid-column: span 1; min-height: 8.5rem; }
-  .tile-stat:nth-of-type(5) { grid-column: 1 / -1; }
 }
 </style></head><body class="home">
 
@@ -725,13 +704,6 @@ h2 + .year { margin-top: 0; }
   <p class="hero-place">Accra, Ghana</p>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Purpose</span><span>Heaven on earth</span><span>The church that solves problems</span><span>Prosperity as a tool</span><span>The dignity of work</span><span>Raising leaders</span>
-    <span>Purpose</span><span>Heaven on earth</span><span>The church that solves problems</span><span>Prosperity as a tool</span><span>The dignity of work</span><span>Raising leaders</span>
-  </div>
-</div>
-
 <section class="poster">
   <div class="poster-text">
     <p class="line">Raising the foundations of many generations</p>
@@ -746,11 +718,9 @@ h2 + .year { margin-top: 0; }
     <div class="tile tile-story">
       <h2>I did not build alone</h2>
       <p>On 2 June 1985, sixty-two people met for a first service at Kokomlemle in Accra. That congregation grew into Victory Bible Church International. I started it alongside three fellow pastors, and we still lead it together.</p>
+      <p>Today the church has about 250 sanctuaries, some 175 of them in Ghana, in more than ten countries on four continents.</p>
       <p><a class="button quiet" href="#biography">Read my story in full</a></p>
     </div>
-    <div class="tile tile-stat"><strong>1985</strong><span>First service, with 62 people</span></div>
-    <div class="tile tile-stat"><strong>250</strong><span>Sanctuaries, about 175 in Ghana</span></div>
-    <div class="tile tile-stat"><strong>10+</strong><span>Countries on four continents</span></div>
     <figure class="tile tile-quote">
       <blockquote>“It’s dangerous to build a church around yourself.”</blockquote>
       <figcaption>Asempa FM, October 2025</figcaption>
@@ -1080,36 +1050,26 @@ h2 + .year { margin-top: 0; }
 <section class="section white" id="words">
   <h2>My words, by theme</h2>
   <ul class="quotes">
-    <li><figure><h3>Calling</h3>
-      <blockquote>“I had a simple divine encounter of knowing that I was going to do God’s work but never knew how.”</blockquote>
-      <figcaption>The Mirror, November 2008</figcaption></figure></li>
-    <li><figure><h3>Conversion</h3>
-      <blockquote>“I always say I thank God that He found me and helped me, because by now, I don’t think I would be alive.”</blockquote>
-      <figcaption>Joy FM Personality Profile, November 2025</figcaption></figure></li>
-    <li><figure><h3>Mission</h3>
-      <blockquote>“Our desire is not to be movements representing what used to be, but mission starters designed to meet the future.”</blockquote>
-      <figcaption>Address to the General Council, December 2008</figcaption></figure></li>
-    <li><figure><h3>The kingdom on earth</h3>
-      <blockquote>“There is no problem in heaven; may we bring heaven down to the earth.”</blockquote>
-      <figcaption>40th anniversary thanksgiving service, November 2025</figcaption></figure></li>
-    <li><figure><h3>The nation</h3>
-      <blockquote>“Ghana will not burn; God will help us.”</blockquote>
-      <figcaption>40th anniversary thanksgiving service, November 2025</figcaption></figure></li>
-    <li><figure><h3>Prophecy</h3>
-      <blockquote>“I am not opposed to the prophetic; I like it, but it should serve as a problem-solving tool.”</blockquote>
-      <figcaption>40th anniversary thanksgiving service, November 2025</figcaption></figure></li>
-    <li><figure><h3>Prosperity</h3>
-      <blockquote>“If you prosper, don’t worship the things that come your way. See it as a tool that you work with.”</blockquote>
-      <figcaption>Joy FM Personality Profile, November 2025</figcaption></figure></li>
-    <li><figure><h3>Leadership</h3>
-      <blockquote>“Every organization rises and falls on the leader, so as you grow, you must also raise other leaders.”</blockquote>
-      <figcaption>Asempa FM Ekosii Sen, October 2025</figcaption></figure></li>
-    <li><figure><h3>Knowing God</h3>
-      <blockquote>“Don’t put God into a straitjacket.”</blockquote>
-      <figcaption>Asempa FM Ekosii Sen, October 2025</figcaption></figure></li>
-    <li><figure><h3>Identity</h3>
-      <blockquote>“He made me and because He did, I am not my own.”</blockquote>
-      <figcaption>The Mirror, November 2008</figcaption></figure></li>
+    <li><figure><blockquote>“I had a simple divine encounter of knowing that I was going to do God’s work but never knew how.”</blockquote>
+      <figcaption>On calling. The Mirror, November 2008</figcaption></figure></li>
+    <li><figure><blockquote>“I always say I thank God that He found me and helped me, because by now, I don’t think I would be alive.”</blockquote>
+      <figcaption>On conversion. Joy FM Personality Profile, November 2025</figcaption></figure></li>
+    <li><figure><blockquote>“Our desire is not to be movements representing what used to be, but mission starters designed to meet the future.”</blockquote>
+      <figcaption>On mission. Address to the General Council, December 2008</figcaption></figure></li>
+    <li><figure><blockquote>“There is no problem in heaven; may we bring heaven down to the earth.”</blockquote>
+      <figcaption>On the kingdom on earth. 40th anniversary thanksgiving service, November 2025</figcaption></figure></li>
+    <li><figure><blockquote>“Ghana will not burn; God will help us.”</blockquote>
+      <figcaption>On the nation. 40th anniversary thanksgiving service, November 2025</figcaption></figure></li>
+    <li><figure><blockquote>“I am not opposed to the prophetic; I like it, but it should serve as a problem-solving tool.”</blockquote>
+      <figcaption>On prophecy. 40th anniversary thanksgiving service, November 2025</figcaption></figure></li>
+    <li><figure><blockquote>“If you prosper, don’t worship the things that come your way. See it as a tool that you work with.”</blockquote>
+      <figcaption>On prosperity. Joy FM Personality Profile, November 2025</figcaption></figure></li>
+    <li><figure><blockquote>“Every organization rises and falls on the leader, so as you grow, you must also raise other leaders.”</blockquote>
+      <figcaption>On leadership. Asempa FM Ekosii Sen, October 2025</figcaption></figure></li>
+    <li><figure><blockquote>“Don’t put God into a straitjacket.”</blockquote>
+      <figcaption>On Knowing God. Asempa FM Ekosii Sen, October 2025</figcaption></figure></li>
+    <li><figure><blockquote>“He made me and because He did, I am not my own.”</blockquote>
+      <figcaption>On identity. The Mirror, November 2008</figcaption></figure></li>
   </ul>
 </section>
 
@@ -1168,22 +1128,10 @@ var nav=id.indexOf('book-')===0?'books':id;
 document.querySelectorAll('.site-header nav a').forEach(function(a){if(a.getAttribute('href')==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
-</script><script>// Small enhancements: reveal content as it scrolls into view, and mark the header once the page has scrolled.
+</script><script>// Marks the header once the page has scrolled, so it can take a background.
 (function () {
-  var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.querySelector('.site-header');
   function onScroll() { if (header) header.classList.toggle('scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  if (reduce || !('IntersectionObserver' in window)) return;
-  root.classList.add('js');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  var sel = '.tile, .section h2, .card-row > li, .quotes > li, .events-list > li, .people > li, .book-grid > li, .gallery > li, .era, .kit article, .poster, .feature';
-  window.revealScan = function () { document.querySelectorAll(sel).forEach(function (el) { if (!el.classList.contains('in')) { el.classList.add('reveal'); io.observe(el); } }); };
-  window.revealScan();
 })();
-
-addEventListener('hashchange',function(){if(window.revealScan)window.revealScan();});
 </script></body></html>

@@ -32,9 +32,7 @@ var nav=id.indexOf('book-')===0?'books':id;
 document.querySelectorAll('.site-header nav a').forEach(function(a){if(a.getAttribute('href')==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
-</script><script>${js}
-addEventListener('hashchange',function(){if(window.revealScan)window.revealScan();});
-</script></body></html>`;
+</script><script>${js}</script></body></html>`;
 writeFileSync('preview.html', html);
 // Hosted preview pages cannot load remote images, so video thumbnails are dropped there.
 mkdirSync('hosted-preview', { recursive: true });
