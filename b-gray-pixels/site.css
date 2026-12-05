@@ -545,3 +545,15 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
   .w-spot { grid-template-columns: 1fr; }
   .w-spot-img .ph { min-height: 0; aspect-ratio: 3 / 4; }
 }
+
+/* Spotlight: show the whole photograph, sized to the screen height, never cropped */
+.w-spot { grid-template-columns: auto minmax(0, 1fr); }
+.w-spot-img { height: min(calc(100svh - 73px), 1100px); aspect-ratio: 3 / 4; }
+.w-spot-img .ph { height: 100%; min-height: 0; aspect-ratio: 3 / 4; }
+.w-spot-img .ph img { object-fit: contain; object-position: 50% 50%; }
+@media (max-width: 900px) {
+  .w-spot { grid-template-columns: 1fr; }
+  .w-spot-img { height: auto; width: 100%; }
+  .w-spot-img .ph { height: auto; }
+}
+.w-spot-txt { max-width: 760px; }
