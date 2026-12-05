@@ -94,12 +94,12 @@ function render(file, meta, body, navFile = file) {
     .replace(/\{\{img:([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}\}/g, (_, f, alt, ratio) => img(f.trim(), alt.trim(), ratio?.trim()))
     .replace(/\{\{(\w+)\}\}/g, (m, name) => (blocks[name] ? blocks[name]() : m));
   const bodyClass = meta.bodyClass || 'inner';
-  if (bodyClass === 'inner' && body.includes('<section class="page-head">')) {
+  if (bodyClass === 'inner' && /<section class="page-head[ "]/.test(body)) {
     const label = file.startsWith('book-') ? 'Books' : meta.title.split(' | ')[0];
     const words = ['Purpose', 'Heaven on earth', 'The church that solves problems', 'Prosperity as a tool', 'Raising leaders'];
     const run = words.map((w) => `<span>${w}</span><i>✦</i>`).join('');
     body = body
-      .replace('<section class="page-head">', `<section class="page-head">\n  <p class="eyebrow">${label}</p>`)
+      .replace(/<section class="page-head[^"]*">/, (m) => `${m}\n  <p class="eyebrow">${label}</p>`)
       .replace('</section>', `</section>\n<div class="ticker" aria-hidden="true"><div>${run}${run}</div></div>`);
   }
   const html = layout
