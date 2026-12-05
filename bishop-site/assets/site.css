@@ -131,6 +131,9 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .scene-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.5rem; }
 .scene-line { font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 4.1vw, 4.25rem); line-height: 0.96; letter-spacing: -0.02em; margin: 0 0 1.75rem; }
 .scene-note { color: var(--muted); margin: 0; }
+.scene.statement { min-height: 0; padding-block: clamp(5rem, 12vw, 11rem); border-top: 1px solid var(--ink); }
+.scene.statement .scene-text { width: 100%; max-width: none; }
+.scene.statement .scene-line { font-size: clamp(2.2rem, 7vw, 7.5rem); line-height: 0.92; max-width: 14ch; }
 .scene h2 { font-size: clamp(1.9rem, 3.6vw, 3.25rem); line-height: 1; margin-bottom: 1.5rem; }
 .scene-text > p:not([class]) { color: var(--body); }
 .scene-text > p:last-child { margin: 2rem 0 0; }
@@ -333,6 +336,8 @@ h2 + .year { margin-top: 0; }
   .hero-notes li { border-top: 0; }
   .scene, .scene.flip { display: block; min-height: 0; padding: 0 var(--gutter) 3.5rem; }
   .scene-photo, .scene.flip .scene-photo { position: relative; left: auto; right: auto; display: block; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(var(--gutter) * -1) 2.5rem; height: auto; aspect-ratio: 4 / 5; }
+  .scene.statement { padding: 3.5rem var(--gutter); }
+  .scene.statement .scene-line { font-size: 8.6vw; }
   .scene-text, .scene.flip .scene-text { width: 100%; max-width: none; margin-right: 0; }
   .scene-line { font-size: 8.6vw; width: auto; max-width: 100%; }
   .theme-list li::before { flex-basis: 2.25rem; }
