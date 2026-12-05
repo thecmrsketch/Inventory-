@@ -17,8 +17,8 @@ const pages = files.map((f) => {
 }).join('\n');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bishop N.A. Tackie-Yarboi (site preview)</title>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<style>${css}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>${css}</style></head><body class="home">
 ${fix(shell(/<p class="draft-bar">[\s\S]*?<\/p>/))}
 ${fix(shell(/<header class="site-header">[\s\S]*?<\/header>/))}
 <main id="main">${pages}</main>
@@ -26,6 +26,7 @@ ${fix(shell(/<footer class="site-footer">[\s\S]*?<\/footer>/))}
 <script>
 function show(){var id=(location.hash||'#index').slice(1);var el=document.getElementById(id);if(!el||!el.classList.contains('pv-page')){id='index';el=document.getElementById(id);}
 document.querySelectorAll('.pv-page').forEach(function(p){p.hidden=p!==el;});
+document.body.classList.toggle('home',id==='index');
 var nav=id.indexOf('book-')===0?'books':id;
 document.querySelectorAll('.site-header nav a').forEach(function(a){if(a.getAttribute('href')==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 window.scrollTo(0,0);}

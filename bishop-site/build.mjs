@@ -63,6 +63,7 @@ const messageCard = (m) => `<li class="message">
 const blocks = {
   books: () => `<ul class="book-grid">${books.map(bookCard).join('')}</ul>`,
   messages: () => `<ul class="messages">${messages.map(messageCard).join('')}</ul>`,
+  messageCards: () => `<ul class="card-row">${messages.filter((m) => m.youtubeId).slice(0, 3).map(messageCard).join('')}</ul>`,
   latestMessage: () => `<ul class="messages">${messageCard(messages[0])}</ul>`,
   press: () => [...new Set(press.map((p) => p.year))].map((year) => `<h3 class="year">${year}</h3><ul class="press">${press.filter((p) => p.year === year).map((p) => `<li><a href="${p.url}">${p.title}</a><span>${p.outlet}, ${p.date} ${p.year}</span></li>`).join('')}</ul>`).join(''),
   events: () => `<ul class="events-list">${events.map((e) => {
