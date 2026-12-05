@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const DRAFT = true; // set to false once the Bishop's office has approved the content
+const DRAFT = false; // set to false once the Bishop's office has approved the content
 
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const data = (name) => JSON.parse(read(`src/data/${name}.json`));
@@ -70,7 +70,7 @@ const blocks = {
     if (!e.when) missing.details.push(`Dates for the event "${e.title}" (src/data/events.json)`);
     return `<li><h3>${e.title}</h3><p class="meta">${e.when || 'Dates to be announced'}. ${e.where}.</p><p>${e.summary}</p></li>`;
   }).join('')}</ul>`,
-  gallery: () => `<ul class="gallery">${gallery.map((g) => `<li><figure>${img(g.file, g.caption, g.ratio)}<figcaption>${g.caption}</figcaption></figure></li>`).join('')}</ul>`,
+  gallery: () => `<ul class="gallery">${gallery.map((g) => `<li><figure>${img(g.file, g.caption, g.ratio).replace('class="photo"', g.cutout ? 'class="photo cutout"' : 'class="photo"')}<figcaption>${g.caption}</figcaption></figure></li>`).join('')}</ul>`,
 };
 
 const draftBar = DRAFT

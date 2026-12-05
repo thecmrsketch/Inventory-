@@ -14,7 +14,7 @@ All content comes from `../reports/Bishop Tackie Yarboi public profile.md`, whic
 
 ## Before launch
 
-The site shows a "Draft for review" bar. Set `DRAFT = false` in `build.mjs` once the Bishop's office approves the content.
+The "Draft for review" bar is switched off (`DRAFT = false` in `build.mjs`). The content still needs the Bishop's office to approve it before the site goes public.
 
 Confirm with the Bishop, his family or the church office:
 

@@ -3,10 +3,10 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 const css = readFileSync('dist/assets/site.css', 'utf8');
 const js = readFileSync('dist/assets/site.js', 'utf8');
-const dataUri = (f) => `data:image/${f.endsWith('.svg') ? 'svg+xml' : 'jpeg'};base64,${readFileSync('dist/' + f).toString('base64')}`;
+const dataUri = (f) => `data:image/${f.endsWith('.svg') ? 'svg+xml' : f.endsWith('.webp') ? 'webp' : 'jpeg'};base64,${readFileSync('dist/' + f).toString('base64')}`;
 const files = readdirSync('dist').filter((f) => f.endsWith('.html') && f !== '404.html');
 const first = readFileSync('dist/index.html', 'utf8');
-const shell = (re) => first.match(re)[0];
+const shell = (re) => (first.match(re) || [''])[0];
 const fix = (h) => h
   .replace(/href="([\w-]+)\.html(#[\w-]+)?"/g, 'href="#$1"')
   .replace(/src="(assets\/img\/[^"]+)"/g, (_, f) => `src="${dataUri(f)}"`)
