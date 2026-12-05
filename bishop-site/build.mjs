@@ -47,6 +47,8 @@ const messages = data('messages');
 const press = data('press');
 const gallery = data('gallery');
 const events = data('events');
+const channel = data('channel');
+const channelCard = (v) => `<li class="message"><a class="video" href="https://www.youtube.com/watch?v=${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>${esc(v.title)}</h3><p class="meta">${v.date}. ${esc(v.series)}.</p></div></li>`;
 
 // A book cover if the file has been supplied, otherwise a plain typographic cover.
 function cover(b) {
@@ -71,7 +73,9 @@ const blocks = {
   books: () => `<ul class="book-grid">${books.map(bookCard).join('')}</ul>`,
   messages: () => `<ul class="messages">${messages.map(messageCard).join('')}</ul>`,
   messageCards: () => `<ul class="card-row">${messages.filter((m) => m.youtubeId).slice(0, 3).map(messageCard).join('')}</ul>`,
-  heroMessage: () => { const m = messages[0]; return `<a class="hero-card" href="messages.html"><img src="https://i.ytimg.com/vi/${m.youtubeId}/hqdefault.jpg" alt=""><strong>${m.title}</strong><span>${m.date}</span><em>Watch</em></a>`; },
+  heroMessage: () => { const v = channel.videos[0]; return `<a class="hero-card" href="https://www.youtube.com/watch?v=${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><strong>${esc(v.title)}</strong><span>${v.date}</span><em>Watch</em></a>`; },
+  channelCards: () => `<ul class="card-row three">${channel.videos.map(channelCard).join('')}</ul>`,
+  channelLatest: () => `<ul class="card-row">${channel.videos.slice(0, 3).map(channelCard).join('')}</ul>`,
   latestMessage: () => `<ul class="messages">${messageCard(messages[0])}</ul>`,
   press: () => [...new Set(press.map((p) => p.year))].map((year) => `<h3 class="year">${year}</h3><ul class="press">${press.filter((p) => p.year === year).map((p) => `<li><a href="${p.url}">${p.title}</a><span>${p.outlet}, ${p.date} ${p.year}</span></li>`).join('')}</ul>`).join(''),
   events: () => `<ul class="events-list">${events.map((e) => {
