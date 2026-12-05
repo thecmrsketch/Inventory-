@@ -90,12 +90,13 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .hero-name { margin: 0; font-size: clamp(1.8rem, 3.5vw, 3.6rem); line-height: 0.92; letter-spacing: -0.03em; }
 .hero-role { margin: 0; text-align: right; font-size: 0.95rem; line-height: 1.45; font-weight: 600; }
 .hero-role span { display: block; font-weight: 400; color: var(--muted); }
-.hero-panel { position: relative; border-radius: 2.25rem; background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: stretch; padding: clamp(2rem, 3.4vw, 3.25rem); min-height: 31rem; }
+.hero-panel { --panel: #0e1a3c; position: relative; border-radius: 2.25rem; background: var(--panel); color: #fff; display: flex; justify-content: space-between; align-items: stretch; padding: clamp(2rem, 3.4vw, 3.25rem); min-height: 31rem; }
 .hero-blobs { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
 .hero-blobs::before, .hero-blobs::after { content: ""; position: absolute; border-radius: 99px; background: rgba(255, 255, 255, 0.07); height: 4.5rem; }
 .hero-blobs::before { left: 34%; width: 24%; top: 26%; box-shadow: 9vw 11rem 0 rgba(255, 255, 255, 0.05), -5vw 21rem 0 rgba(255, 255, 255, 0.06); }
 .hero-blobs::after { right: 30%; width: 20%; top: 8%; box-shadow: 4vw 15rem 0 rgba(255, 255, 255, 0.05); }
-.hero-photo { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%); height: calc(100% + clamp(5rem, 10vw, 9.5rem)); width: auto; max-width: 42vw; object-fit: contain; object-position: 50% 100%; }
+.hero-photo { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%); height: calc(100% + clamp(5rem, 10vw, 9.5rem)); width: auto; max-width: 42vw; object-fit: contain; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, rgba(0,0,0,0.55) 14%, #000 34%); mask-image: linear-gradient(to top, transparent 0, rgba(0,0,0,0.55) 14%, #000 34%); }
 .hero-main, .hero-side { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; }
 .hero-main { width: min(27%, 22rem); }
 .hero-side { width: min(22%, 15.5rem); align-items: stretch; }
@@ -103,7 +104,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .hero h2 { font-stretch: 100%; font-weight: 700; font-size: clamp(1.6rem, 2.5vw, 2.4rem); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 1rem; }
 .hero-sub { font-size: 1rem; line-height: 1.45; color: #d6d6d6; margin: 0 0 1.6rem; }
 .hero-cta { display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.3rem 0.3rem 0.3rem 1.2rem; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
-.hero-cta span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: #fff; transition: transform 0.45s var(--ease); }
+.hero-cta span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #0e1a3c; color: #fff; transition: transform 0.45s var(--ease); }
 .hero-cta:hover { color: var(--ink); } .hero-cta:hover span { transform: rotate(-35deg); }
 .hero-chip { margin-top: auto; display: block; padding: 0.9rem 1.1rem; border-radius: 1.1rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #d6d6d6; font-size: 0.82rem; line-height: 1.4; text-decoration: none; }
 .hero-chip strong { display: block; color: #fff; font-size: 0.9rem; }
@@ -133,6 +134,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
   .hero-role { text-align: left; margin-top: 1rem; }
   .hero-panel { display: flow-root; margin-top: 7rem; padding: 0 1.5rem 1.75rem; border-radius: 1.75rem; min-height: 0; }
   .hero-photo { position: relative; left: auto; transform: none; display: block; height: auto; width: min(100%, 26rem); max-width: 100%; margin: -5.5rem auto 0; animation: none; }
+  .hero-blobs { display: none; }
   .hero-main, .hero-side { width: auto; }
   .hero-main { padding-top: 1.75rem; }
   .hero h2 { font-size: 1.8rem; }
