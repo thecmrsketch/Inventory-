@@ -2,6 +2,7 @@
 // Run after build.mjs: node preview.mjs
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 const css = readFileSync('dist/assets/site.css', 'utf8');
+const js = readFileSync('dist/assets/site.js', 'utf8');
 const dataUri = (f) => `data:image/${f.endsWith('.svg') ? 'svg+xml' : 'jpeg'};base64,${readFileSync('dist/' + f).toString('base64')}`;
 const files = readdirSync('dist').filter((f) => f.endsWith('.html') && f !== '404.html');
 const first = readFileSync('dist/index.html', 'utf8');
@@ -31,6 +32,8 @@ var nav=id.indexOf('book-')===0?'books':id;
 document.querySelectorAll('.site-header nav a').forEach(function(a){if(a.getAttribute('href')==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
+</script><script>${js}
+addEventListener('hashchange',function(){if(window.revealScan)window.revealScan();});
 </script></body></html>`;
 writeFileSync('preview.html', html);
 // Hosted preview pages cannot load remote images, so video thumbnails are dropped there.
