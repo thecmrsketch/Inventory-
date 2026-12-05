@@ -278,7 +278,7 @@ h2 + .year { margin-top: 0; }
 .gallery .cutout { object-fit: contain; object-position: bottom; background: #ececec; }
 
 /* Events */
-.events-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; max-width: 64rem; }
+.events-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; }
 .events-list li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
 .events-list h3 { margin: 0 0 0.4rem; }
 .events-list .meta { color: var(--link); font-size: 0.92rem; margin-bottom: 0.6rem; }
