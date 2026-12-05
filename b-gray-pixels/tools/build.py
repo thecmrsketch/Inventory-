@@ -304,17 +304,30 @@ home = f'''
 <div class="bk-band studio-band">{sband}</div>
 <div class="acts"><a class="pill pill-light" href="#book" data-service="Studio time">Ask about studio time</a><a class="pill pill-line" href="{IG}theblackandwhitestudio_/" target="_blank" rel="noopener">See the studio <span aria-hidden="true">↗</span></a></div>
 </section>
-<section id="about" class="wrap sec">
+<section id="about" class="wrap sec ab">
 {chap("05", "About")}
-<div class="about-open"><h2 class="reveal">About <em>Brian.</em></h2><p class="reveal">A commercial photographer and content creator in Accra, Brian Ankapong-Gray runs four names under one eye.</p></div>
-<div class="about-row">
-<div class="about-img zoom">{pic(ABOUT[0][1], "(min-width: 900px) 40vw, 100vw")}</div>
-<div class="about-txt">
-<h3>One photographer. Four ways to work with him.</h3>
-<p>B Gray Pixels is where his fashion, portrait and commercial work lives. Making Memories photographs weddings, Trendy Reels makes short-form video for brands, and The Black and White Studio gives other creators a place to shoot.</p>
-<p>He is also creative head at <a href="{IG}muchvibe/" target="_blank" rel="noopener">Muchvibe</a>.</p>
-<p class="eyebrow">Clients and collaborators</p>
-<p class="clients">{" · ".join(CLIENTS)}</p>
+<div class="ab-grid">
+<figure class="ab-portrait">
+<div class="ab-img">{pic(ABOUT[0][1], "(min-width: 900px) 36vw, 100vw")}</div>
+<figcaption><span>Brian Ankapong-Gray</span><span>Accra, Ghana</span></figcaption>
+</figure>
+<div class="ab-body">
+<h2 class="ab-h reveal">About <em>Brian.</em></h2>
+<p class="ab-lede">Brian Ankapong-Gray is a commercial photographer and content creator in Accra. He photographs people the way fashion is photographed: planned, lit and directed, so every frame looks finished before it is edited.</p>
+<p class="ab-p">Most of his work is portraits, fashion and brand campaigns, made in studio and on location around the city. The same approach carries into weddings, short-form video and the studio he runs for other creators. He is also creative head at <a href="{IG}muchvibe/" target="_blank" rel="noopener">Muchvibe</a>.</p>
+<ol class="ab-how">
+<li><span class="ab-n">01</span><b>Light</b><p>Every set is lit on purpose, from a single soft source to coloured gels.</p></li>
+<li><span class="ab-n">02</span><b>Styling</b><p>Wardrobe, backdrop and colour are chosen together, before the shoot.</p></li>
+<li><span class="ab-n">03</span><b>Direction</b><p>Posing is guided, so people look their best without looking posed.</p></li>
+</ol>
+<dl class="ab-facts">
+<div><dt>Based in</dt><dd>Accra, Ghana</dd></div>
+<div><dt>Shoots on</dt><dd>Canon EOS R6 Mark II</dd></div>
+<div><dt>Also</dt><dd>Creative head, Muchvibe</dd></div>
+<div><dt>Follow</dt><dd><a href="{IG}b.gray.pixels/" target="_blank" rel="noopener">@b.gray.pixels</a></dd></div>
+</dl>
+<div class="ab-clients"><p class="eyebrow">Clients and collaborators</p><ul>{"".join(f"<li>{c}</li>" for c in CLIENTS)}</ul></div>
+<div class="acts"><a class="pill pill-light" href="#book">Book a session</a><a class="pill pill-line" href="/gallery">See the work</a></div>
 </div>
 </div>
 </section>
