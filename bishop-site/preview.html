@@ -68,6 +68,7 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .site-header nav a:not(.pill)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease); }
 .site-header nav a:hover::after, .site-header nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 .site-header nav a.pill { padding: 0.5rem 1.15rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background-color 0.3s, color 0.3s; }
+.menu-toggle { display: none; }
 .site-header nav a.pill:hover, .site-header nav a.pill[aria-current="page"] { background: var(--ink); color: #fff; }
 
 /* Buttons */
@@ -129,8 +130,8 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
   .hero { padding-bottom: 2.5rem; }
   .hero-name { font-size: 10.5vw; }
   .hero-role { text-align: left; margin-top: 1rem; }
-  .hero-panel { display: block; margin-top: 5.5rem; padding: 0 1.5rem 1.75rem; border-radius: 1.75rem; min-height: 0; }
-  .hero-photo { position: relative; left: auto; transform: none; display: block; height: auto; width: min(100%, 26rem); max-width: 100%; margin: -4.5rem auto 0; animation: none; }
+  .hero-panel { display: flow-root; margin-top: 7rem; padding: 0 1.5rem 1.75rem; border-radius: 1.75rem; min-height: 0; }
+  .hero-photo { position: relative; left: auto; transform: none; display: block; height: auto; width: min(100%, 26rem); max-width: 100%; margin: -5.5rem auto 0; animation: none; }
   .hero-main, .hero-side { width: auto; }
   .hero-main { padding-top: 1.75rem; }
   .hero h2 { font-size: 1.8rem; }
@@ -367,13 +368,23 @@ h2 + .year { margin-top: 0; }
   .cover strong { font-size: 0.82rem; }
   .split { grid-template-columns: minmax(0, 1fr); }
 
-  .site-header { position: relative; grid-template-columns: 1fr; justify-items: start; gap: 0.6rem; }
-  .wordmark { order: -1; }
-  .home .wordmark { display: none; }
-  .site-header nav { width: 100%; }
-  .site-header ul, .site-header nav:last-child ul { justify-content: space-between; flex-wrap: nowrap; gap: 0.5rem; }
-  .site-header nav a { white-space: nowrap; }
-  .site-header nav a.pill { padding: 0.25rem 0.8rem; }
+  /* Phone header: the name and a menu button; the links open as a full-screen list */
+  .site-header { position: sticky; grid-template-columns: 1fr auto; gap: 0; padding-block: 0.9rem; background: #fff; }
+  .wordmark, .home .wordmark { order: -2; visibility: visible; display: block; }
+  .menu-toggle { order: -1; display: grid; place-content: center; gap: 6px; width: 2.75rem; height: 2.75rem; margin-right: -0.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+  .menu-toggle span { display: block; width: 1.5rem; height: 2px; background: currentColor; transition: transform 0.35s var(--ease); }
+  .open .menu-toggle span:first-child { transform: translateY(4px) rotate(45deg); }
+  .open .menu-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .site-header nav { grid-column: 1 / -1; width: 100%; }
+  .js .site-header nav { display: none; }
+  .js .site-header.open nav { display: block; }
+  .js .site-header.open { position: fixed; inset: 0; z-index: 50; align-content: start; overflow-y: auto; }
+  .menu-open, .menu-open body { overflow: hidden; }
+  .site-header.open nav:first-of-type { margin-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .site-header ul, .site-header nav:last-child ul { display: block; }
+  .site-header nav a { padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-size: 1.6rem; font-weight: 700; font-stretch: 125%; letter-spacing: -0.02em; }
+  .site-header nav a::after { display: none; }
+  .site-header nav a.pill { margin-top: 1.5rem; padding: 1rem; border: 0; text-align: center; font-size: 1.05rem; font-stretch: 100%; font-weight: 600; letter-spacing: 0; background: var(--ink); color: #fff; box-shadow: none; }
 
   .poster-text, .feature-text { padding-bottom: 0.5rem; }
   .poster p.line { font-size: 8vw; }
@@ -395,6 +406,7 @@ h2 + .year { margin-top: 0; }
     </ul>
   </nav>
   <a class="wordmark" href="#index">Bishop N.A. Tackie-Yarboi</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   <nav aria-label="More">
     <ul>
       <li><a href="#messages">Messages</a></li>
@@ -1197,10 +1209,21 @@ var nav=id.indexOf('book-')===0?'books':id;
 document.querySelectorAll('.site-header nav a').forEach(function(a){if(a.getAttribute('href')==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
-</script><script>// Marks the header once the page has scrolled, so it can take a background.
+</script><script>// Header behaviour: a background once the page has scrolled, and the phone menu.
 (function () {
+  document.documentElement.classList.add('js');
   var header = document.querySelector('.site-header');
-  function onScroll() { if (header) header.classList.toggle('scrolled', window.scrollY > 24); }
+  if (!header) return;
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var toggle = header.querySelector('.menu-toggle');
+  function setOpen(open) {
+    header.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (toggle) toggle.addEventListener('click', function () { setOpen(!header.classList.contains('open')); });
+  header.addEventListener('click', function (e) { if (e.target.closest('nav a, .wordmark')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 })();
 </script></body></html>
