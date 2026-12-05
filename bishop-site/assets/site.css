@@ -212,6 +212,9 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 /* Photos and placeholders */
 .photo { width: 100%; object-fit: cover; border-radius: var(--radius); }
 .side-photo { max-width: 24rem; align-self: start; }
+.split.media { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 2.5rem clamp(2.5rem, 7vw, 7rem); }
+.split.media .side-photo { max-width: 34rem; width: 100%; align-self: center; }
+.split.media .prose h2:first-child { margin-top: 0; }
 .prose .placeholder, .prose .photo { margin-top: 1.5rem; }
 .placeholder { width: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; border-radius: var(--radius); border: 1.5px dashed #bdbdbd; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0, 0, 0, 0.035) 14px 15px), var(--soft); color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
 .placeholder span { font-weight: 600; color: var(--royal); }
@@ -467,6 +470,8 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
   .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover strong { font-size: 0.82rem; }
   .split { grid-template-columns: minmax(0, 1fr); }
+  .split.media { grid-template-columns: minmax(0, 1fr); }
+  .split.media .side-photo { max-width: 26rem; }
 
   /* Phone header: the name and a menu button; the links open as a full-screen list */
   .site-header { position: sticky; grid-template-columns: 1fr auto; gap: 0; padding-block: 0.9rem; background: var(--bg); }
