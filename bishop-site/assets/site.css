@@ -173,7 +173,7 @@ a:hover { color: var(--text); }
 .feature-text h2 { margin-bottom: 1rem; }
 .feature-text p { color: #dddddd; max-width: 30rem; }
 .feature-text p:last-child { margin: 1.5rem 0 0; }
-.feature-photo { height: auto; position: relative; z-index: 1; justify-self: center; align-self: end; width: min(100%, 27rem); }
+.feature-photo { height: auto; position: relative; z-index: 1; justify-self: center; align-self: end; width: min(100%, 22rem); }
 
 /* Quotes */
 .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
