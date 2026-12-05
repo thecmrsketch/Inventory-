@@ -10,6 +10,7 @@ const shell = (re) => (first.match(re) || [''])[0];
 const fix = (h) => h
   .replace(/href="([\w-]+)\.html(#[\w-]+)?"/g, 'href="#$1"')
   .replace(/src="(assets\/img\/[^"]+)"/g, (_, f) => `src="${dataUri(f)}"`)
+  .replace(/srcset="(assets\/img\/[^"]+)"/g, (_, f) => `srcset="${dataUri(f)}"`)
   .replace(/href="(assets\/img\/[^"]+)" download/g, (_, f) => `href="${dataUri(f)}" download="portrait.jpg"`)
   .replace(/ aria-current="page"/g, '');
 const pages = files.map((f) => {
