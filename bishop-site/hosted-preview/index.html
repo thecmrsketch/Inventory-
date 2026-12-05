@@ -166,10 +166,11 @@ html { scrollbar-color: var(--ink) #fff; accent-color: var(--ink); }
 .over { --tone: #2b1f1e; position: relative; overflow: hidden; margin: clamp(1rem, 3vw, 2.5rem) var(--gutter); border-radius: 2.25rem; background: var(--tone); color: #fff; min-height: min(92svh, 54rem); display: flex; align-items: flex-end; --btn-bg: #fff; --btn-fg: var(--ink); }
 .over-photo { position: absolute; left: 0; top: 0; width: 64%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 8%; -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 100%); mask-image: linear-gradient(to right, #000 45%, transparent 100%); }
 .over::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 13, 12, 0.85) 0%, rgba(20, 13, 12, 0) 55%); }
-.over-text { position: relative; z-index: 1; width: 100%; padding: clamp(2rem, 4.5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: end; }
-.over-text .scene-label { grid-column: 1 / -1; color: #d6d6d6; margin: 0; }
-.over h2 { grid-row: 2 / span 3; align-self: end; font-size: clamp(2.6rem, 7.2vw, 7.25rem); line-height: 0.9; text-transform: uppercase; margin: 0; }
-.over-text > p:not([class]) { margin: 0; color: #e6e6e6; }
+.over-text { position: relative; z-index: 1; width: 100%; padding: clamp(2rem, 4.5vw, 4.5rem); }
+.over-text .scene-label { color: #d6d6d6; margin: 0 0 1rem; }
+.over h2 { font-size: clamp(2.6rem, 7.2vw, 7.25rem); line-height: 0.9; text-transform: uppercase; margin: 0 0 1.25rem; max-width: 9ch; }
+.over-sub { margin: 0 0 1.5rem; max-width: 26rem; font-size: 1rem; line-height: 1.45; color: #e6e6e6; }
+.over-text > p:last-child { margin: 0; }
 .over blockquote { margin: 0; padding-left: 1.25rem; border-left: 1px solid #fff; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; line-height: 1.3; }
 .over cite { display: block; margin-top: 0.5rem; font-size: 0.85rem; font-style: normal; font-weight: 400; color: #cfcfcf; }
 .over .button:hover { color: #fff; }
@@ -347,6 +348,64 @@ h2 + .year { margin-top: 0; }
 .events-list .meta { color: var(--text); font-size: 0.92rem; margin-bottom: 0.6rem; }
 .events-list p:last-child { margin-bottom: 0; color: var(--muted); }
 
+/* Inner pages: dark charcoal with one accent, after the second reference.
+   The homepage keeps its own treatment. */
+html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
+.inner { --acc: #f2b33d; --bg: #19191b; --soft: #202023; --card: #242427; --line: rgba(255, 255, 255, 0.13); --text: #ffffff; --body: #c9c9cc; --muted: #97979c; --link: var(--acc); --accent: var(--acc); --royal: var(--acc); --purple: #ffffff; --btn-bg: var(--acc); --btn-fg: #141414; --ribbon: var(--line); }
+.inner ::selection { background: var(--acc); color: #141414; }
+.inner h1 { text-transform: none; font-stretch: 100%; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
+.inner h2 { font-stretch: 100%; font-weight: 600; letter-spacing: -0.03em; }
+.inner .site-header.scrolled { background: rgba(25, 25, 27, 0.85); }
+.inner .site-header nav a.pill { box-shadow: none; border: 1px dashed var(--acc); }
+.inner .site-header nav a.pill:hover, .inner .site-header nav a.pill[aria-current="page"] { background: var(--acc); color: #141414; }
+.inner .site-header nav a[aria-current="page"]:not(.pill) { font-style: normal; color: var(--acc); }
+
+.inner .page-head { padding-bottom: clamp(3rem, 7vw, 5.5rem); background: radial-gradient(42% 90% at 100% 0%, rgba(242, 179, 61, 0.2), rgba(242, 179, 61, 0) 70%), var(--bg); }
+.inner .page-head::after { display: none; }
+.inner .page-head h1 { font-size: clamp(2.3rem, 5.6vw, 5rem); max-width: 17ch; }
+.inner .page-head p:not(.eyebrow) { color: var(--body); font-size: 1.1rem; }
+.inner .page-head .eyebrow { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1.5rem; font-size: 0.9rem; font-weight: 500; color: var(--acc); }
+.inner .page-head .eyebrow::after { content: ""; width: 3.5rem; height: 1px; background: currentColor; }
+
+.ticker { overflow: hidden; background: var(--soft); border-block: 1px solid var(--line); padding: 1.1rem 0; }
+.ticker > div { display: flex; width: max-content; align-items: center; }
+.ticker span { font-family: var(--menu); font-weight: 600; font-size: clamp(1.15rem, 2.1vw, 1.7rem); letter-spacing: -0.01em; white-space: nowrap; }
+.ticker i { font-style: normal; color: var(--acc); font-size: 1.1rem; margin: 0 1.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker > div { animation: ticker 38s linear infinite; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+}
+
+.inner .section.white { background: radial-gradient(38% 60% at 0% 0%, rgba(242, 179, 61, 0.16), rgba(242, 179, 61, 0) 70%), radial-gradient(34% 55% at 100% 100%, rgba(242, 179, 61, 0.2), rgba(242, 179, 61, 0) 70%), var(--soft); }
+.inner .section h2::before { content: ""; display: block; width: 3.5rem; height: 1px; background: var(--acc); margin-bottom: 1.4rem; }
+.inner .lede { padding-left: 1.25rem; border-left: 2px solid var(--acc); }
+.inner .button:hover { color: var(--acc); }
+.inner .placeholder { border-color: #55555a; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.04) 14px 15px), var(--card); }
+.inner .quotes.scroller { scrollbar-color: #555 transparent; }
+.inner .quotes.scroller figure { background: var(--card); border: 1px solid var(--line); }
+.inner .era:nth-child(n) { --c: var(--acc); border-top-width: 2px; }
+.inner .plain-list li::marker { color: var(--acc); }
+.inner .theme-list { border-top-color: var(--text); }
+.inner .theme-list li:hover { border-bottom-color: var(--acc); }
+.inner .cover { background: linear-gradient(160deg, #2e2e32, #222225); box-shadow: inset 0 0 0 1px var(--line); }
+.inner .cover span { color: var(--acc); }
+.inner .gallery .cutout { background: var(--card); }
+.inner .facts dt { color: var(--text); }
+.inner .people li { border-top-color: var(--line); }
+.inner .events-list li { border-top-color: var(--line); }
+.inner .events-list p:last-child { color: var(--body); }
+.inner .quotes figure { border-top-color: var(--line); }
+
+/* List rows end in a round arrow button, as in the reference */
+.inner .press li:has(a) { position: relative; padding-right: 4.25rem; }
+.inner .press li:has(a) a::before { content: ""; position: absolute; inset: 0; }
+.inner .press li:has(a)::after { content: "↗"; position: absolute; right: 0; top: 50%; width: 2.6rem; height: 2.6rem; margin-top: -1.3rem; display: grid; place-items: center; border-radius: 50%; border: 1px dashed #77777c; color: var(--text); font-size: 1rem; transition: background-color 0.3s, color 0.3s, border-color 0.3s; pointer-events: none; }
+.inner .press li:has(a):hover::after { background: var(--acc); border: 1px solid var(--acc); color: #141414; }
+
+@media (max-width: 860px) {
+  .inner .site-header nav a.pill { border: 0; background: var(--acc); color: #141414; }
+}
+
 /* Footer, closing on the name */
 .site-footer { position: relative; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, 0.14); background: var(--ink); color: #bbbbbb; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0; font-size: 0.95rem; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
@@ -381,7 +440,6 @@ h2 + .year { margin-top: 0; }
   .over-photo { position: absolute; width: 100%; height: auto; aspect-ratio: 4 / 5; -webkit-mask-image: none; mask-image: none; }
   .over::after { inset: 0 0 auto 0; aspect-ratio: 4 / 5; background: linear-gradient(to top, var(--tone) 2%, rgba(43, 31, 30, 0.75) 22%, rgba(43, 31, 30, 0) 55%); }
   .over-text { display: block; padding: 84% 1.5rem 1.75rem; }
-  .over-text > * + * { margin-top: 1.25rem !important; }
   .over h2 { font-size: 13vw; }
   .scene, .scene.flip { display: block; min-height: 0; padding: 0 var(--gutter) 3.5rem; }
   .scene-photo, .scene.flip .scene-photo { position: relative; left: auto; right: auto; display: block; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(var(--gutter) * -1) 2.5rem; height: auto; aspect-ratio: 4 / 5; }
@@ -399,9 +457,9 @@ h2 + .year { margin-top: 0; }
   .split { grid-template-columns: minmax(0, 1fr); }
 
   /* Phone header: the name and a menu button; the links open as a full-screen list */
-  .site-header { position: sticky; grid-template-columns: 1fr auto; gap: 0; padding-block: 0.9rem; background: #fff; }
+  .site-header { position: sticky; grid-template-columns: 1fr auto; gap: 0; padding-block: 0.9rem; background: var(--bg); }
   .wordmark, .home .wordmark { order: -2; visibility: visible; display: block; }
-  .menu-toggle { order: -1; display: grid; place-content: center; gap: 6px; width: 2.75rem; height: 2.75rem; margin-right: -0.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+  .menu-toggle { order: -1; display: grid; place-content: center; gap: 6px; width: 2.75rem; height: 2.75rem; margin-right: -0.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; }
   .menu-toggle span { display: block; width: 1.5rem; height: 2px; background: currentColor; transition: transform 0.35s var(--ease); }
   .open .menu-toggle span:first-child { transform: translateY(4px) rotate(45deg); }
   .open .menu-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
@@ -411,7 +469,7 @@ h2 + .year { margin-top: 0; }
   .js .site-header.open { position: fixed; inset: 0; z-index: 50; align-content: start; overflow-y: auto; }
   .menu-open, .menu-open body { overflow: hidden; }
   .site-header { counter-reset: m; }
-  .site-header.open nav:first-of-type { margin-top: 2rem; border-top: 1px solid var(--ink); }
+  .site-header.open nav:first-of-type { margin-top: 2rem; border-top: 1px solid var(--text); }
   .site-header ul, .site-header nav:last-child ul { display: block; }
   .site-header nav li { counter-increment: m; }
   .site-header nav a { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.85rem 0 0.95rem; border-bottom: 1px solid var(--line); font-size: 2rem; line-height: 1.05; letter-spacing: -0.02em; }
@@ -459,9 +517,11 @@ h2 + .year { margin-top: 0; }
 </header>
 <main id="main"><div class="pv-page" id="biography" hidden>
 <section class="page-head">
+  <p class="eyebrow">My story</p>
   <h1>I was a pharmacist’s son who became a pastor</h1>
   <p>I was born in Kumasi on 14 November 1958, and I have been in full-time ministry since 1983. This is my story.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <div class="split">
@@ -527,9 +587,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-dreams-of-the-night" hidden>
 <section class="page-head">
+  <p class="eyebrow">Dreams of the Night</p>
   <h1>Dreams of the Night</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Dreams of the Night</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -550,9 +612,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-financial-empowerment" hidden>
 <section class="page-head">
+  <p class="eyebrow">Financial Empowerment</p>
   <h1>Financial Empowerment</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Financial Empowerment</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -573,9 +637,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-fulfilling-your-destiny" hidden>
 <section class="page-head">
+  <p class="eyebrow">Fulfilling Your Destiny</p>
   <h1>Fulfilling Your Destiny</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Fulfilling Your Destiny</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -596,9 +662,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-gods-eternal-purpose" hidden>
 <section class="page-head">
+  <p class="eyebrow">God’s Eternal Purpose</p>
   <h1>God’s Eternal Purpose</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>God’s Eternal Purpose</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -619,9 +687,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-heaven-on-earth" hidden>
 <section class="page-head">
+  <p class="eyebrow">Heaven on Earth</p>
   <h1>Heaven on Earth</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Heaven on Earth</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -642,9 +712,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-making-the-most-of-what-you-have" hidden>
 <section class="page-head">
+  <p class="eyebrow">Making the Most of What You Have</p>
   <h1>Making the Most of What You Have</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Making the Most of What You Have</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -665,9 +737,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-overcoming-depression" hidden>
 <section class="page-head">
+  <p class="eyebrow">Overcoming Depression</p>
   <h1>Overcoming Depression</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Overcoming Depression</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -688,9 +762,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-the-believers-mind" hidden>
 <section class="page-head">
+  <p class="eyebrow">The Believer’s Mind</p>
   <h1>The Believer’s Mind</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>The Believer’s Mind</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -711,9 +787,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-tyrant" hidden>
 <section class="page-head">
+  <p class="eyebrow">Tyrant</p>
   <h1>Tyrant</h1>
   <p>Sin as a tyrant</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Tyrant</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -734,9 +812,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="book-why-we-speak-in-tongues" hidden>
 <section class="page-head">
+  <p class="eyebrow">Why We Speak in Tongues</p>
   <h1>Why We Speak in Tongues</h1>
   
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 <section class="section white">
   <div class="book-page">
     <div class="cover" aria-hidden="true"><strong>Why We Speak in Tongues</strong><span>N.A. Tackie-Yarboi</span></div>
@@ -757,9 +837,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="books" hidden>
 <section class="page-head">
+  <p class="eyebrow">Books</p>
   <h1>My books</h1>
   <p>Ten titles on purpose, the mind, money and the life of the Spirit. Choose a book to read more about it.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <ul class="book-grid"><li><a href="#book-the-believers-mind"><div class="cover" aria-hidden="true"><strong>The Believer’s Mind</strong><span>N.A. Tackie-Yarboi</span></div><strong>The Believer’s Mind</strong></a><span>The mind and emotional health</span></li><li><a href="#book-overcoming-depression"><div class="cover" aria-hidden="true"><strong>Overcoming Depression</strong><span>N.A. Tackie-Yarboi</span></div><strong>Overcoming Depression</strong></a><span>The mind and emotional health</span></li><li><a href="#book-fulfilling-your-destiny"><div class="cover" aria-hidden="true"><strong>Fulfilling Your Destiny</strong><span>N.A. Tackie-Yarboi</span></div><strong>Fulfilling Your Destiny</strong></a><span>Purpose and destiny</span></li><li><a href="#book-gods-eternal-purpose"><div class="cover" aria-hidden="true"><strong>God’s Eternal Purpose</strong><span>N.A. Tackie-Yarboi</span></div><strong>God’s Eternal Purpose</strong></a><span>Purpose and destiny</span></li><li><a href="#book-financial-empowerment"><div class="cover" aria-hidden="true"><strong>Financial Empowerment</strong><span>N.A. Tackie-Yarboi</span></div><strong>Financial Empowerment</strong></a><span>Finance and stewardship</span></li><li><a href="#book-making-the-most-of-what-you-have"><div class="cover" aria-hidden="true"><strong>Making the Most of What You Have</strong><span>N.A. Tackie-Yarboi</span></div><strong>Making the Most of What You Have</strong></a><span>Finance and stewardship</span></li><li><a href="#book-dreams-of-the-night"><div class="cover" aria-hidden="true"><strong>Dreams of the Night</strong><span>N.A. Tackie-Yarboi</span></div><strong>Dreams of the Night</strong></a><span>The Holy Spirit and spiritual experience</span></li><li><a href="#book-why-we-speak-in-tongues"><div class="cover" aria-hidden="true"><strong>Why We Speak in Tongues</strong><span>N.A. Tackie-Yarboi</span></div><strong>Why We Speak in Tongues</strong></a><span>The Holy Spirit and spiritual experience</span></li><li><a href="#book-heaven-on-earth"><div class="cover" aria-hidden="true"><strong>Heaven on Earth</strong><span>N.A. Tackie-Yarboi</span></div><strong>Heaven on Earth</strong></a><span>The kingdom on earth</span></li><li><a href="#book-tyrant"><div class="cover" aria-hidden="true"><strong>Tyrant</strong><span>N.A. Tackie-Yarboi</span></div><strong>Tyrant</strong></a><span>Holiness</span></li></ul>
@@ -777,9 +859,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="connect" hidden>
 <section class="page-head">
+  <p class="eyebrow">Connect</p>
   <h1>Follow, visit or write</h1>
   <p>Invitations, prayer requests and enquiries reach me through the church office.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <div class="split">
@@ -803,9 +887,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="gallery" hidden>
 <section class="page-head">
+  <p class="eyebrow">Gallery</p>
   <h1>Gallery</h1>
   <p>Photographs from my life and ministry, from Kokomlemle in 1985 to Black Star Square in 2025.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <p class="lede">Photographs will be added here soon.</p>
@@ -844,8 +930,7 @@ h2 + .year { margin-top: 0; }
   <div class="over-text">
     <p class="scene-label">My story</p>
     <h2>I did not build alone</h2>
-    <p>On 2 June 1985, sixty-two people met for a first service at Kokomlemle in Accra. I started Victory Bible Church International alongside three fellow pastors, and we still lead it together. Today the church has about 250 sanctuaries in more than ten countries.</p>
-    <blockquote>“It’s dangerous to build a church around yourself.”<cite>Asempa FM, October 2025</cite></blockquote>
+    <p class="over-sub">Sixty-two people at a first service in 1985. About 250 sanctuaries today.</p>
     <p><a class="button" href="#biography">Read my story</a></p>
   </div>
 </section>
@@ -889,7 +974,7 @@ h2 + .year { margin-top: 0; }
   <div class="over-text">
     <p class="scene-label">Books</p>
     <h2>Ten books</h2>
-    <p>On purpose, the mind, money and the Spirit. My books carry my teaching beyond the pulpit, from The Believer’s Mind to Heaven on Earth.</p>
+    <p class="over-sub">On purpose, the mind, money and the Spirit.</p>
     <p><a class="button" href="#books">See the books</a></p>
   </div>
 </section>
@@ -903,9 +988,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="messages" hidden>
 <section class="page-head">
+  <p class="eyebrow">Messages</p>
   <h1>Messages</h1>
   <p>My sermons and addresses. More are being added from four decades of teaching.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <h2>Latest from my YouTube channel</h2>
@@ -969,9 +1056,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="ministry" hidden>
 <section class="page-head">
+  <p class="eyebrow">Ministry</p>
   <h1>From 62 people to about 250 sanctuaries</h1>
   <p>Victory Bible Church International began at Kokomlemle, Accra, on 2 June 1985. It now serves congregations on four continents.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <div class="split">
@@ -1078,9 +1167,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="press" hidden>
 <section class="page-head">
+  <p class="eyebrow">Press</p>
   <h1>In the press</h1>
   <p>Interviews, features and news reports about Bishop Tackie-Yarboi and the church he leads.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <div class="split">
@@ -1119,9 +1210,11 @@ h2 + .year { margin-top: 0; }
 </div>
 <div class="pv-page" id="teaching" hidden>
 <section class="page-head">
+  <p class="eyebrow">Teaching</p>
   <h1>Teaching people to fulfil their purpose</h1>
   <p>I am first a teacher. These are the themes I return to, the books I have written and the places to hear me.</p>
 </section>
+<div class="ticker" aria-hidden="true"><div><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i><span>Purpose</span><i>✦</i><span>Heaven on earth</span><i>✦</i><span>The church that solves problems</span><i>✦</i><span>Prosperity as a tool</span><i>✦</i><span>Raising leaders</span><i>✦</i></div></div>
 
 <section class="section white">
   <div class="split">
