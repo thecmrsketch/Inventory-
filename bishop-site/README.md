@@ -19,6 +19,7 @@ The site shows a "Draft for review" bar. Set `DRAFT = false` in `build.mjs` once
 Confirm with the Bishop, his family or the church office:
 
 - [ ] Preferred formal name and style (the church also uses "Rt. Rev. Nii Nabi Nii Apiakai Tackie-Yarboi")
+- [ ] The Biography page, which is written in his voice ("I was born…"). He or his office must approve this text; it was drafted from published sources, and several sentences are his reported words with the quotation marks removed.
 - [ ] Every quotation, checked against the recording or the published page. They were collected from press reports.
 - [ ] The book list. Six titles are on the church's own page; four more (Why We Speak in Tongues, God's Eternal Purpose, Heaven on Earth, Tyrant) come from 2024 press coverage. Add years, covers and where to buy.
 - [ ] Church figures: the site uses about 250 sanctuaries; one 2025 press release says over 500.
