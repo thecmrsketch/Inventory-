@@ -363,7 +363,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 .inner .site-header nav a.pill:hover, .inner .site-header nav a.pill[aria-current="page"] { background: var(--acc); color: #141414; }
 .inner .site-header nav a[aria-current="page"]:not(.pill) { font-style: normal; color: var(--acc); }
 
-.inner .page-head { padding-bottom: clamp(3rem, 7vw, 5.5rem); background: radial-gradient(42% 90% at 100% 0%, rgba(242, 179, 61, 0.2), rgba(242, 179, 61, 0) 70%), var(--bg); }
+.inner .page-head { padding-bottom: clamp(3rem, 7vw, 5.5rem); background: radial-gradient(circle at 100% 0%, rgba(242, 179, 61, 0.2), rgba(242, 179, 61, 0) min(34rem, 85vw)), var(--bg); }
 .inner .page-head::after { display: none; }
 .inner .page-head h1 { font-size: clamp(2.3rem, 5.6vw, 5rem); max-width: 17ch; }
 .inner .page-head p:not(.eyebrow) { color: var(--body); font-size: 1.1rem; }
@@ -379,8 +379,9 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
   @keyframes ticker { to { transform: translateX(-50%); } }
 }
 
-.inner .section.white { background: radial-gradient(38% 60% at 0% 0%, rgba(242, 179, 61, 0.16), rgba(242, 179, 61, 0) 70%), radial-gradient(34% 55% at 100% 100%, rgba(242, 179, 61, 0.2), rgba(242, 179, 61, 0) 70%), var(--soft); }
+.inner .section.white { background: radial-gradient(circle at 0% 0%, rgba(242, 179, 61, 0.14), rgba(242, 179, 61, 0) min(30rem, 80vw)), radial-gradient(circle at 100% 100%, rgba(242, 179, 61, 0.17), rgba(242, 179, 61, 0) min(30rem, 80vw)), var(--soft); }
 .inner .section h2::before { content: ""; display: block; width: 3.5rem; height: 1px; background: var(--acc); margin-bottom: 1.4rem; }
+.inner .prose h2, .inner .prose h3 { color: var(--text); }
 .inner .lede { padding-left: 1.25rem; border-left: 2px solid var(--acc); }
 .inner .button:hover { color: var(--acc); }
 .inner .placeholder { border-color: #55555a; background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.04) 14px 15px), var(--card); }
@@ -497,6 +498,27 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
   .tile-photo, .tile-story, .tile-quote { grid-column: 1 / -1; grid-row: auto; }
   .tile-photo { min-height: 0; aspect-ratio: 4 / 5; }
 }
+
+/* Phone refinements */
+@media (max-width: 860px) {
+  .hero-name { font-size: 8.8vw; white-space: nowrap; }
+  .book-page .after + p { margin-top: 1.25rem; }
+  .card-row.three { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.75rem 0; scrollbar-width: none; }
+  .card-row.three::-webkit-scrollbar { display: none; }
+  .card-row.three > li { flex: 0 0 80%; scroll-snap-align: start; }
+  .card-row.three .message h3 { font-size: 1.1rem; }
+  .actions .button { flex: 1 1 100%; justify-content: space-between; }
+  .era:nth-child(n) { margin-left: 0; }
+  .book-page .cover { max-width: 13rem; }
+  .book-page .button + a, .book-page .button ~ a { display: inline-block; margin-top: 1.25rem; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+  .site-footer li { margin: 0; }
+  .site-footer li a { display: block; padding: 0.4rem 0; }
+  .footer-roundel { width: 5rem; }
+  .footer-name img { width: 13rem; }
+  .ticker { padding: 0.85rem 0; }
+}
 </style></head><body class="home">
 
 <header class="site-header">
@@ -591,7 +613,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-dreams-of-the-night" hidden>
 <section class="page-head">
-  <p class="eyebrow">Dreams of the Night</p>
+  <p class="eyebrow">Books</p>
   <h1>Dreams of the Night</h1>
   
 </section>
@@ -616,7 +638,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-financial-empowerment" hidden>
 <section class="page-head">
-  <p class="eyebrow">Financial Empowerment</p>
+  <p class="eyebrow">Books</p>
   <h1>Financial Empowerment</h1>
   
 </section>
@@ -641,7 +663,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-fulfilling-your-destiny" hidden>
 <section class="page-head">
-  <p class="eyebrow">Fulfilling Your Destiny</p>
+  <p class="eyebrow">Books</p>
   <h1>Fulfilling Your Destiny</h1>
   
 </section>
@@ -666,7 +688,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-gods-eternal-purpose" hidden>
 <section class="page-head">
-  <p class="eyebrow">God’s Eternal Purpose</p>
+  <p class="eyebrow">Books</p>
   <h1>God’s Eternal Purpose</h1>
   
 </section>
@@ -691,7 +713,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-heaven-on-earth" hidden>
 <section class="page-head">
-  <p class="eyebrow">Heaven on Earth</p>
+  <p class="eyebrow">Books</p>
   <h1>Heaven on Earth</h1>
   
 </section>
@@ -716,7 +738,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-making-the-most-of-what-you-have" hidden>
 <section class="page-head">
-  <p class="eyebrow">Making the Most of What You Have</p>
+  <p class="eyebrow">Books</p>
   <h1>Making the Most of What You Have</h1>
   
 </section>
@@ -741,7 +763,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-overcoming-depression" hidden>
 <section class="page-head">
-  <p class="eyebrow">Overcoming Depression</p>
+  <p class="eyebrow">Books</p>
   <h1>Overcoming Depression</h1>
   
 </section>
@@ -766,7 +788,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-the-believers-mind" hidden>
 <section class="page-head">
-  <p class="eyebrow">The Believer’s Mind</p>
+  <p class="eyebrow">Books</p>
   <h1>The Believer’s Mind</h1>
   
 </section>
@@ -791,7 +813,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-tyrant" hidden>
 <section class="page-head">
-  <p class="eyebrow">Tyrant</p>
+  <p class="eyebrow">Books</p>
   <h1>Tyrant</h1>
   <p>Sin as a tyrant</p>
 </section>
@@ -816,7 +838,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 </div>
 <div class="pv-page" id="book-why-we-speak-in-tongues" hidden>
 <section class="page-head">
-  <p class="eyebrow">Why We Speak in Tongues</p>
+  <p class="eyebrow">Books</p>
   <h1>Why We Speak in Tongues</h1>
   
 </section>
@@ -957,7 +979,7 @@ html:has(body.inner) { background: #19191b; scrollbar-color: #555 #19191b; }
 <section class="section">
   <p class="scene-label">Messages</p>
   <h2>Latest from my YouTube channel</h2>
-  <ul class="card-row"><li class="message"><a class="video" href="https://www.youtube.com/watch?v=grzjunlrPfQ"><img src="https://i.ytimg.com/vi/grzjunlrPfQ/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>Sickness is not your Portion</h3><p class="meta">1 December 2026. Introducing the Great Physician.</p></div></li><li class="message"><a class="video" href="https://www.youtube.com/watch?v=_Ao1DbeKCJo"><img src="https://i.ytimg.com/vi/_Ao1DbeKCJo/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>You carry Generational Blessing</h3><p class="meta">25 November 2026. Abraham Blessings &amp; Practices.</p></div></li><li class="message"><a class="video" href="https://www.youtube.com/watch?v=1G9z9kgPvaQ"><img src="https://i.ytimg.com/vi/1G9z9kgPvaQ/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>Witches don’t have any Power</h3><p class="meta">24 November 2026. Deliverance of the Blood.</p></div></li></ul>
+  <ul class="card-row three"><li class="message"><a class="video" href="https://www.youtube.com/watch?v=grzjunlrPfQ"><img src="https://i.ytimg.com/vi/grzjunlrPfQ/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>Sickness is not your Portion</h3><p class="meta">1 December 2026. Introducing the Great Physician.</p></div></li><li class="message"><a class="video" href="https://www.youtube.com/watch?v=_Ao1DbeKCJo"><img src="https://i.ytimg.com/vi/_Ao1DbeKCJo/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>You carry Generational Blessing</h3><p class="meta">25 November 2026. Abraham Blessings &amp; Practices.</p></div></li><li class="message"><a class="video" href="https://www.youtube.com/watch?v=1G9z9kgPvaQ"><img src="https://i.ytimg.com/vi/1G9z9kgPvaQ/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><div><h3>Witches don’t have any Power</h3><p class="meta">24 November 2026. Deliverance of the Blood.</p></div></li></ul>
   <p class="after actions"><a class="button" href="https://www.youtube.com/@bishoptackie-yarboi2420">Visit my channel</a><a class="button quiet" href="#messages">See all messages</a></p>
 </section>
 

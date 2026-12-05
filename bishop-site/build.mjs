@@ -75,7 +75,7 @@ const blocks = {
   messageCards: () => `<ul class="card-row">${messages.filter((m) => m.youtubeId).slice(0, 3).map(messageCard).join('')}</ul>`,
   heroMessage: () => { const v = channel.videos[0]; return `<a class="hero-card" href="https://www.youtube.com/watch?v=${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><strong>${esc(v.title)}</strong><span>${v.date}</span><em>Watch</em></a>`; },
   channelCards: () => `<ul class="card-row three">${channel.videos.map(channelCard).join('')}</ul>`,
-  channelLatest: () => `<ul class="card-row">${channel.videos.slice(0, 3).map(channelCard).join('')}</ul>`,
+  channelLatest: () => `<ul class="card-row three">${channel.videos.slice(0, 3).map(channelCard).join('')}</ul>`,
   latestMessage: () => `<ul class="messages">${messageCard(messages[0])}</ul>`,
   press: () => [...new Set(press.map((p) => p.year))].map((year) => `<h3 class="year">${year}</h3><ul class="press">${press.filter((p) => p.year === year).map((p) => `<li><a href="${p.url}">${p.title}</a><span>${p.outlet}, ${p.date} ${p.year}</span></li>`).join('')}</ul>`).join(''),
   events: () => `<ul class="events-list">${events.map((e) => {
@@ -95,7 +95,7 @@ function render(file, meta, body, navFile = file) {
     .replace(/\{\{(\w+)\}\}/g, (m, name) => (blocks[name] ? blocks[name]() : m));
   const bodyClass = meta.bodyClass || 'inner';
   if (bodyClass === 'inner' && body.includes('<section class="page-head">')) {
-    const label = meta.title.split(' | ')[0];
+    const label = file.startsWith('book-') ? 'Books' : meta.title.split(' | ')[0];
     const words = ['Purpose', 'Heaven on earth', 'The church that solves problems', 'Prosperity as a tool', 'Raising leaders'];
     const run = words.map((w) => `<span>${w}</span><i>✦</i>`).join('');
     body = body
