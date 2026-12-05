@@ -2,7 +2,7 @@
 // jsDelivr CDN, with the right content types. Vercel's CDN caches each response.
 // Used only while the Vercel project is not connected to the repo through Git;
 // once it is, delete this file and the catch-all rewrite in vercel.json.
-const SHA = 'a686cf78c9c01fbe2c57f6164e0b0f929e827896';
+const SHA = '804fde7209ee43ed3bd598224cb7c2e9e3796d82';
 const BASE = 'https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@' + SHA + '/b-gray-pixels/';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8',
   svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', avif: 'image/avif', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
