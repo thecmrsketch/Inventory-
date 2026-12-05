@@ -597,3 +597,19 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
   .ab-portrait { margin-bottom: 28px; }
 }
 @media (max-width: 900px) { .ab-facts, .ab-how, .ab-clients { width: 100%; } }
+
+/* About Brian on white */
+.ab-white { background: #fff; color: #1b1b1d;
+  --bg: #fff; --s2: #f2f2f0; --hi: #0c0c0d; --tx: #1b1b1d; --mu: #55565a; --dim: #76777b;
+  --ln: #e6e6e3; --ln2: #e2e2df; --ln3: #cbcbc7; --ac: #6b7078; }
+.ab-white .ab { padding-bottom: clamp(80px, 10vw, 140px); }
+.ab-white .chap { color: var(--mu); }
+.ab-white .chap i { background: var(--ln3); }
+.ab-white a:hover { color: #000; }
+.ab-white .pill-light { background: #0c0c0d; color: #fff; }
+.ab-white .pill-light:hover { background: #2a2a2d; color: #fff; }
+.ab-white .pill:hover { box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+.ab-white :focus-visible { outline-color: #0c0c0d; }
+.ab-white .ab-img { aspect-ratio: 1; max-width: 560px; background: #fff; border-radius: 4px; }
+.ab-white .ab-img img { object-position: 50% 50%; }
+.ab-white .ab-portrait figcaption { max-width: 560px; }

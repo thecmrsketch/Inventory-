@@ -304,11 +304,11 @@ home = f'''
 <div class="bk-band studio-band">{sband}</div>
 <div class="acts"><a class="pill pill-light" href="#book" data-service="Studio time">Ask about studio time</a><a class="pill pill-line" href="{IG}theblackandwhitestudio_/" target="_blank" rel="noopener">See the studio <span aria-hidden="true">↗</span></a></div>
 </section>
-<section id="about" class="wrap sec ab">
+<section id="about" class="ab-white"><div class="wrap sec ab">
 {chap("05", "About")}
 <div class="ab-grid">
 <figure class="ab-portrait">
-<div class="ab-img">{pic(ABOUT[0][1], "(min-width: 900px) 36vw, 100vw")}</div>
+<div class="ab-img">{pic("bgray-pixels-brian-ankapong-gray-black-and-white-portrait", "(min-width: 900px) 34vw, 100vw")}</div>
 <figcaption><span>Brian Ankapong-Gray</span><span>Accra, Ghana</span></figcaption>
 </figure>
 <div class="ab-body">
@@ -330,7 +330,7 @@ home = f'''
 <div class="acts"><a class="pill pill-light" href="#book">Book a session</a><a class="pill pill-line" href="/gallery">See the work</a></div>
 </div>
 </div>
-</section>
+</div></section>
 {book_section("06")}'''
 P['index.html'] = page('/', 'B Gray Pixels | Fashion, portrait and wedding photography in Accra',
     'B Gray Pixels is Brian Ankapong-Gray’s photography in Accra, Ghana: fashion, portraits and brand work, weddings by Making Memories, reels by Trendy Reels and The Black and White Studio.',
