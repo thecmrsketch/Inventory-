@@ -70,7 +70,7 @@ const blocks = {
     if (!e.when) missing.details.push(`Dates for the event "${e.title}" (src/data/events.json)`);
     return `<li><h3>${e.title}</h3><p class="meta">${e.when || 'Dates to be announced'}. ${e.where}.</p><p>${e.summary}</p></li>`;
   }).join('')}</ul>`,
-  gallery: () => `<ul class="gallery">${gallery.map((g) => `<li><figure>${img(g.file, g.caption, g.ratio).replace('class="photo"', g.cutout ? 'class="photo cutout"' : 'class="photo"')}<figcaption>${g.caption}</figcaption></figure></li>`).join('')}</ul>`,
+  gallery: () => !gallery.length ? '<p class="lede">Photographs will be added here soon.</p>' : `<ul class="gallery">${gallery.map((g) => `<li><figure>${img(g.file, g.caption, g.ratio).replace('class="photo"', g.cutout ? 'class="photo cutout"' : 'class="photo"')}<figcaption>${g.caption}</figcaption></figure></li>`).join('')}</ul>`,
 };
 
 const draftBar = DRAFT

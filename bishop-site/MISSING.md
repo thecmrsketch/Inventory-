@@ -2,7 +2,7 @@
 
 This file is rewritten every time the site is built. It lists every placeholder still showing.
 
-## Photos and covers (20)
+## Photos and covers (11)
 
 Save each file under the exact name shown, then run `node build.mjs`.
 
@@ -17,15 +17,6 @@ Save each file under the exact name shown, then run `node build.mjs`.
 - [ ] `assets/img/book-why-we-speak-in-tongues.jpg` — Cover of Why We Speak in Tongues
 - [ ] `assets/img/book-heaven-on-earth.jpg` — Cover of Heaven on Earth
 - [ ] `assets/img/book-tyrant.jpg` — Cover of Tyrant
-- [ ] `assets/img/gallery-teaching.jpg` — Teaching at Dominion Sanctuary
-- [ ] `assets/img/gallery-with-dora.jpg` — With Rev. Mrs Dora Tackie-Yarboi
-- [ ] `assets/img/gallery-early-years.jpg` — The early years at Kokomlemle
-- [ ] `assets/img/gallery-founding-team.jpg` — The founding pastors
-- [ ] `assets/img/gallery-dominion-sanctuary.jpg` — Dominion Sanctuary, Awoshie
-- [ ] `assets/img/gallery-consecration-2015.jpg` — Consecration of six bishops, November 2015
-- [ ] `assets/img/gallery-korle-bu-2024.jpg` — Donation to Korle Bu Teaching Hospital, May 2024
-- [ ] `assets/img/gallery-black-star-square-2025.jpg` — 40th anniversary thanksgiving, Black Star Square, November 2025
-- [ ] `assets/img/gallery-wonderful-jesus.jpg` — Wonderful Jesus Conference
 
 ## Details (40)
 
