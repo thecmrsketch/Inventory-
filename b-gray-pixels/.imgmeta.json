@@ -520,5 +520,311 @@
    720,
    1440
   ]
+ },
+ "bgray-pixels-gold-editorial-crouch-arm-outstretched": {
+  "alt": "Model in a gold two-piece crouching with one arm stretched out, gold backdrop",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-gold-editorial-seated-floor": {
+  "alt": "Model in gold seated on the floor, legs stretched out, against a gold backdrop",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-gold-editorial-standing-pose": {
+  "alt": "Model in a gold mesh two-piece standing on one leg against a gold backdrop",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-incredible-zigi-bracelet-detail": {
+  "alt": "Black-and-white close detail of a beaded bracelet and white sleeve",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-incredible-zigi-seated-wide": {
+  "alt": "Black-and-white wide portrait of Incredible Zigi seated on a chair",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-black-dress-bench-looking-away": {
+  "alt": "Woman in a black dress seated on a wooden bench, looking off to the side",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-black-dress-bench-full-length": {
+  "alt": "Full-length portrait of a woman in a black dress on a wooden bench, brown backdrop",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-black-dress-leaning-on-bench": {
+  "alt": "Woman in a black dress leaning on a bench, brown backdrop",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-black-dress-standing-portrait": {
+  "alt": "Woman in a fitted black dress standing, hands together, brown backdrop",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-portrait-white-jacket-seated-table": {
+  "alt": "Man in a white jacket seated at a table, chin on hand, on white",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-editorial-feet-up-printed-trousers": {
+  "alt": "Man in printed trousers with his feet up on a wooden box, seated on a chair",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-black-and-white-arms-folded": {
+  "alt": "Black-and-white portrait of a man in glasses with arms folded",
+  "w": 1080,
+  "h": 1347,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-white-jacket-printed-trousers-standing": {
+  "alt": "Man in a white jacket, black tee and printed trousers standing",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-portrait-white-jacket-lapels": {
+  "alt": "Man in tinted glasses holding the lapels of a white jacket, on white",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-editorial-full-length-stride": {
+  "alt": "Full-length shot of a man in a white jacket and printed trousers mid-stride",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-black-and-white-seated-chin-hand": {
+  "alt": "Black-and-white portrait of a man seated, hand at his chin",
+  "w": 1080,
+  "h": 1347,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-portrait-smiling-glasses": {
+  "alt": "Man in glasses smiling, leaning in, white jacket",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-mens-portrait-hands-clasped-table": {
+  "alt": "Man in a white jacket smiling with hands clasped at a white table",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-bespoke-by-keller-seated-full-length": {
+  "alt": "Man in a grey houndstooth tuxedo seated on a folding chair",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-bespoke-by-keller-standing-portrait": {
+  "alt": "Man in a houndstooth tuxedo jacket and bow tie standing, grey backdrop",
+  "w": 1080,
+  "h": 1346,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-maternity-silhouette-embrace": {
+  "alt": "Black-and-white maternity silhouette, partner kissing her forehead",
+  "w": 1080,
+  "h": 1350,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-maternity-couple-playful-studio": {
+  "alt": "Expectant couple laughing together in a light studio",
+  "w": 1080,
+  "h": 1350,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-maternity-holding-scan-photo": {
+  "alt": "Expectant mother standing, holding a scan photo to her bump",
+  "w": 1080,
+  "h": 1351,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-white-dress-curtains-hand-in-hair": {
+  "alt": "Woman in a white dress by sheer curtains, hand in her hair",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-white-dress-curls-close-portrait": {
+  "alt": "Close portrait of a woman with long curls and gold bangles",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-beach-dusk-lying-on-sand": {
+  "alt": "Woman in a cream dress lying on the sand at dusk",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-beach-sunset-lying-on-sand-smiling": {
+  "alt": "Woman lying on the sand at sunset, smiling, sea behind",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-gold-gown-by-the-curtains": {
+  "alt": "Woman in a gold and rust gown standing by curtains",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-gold-gown-lattice-screen": {
+  "alt": "Woman in a gold gown leaning on a dark lattice screen",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-gold-gown-lounge-standing": {
+  "alt": "Woman in a layered gold gown standing in a styled lounge",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-leopard-print-floor-pose-profile": {
+  "alt": "Woman in leopard print posed on a red floor, in profile",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-leopard-print-hands-at-chin": {
+  "alt": "Beauty portrait in leopard print, hands at her chin, deep red backdrop",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-leopard-print-chair-lean": {
+  "alt": "Woman in leopard print leaning on a chair, deep red backdrop",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
+ },
+ "bgray-pixels-leopard-print-hand-at-neck": {
+  "alt": "Close portrait in leopard print, hand at her neck, deep red backdrop",
+  "w": 1080,
+  "h": 1440,
+  "sizes": [
+   720,
+   1440
+  ]
  }
 }

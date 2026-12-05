@@ -4,7 +4,7 @@
 import sys, os, json, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from manifest import PHOTO, HERO, WED, REELS, STUDIO, ABOUT, CATS, WED_EXTRA
+from manifest import PHOTO, HERO, WED, REELS, STUDIO, ABOUT, CATS, WED_EXTRA, GAL_EXTRA
 ROOT = os.path.dirname(HERE) + '/'
 SITE = 'https://b-gray-pixels.vercel.app'
 META = json.load(open(ROOT + '.imgmeta.json'))
@@ -324,15 +324,32 @@ P['index.html'] = page('/', 'B Gray Pixels | Fashion, portrait and wedding photo
     home, home=True)
 
 # ================= Gallery
-gitems = ''.join(f'<figure class="g-item reveal">{ph(s, "(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 46vw", i < 4, "ph zoom")}</figure>' for i, (_, s, _) in enumerate(PHOTO + CLEAN_WED))
+SHOOT_CAT = {'DdW7h0BjIk1': 'Fashion', 'DTuiFKFDb4C': 'Portraits', 'DHoT4YvIUDR': 'Birthdays', 'DS-T33SDE7x': 'Portraits',
+             'DTSLW10DGtl': 'Fashion', 'DaFBjIMDKZ3': 'Maternity', 'DbOWB4qDJC1': 'Birthdays', 'DbU2N6TDFcv': 'Fashion',
+             'Dc3uX9yDEHf': 'Birthdays', 'Dd4HvFMDH-O': 'Weddings', 'DgN4mUCCAdi': 'Weddings', '___makingmemories': 'Weddings',
+             'DfvEIH2DSq7': 'Fashion', 'b.gray.pixels': 'Fashion'}
+def shoot_of(src): return src.rsplit('-', 1)[0]
+pool, seen = {}, set()
+for src, slug, _ in PHOTO + HERO + CLEAN_WED + WED_EXTRA + GAL_EXTRA:
+    if slug in seen or shoot_of(src) not in SHOOT_CAT: continue
+    seen.add(slug); pool.setdefault(shoot_of(src), []).append(slug)
+order, queues = [], [list(v) for v in pool.values()]
+while any(queues):
+    for q in queues:
+        if q: order.append((q.pop(0)))
+GCAT = {slug: SHOOT_CAT[shoot_of(src)] for src, slug, _ in PHOTO + HERO + CLEAN_WED + WED_EXTRA + GAL_EXTRA if shoot_of(src) in SHOOT_CAT}
+def gtile(i, sl):
+    html_ = ph(sl, "(min-width: 1600px) 19vw, (min-width: 1100px) 24vw, (min-width: 700px) 32vw, 48vw", i < 8, "ph zoom")
+    return '<figure class="g-item">' + html_.replace('data-cat="' + cat(sl) + '"', 'data-cat="' + GCAT[sl] + '"') + '</figure>'
+gitems = ''.join(gtile(i, sl) for i, sl in enumerate(order))
 P['gallery.html'] = page('/gallery', 'Photography gallery | B Gray Pixels, Accra',
     'The full B Gray Pixels gallery: portraits, fashion, birthday, maternity and wedding photography by Brian Ankapong-Gray in Accra.',
     f'''<section class="wrap g-head">
 <h1 class="h2">The <em>gallery.</em></h1>
-<div class="sec-head g-tools"><p class="sub">Portraits, fashion, celebrations and weddings. Tap any photograph to see it large.</p>
+<div class="sec-head g-tools"><p class="sub">{len(order)} photographs: portraits, fashion, celebrations and weddings. Tap any one to see it large.</p>
 <div class="ftabs" role="group" aria-label="Filter photos">{"".join(f'<button type="button" class="ftab gf" data-f="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ["All", "Portraits", "Fashion", "Birthdays", "Maternity", "Weddings"])}</div></div>
 </section>
-<section class="wrap g-wall-wrap"><div class="g-wall">{gitems.replace('data-cat="Portraits">', 'data-cat="Portraits">') }</div></section>
+<section class="g-wall-wrap"><div class="g-wall g-wall-wide">{gitems.replace('data-cat="Portraits">', 'data-cat="Portraits">') }</div></section>
 <section class="wrap sec sec-last g-cta"><h2 class="h2">Like what you see? <em>Book a session.</em></h2><div class="acts"><a class="pill pill-light" href="/book">Book a session</a><a class="pill pill-line" href="{IG}b.gray.pixels/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div></section>''')
 # wedding photos in the gallery belong to the Weddings filter
 for _, s, _ in CLEAN_WED:
@@ -351,7 +368,7 @@ steps_html = ''.join(f'''<li class="w-step reveal"><span class="w-step-img">{ph(
 <span class="w-step-n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d, x) in enumerate(steps))
 feat = ['Dd4HvFMDH-O-1', 'Dd4HvFMDH-O-7', 'Dd4HvFMDH-O-9', 'Dd4HvFMDH-O-3', 'Dd4HvFMDH-O-10']
 feat_html = ''.join(f'<figure class="wf wf{i+1}">{ph(W(x), "(min-width: 900px) 33vw, 50vw" if i else "(min-width: 900px) 50vw, 100vw", False, "ph zoom")}</figure>' for i, x in enumerate(feat))
-wall = ['Dd4HvFMDH-O-6', '___makingmemories-6', 'Dd4HvFMDH-O-2', '___makingmemories-4', 'Dd4HvFMDH-O-8', '___makingmemories-3',
+wall = ['Dd4HvFMDH-O-6', '___makingmemories-6', 'Dd4HvFMDH-O-2', 'Dd4HvFMDH-O-8', '___makingmemories-3',
         'Dd4HvFMDH-O-4', '___makingmemories-2', 'Dd4HvFMDH-O-5']
 wall_html = ''.join(f'<figure class="g-item reveal">{ph(W(x), "(min-width: 1100px) 31vw, 46vw", False, "ph zoom")}</figure>' for x in wall)
 wbook = book_section('05').replace('value="Portraits" checked', 'value="Portraits"').replace('value="Wedding"', 'value="Wedding" checked')
@@ -381,6 +398,15 @@ P['weddings.html'] = page('/weddings', 'Wedding photography in Accra | Making Me
 {chap("02", "The day")}
 <h2 class="h2 reveal w-h">From the first look <em>to the last dance.</em></h2>
 <ol class="w-steps">{steps_html}</ol>
+</section>
+<section class="w-spot">
+<div class="w-spot-img">{ph(W('___makingmemories-4'), "(min-width: 900px) 58vw, 100vw", False, "ph")}</div>
+<div class="w-spot-txt">
+<p class="eyebrow">Traditional weddings</p>
+<h2 class="h2xl reveal">Gold, kente <em>and every bead.</em></h2>
+<p>For the engagement and the traditional ceremony: the kente, the beadwork and the gold, lit so every detail holds and the bride still owns the frame.</p>
+<div class="acts"><a class="pill pill-light" href="#book">Check your date</a></div>
+</div>
 </section>
 <section class="wrap sec">
 {chap("03", "Featured")}

@@ -517,3 +517,31 @@ legend { font-size: 13px; color: var(--mu); margin-bottom: 10px; padding: 0; }
 .cal-clear { background: none; border: 0; color: var(--mu); font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--ln3); padding: 2px 0; }
 .cal-picked #datebox { align-items: flex-start; }
 @media (max-width: 700px) { .cal-wrap { grid-template-columns: 1fr; } }
+
+/* Galleries: an even grid of same-size frames. Replaces the column layout,
+   which Safari leaves with an empty gap at the top of a column. */
+.g-wall { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+.g-item { margin: 0; break-inside: auto; }
+.g-item .ph { aspect-ratio: 4 / 5; }
+.g-item .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+@media (max-width: 700px) { .g-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
+
+/* The gallery page uses the whole screen */
+.g-wall-wrap { padding: 0 clamp(12px, 2.2vw, 40px); }
+.g-wall-wide { max-width: 2200px; margin: 0 auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: clamp(6px, .7vw, 12px); }
+@media (min-width: 1600px) { .g-wall-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .g-wall-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.g-wall-wide .ph { border-radius: 3px; }
+
+/* Weddings: spotlight on one photograph */
+.w-spot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; margin-top: clamp(80px, 10vw, 140px); background: #121214; }
+.w-spot-img .ph { height: 100%; min-height: min(92vh, 980px); border-radius: 0; cursor: zoom-in; }
+.w-spot-img .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.w-spot-txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 88px); }
+.w-spot-txt .eyebrow { margin-bottom: 18px; color: var(--ac); }
+.w-spot-txt .h2xl { margin-bottom: 22px; }
+.w-spot-txt p:not(.eyebrow) { color: var(--mu); max-width: 30em; font-size: clamp(16px, 1.3vw, 18px); }
+@media (max-width: 900px) {
+  .w-spot { grid-template-columns: 1fr; }
+  .w-spot-img .ph { min-height: 0; aspect-ratio: 3 / 4; }
+}
