@@ -13,6 +13,18 @@ FORM = 'https://forms.gle/oUj2tc1qLAAHU4TH8'
 IG = 'https://www.instagram.com/'
 TT = 'https://www.tiktok.com/@iambgray564'
 e = html.escape
+
+# ---- Arranger: content/order.json holds the owner's chosen order per section (written by tools/apply_order.py).
+ORDER_FILE = ROOT + 'content/order.json'
+ORDER = json.load(open(ORDER_FILE)) if os.path.exists(ORDER_FILE) else {}
+ARRANGE = []   # sections shown on /arrange, filled in below as each list is built
+def arranged(key, default):
+    """Return default re-ordered by ORDER[key]; ids it doesn't know are dropped, new ones go to the end."""
+    want = [x for x in ORDER.get(key, []) if x in default]
+    return want + [x for x in default if x not in want]
+def arrange_section(key, title, hint, ids, label, top=0, top_label=''):
+    ARRANGE.append({'id': key, 'title': title, 'hint': hint, 'top': top, 'topLabel': top_label,
+                    'items': [{'id': i, 'img': f'/img/{i}-720.jpg', 'label': label(i)} for i in ids]})
 def cat(s): return CATS.get(s.replace('bgray-pixels-', ''), 'Portraits')
 
 CLIENTS = ['Incredible Zigi', 'Glitz Africa Fashion Show', 'Fashion Fivar', 'Bespoke by Keller', 'BVEY Space', 'Luxe Hair by ET']
@@ -205,10 +217,13 @@ rows = ''.join(f'''<li><a class="nm-row{" on" if i == 0 else ""}" href="{u}" dat
 <span class="nm-body"><span class="nm-t">{t}</span><span class="nm-d">{d}</span></span>
 <span class="nm-go"><span class="nm-go-l">{l}</span>{ARROW}</span></a></li>''' for i, (u, t, d, s, l) in enumerate(NAMES))
 # portfolio spread: one big, three small, then the gallery tile
-sp = [PHOTO[1][1], PHOTO[10][1], PHOTO[6][1], PHOTO[4][1]]
+_pdef = [PHOTO[i][1] for i in (1, 10, 6, 4, 2)]
+PORT = arranged('portfolio', _pdef + [x for _, x, _ in PHOTO if x not in _pdef])
+arrange_section('portfolio', 'Home page portfolio', 'The first 4 fill the big spread on the home page; number 5 sits behind “See the full gallery”. The filter tabs follow this order too.', PORT, cat, 5, 'shown on the home page')
+sp = PORT[:4]
 spread = ''.join(f'<figure class="pf{" big" if i == 0 else ""}">{ph(s, "(min-width: 900px) 50vw, 100vw" if i == 0 else "(min-width: 900px) 25vw, 50vw", False, "ph zoom")}</figure>' for i, s in enumerate(sp))
-spread += f'<a class="pf more" href="/gallery">{pic(PHOTO[2][1], "25vw")}<b>See the full gallery</b><span>{len(PHOTO)} photographs <i aria-hidden="true">→</i></span></a>'
-pdata = json.dumps([{'s': s, 'c': cat(s), 'a': META[s]['alt'], 'w': dims(s)[0], 'h': dims(s)[1], 'sw': dims(s)[2]} for _, s, _ in PHOTO], ensure_ascii=False)
+spread += f'<a class="pf more" href="/gallery">{pic(PORT[4], "25vw")}<b>See the full gallery</b><span>{len(PHOTO)} photographs <i aria-hidden="true">→</i></span></a>'
+pdata = json.dumps([{'s': s, 'c': cat(s), 'a': META[s]['alt'], 'w': dims(s)[0], 'h': dims(s)[1], 'sw': dims(s)[2]} for s in PORT], ensure_ascii=False)
 ftabs = ''.join(f'<button type="button" class="ftab" data-f="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ['All', 'Portraits', 'Fashion', 'Birthdays', 'Maternity'])
 wph = ''.join(f'<figure class="hs-ph">{ph(s, "(min-width: 900px) 22vw, 50vw", False, "ph")}</figure>' for s in (WED[6][1], WED[9][1], WED[5][1], WED[8][1]))
 cover = [('Bridal prep', 'Hair, make-up, the dress and the people in the room.'),
@@ -242,6 +257,8 @@ hero_cols = ''.join(
 RL = [('A birthday portrait', 'Portrait reel', REELS[0][1]), ('Hairday and Beauty Bar', 'Salon', REELS[1][1]),
       ('Luxe Hair by ET', 'Salon', REELS[2][1]), ('BVEY Space', 'Creative studio', REELS[3][1]),
       ('Talensi', 'Storefront', REELS[4][1]), ('A traditional ceremony', 'Event', REELS[5][1])]
+RL = [next(r for r in RL if r[2] == i) for i in arranged('reels', [r[2] for r in RL])]
+arrange_section('reels', 'Trendy Reels', 'The order the reel covers play in the phone screen, and the list beside it.', [r[2] for r in RL], lambda i: next(r[0] for r in RL if r[2] == i), 1, 'plays first')
 rl_screens = ''.join(f'<figure class="rl-s{" on" if i == 0 else ""}" data-i="{i}">{pic(sl, "(min-width: 900px) 360px, 80vw")}</figure>' for i, (_, _, sl) in enumerate(RL))
 rl_bars = ''.join('<span><i></i></span>' for _ in RL)
 rl_list = ''.join(f'<li><a class="rl-it{" on" if i == 0 else ""}" href="{IG}_trendyreels/" target="_blank" rel="noopener" data-i="{i}"><span class="rl-t">{t}</span><span class="rl-k">{k}</span></a></li>' for i, (t, k, _) in enumerate(RL))
@@ -364,6 +381,9 @@ order, queues = [], [list(v) for v in pool.values()]
 while any(queues):
     for q in queues:
         if q: order.append((q.pop(0)))
+GCAT_ = {slug: SHOOT_CAT[shoot_of(src)] for src, slug, _ in PHOTO + HERO + CLEAN_WED + WED_EXTRA + GAL_EXTRA if shoot_of(src) in SHOOT_CAT}
+order = arranged('gallery', order)
+arrange_section('gallery', 'Gallery page', 'The order on /gallery. Filters keep this same order.', order, lambda i: GCAT_.get(i, ''), 10, 'above the fold on a laptop')
 GCAT = {slug: SHOOT_CAT[shoot_of(src)] for src, slug, _ in PHOTO + HERO + CLEAN_WED + WED_EXTRA + GAL_EXTRA if shoot_of(src) in SHOOT_CAT}
 def gtile(i, sl):
     html_ = ph(sl, "(min-width: 1600px) 19vw, (min-width: 1100px) 24vw, (min-width: 700px) 32vw, 48vw", i < 8, "ph zoom")
@@ -397,7 +417,9 @@ feat = ['Dd4HvFMDH-O-1', 'Dd4HvFMDH-O-7', 'Dd4HvFMDH-O-9', 'Dd4HvFMDH-O-3', 'Dd4
 feat_html = ''.join(f'<figure class="wf wf{i+1}">{ph(W(x), "(min-width: 900px) 33vw, 50vw" if i else "(min-width: 900px) 50vw, 100vw", False, "ph zoom")}</figure>' for i, x in enumerate(feat))
 wall = ['Dd4HvFMDH-O-6', '___makingmemories-6', 'Dd4HvFMDH-O-2', 'Dd4HvFMDH-O-8', '___makingmemories-3',
         'Dd4HvFMDH-O-4', '___makingmemories-2', 'Dd4HvFMDH-O-5']
-wall_html = ''.join(f'<figure class="g-item reveal">{ph(W(x), "(min-width: 1100px) 31vw, 46vw", False, "ph zoom")}</figure>' for x in wall)
+wall = arranged('weddings', [W(x) for x in wall])
+arrange_section('weddings', 'Weddings page gallery', 'The “More from Making Memories” gallery on /weddings.', wall, lambda i: 'Wedding', 3, 'first row')
+wall_html = ''.join(f'<figure class="g-item reveal">{ph(x, "(min-width: 1100px) 31vw, 46vw", False, "ph zoom")}</figure>' for x in wall)
 wbook = book_section('05').replace('value="Portraits" checked', 'value="Portraits"').replace('value="Wedding"', 'value="Wedding" checked')
 import re as _re
 wbook = _re.sub(r'<div class="bk-band">.*?</div>\n', '', wbook, count=1, flags=_re.S)
@@ -456,6 +478,7 @@ P['book.html'] = page('/book', 'Book a session | B Gray Pixels, Accra',
 P['404.html'] = page('/404', 'Page not found | B Gray Pixels', 'This page does not exist.',
     '<section class="wrap sec sec-last sec-first"><h1 class="h2">Page <em>not found.</em></h1><p class="sub">That address does not match a page on this site.</p><div class="acts"><a class="pill pill-light" href="/">Go to the home page</a></div></section>', noindex=True)
 
+json.dump({'site': 'B Gray Pixels', 'sections': ARRANGE}, open(ROOT + 'arrange-data.json', 'w'), ensure_ascii=False, indent=1)
 for n, d in P.items():
     open(ROOT + n, 'w').write(d)
 for old in ('photography.html', 'reels.html', 'studio.html', 'about.html'):

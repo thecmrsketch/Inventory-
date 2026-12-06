@@ -39,3 +39,18 @@ text changes just edit the HTML directly.
 While the Vercel project is not connected to this repo, `api/site.js` serves
 the pages from a pinned commit; update the commit ID in it and in
 `vercel.json` when deploying a change.
+
+## Arranging photos
+
+`/arrange` is a private page (not linked, hidden from search) where the owner drags
+photos into order for each section: home portfolio, gallery, weddings and reels. **Done ·
+copy order** copies the order as text; paste it to Claude and say "apply this order".
+
+To apply it by hand: save the text to a file, then
+
+    python3 tools/apply_order.py . pasted.txt
+    python3 tools/build.py
+
+`apply_order.py` writes `content/order.json`; `build.py` reads it and regenerates
+`arrange-data.json`. The same kit, with setup instructions for other portfolio sites,
+lives in `.claude/skills/portfolio-arranger/`.

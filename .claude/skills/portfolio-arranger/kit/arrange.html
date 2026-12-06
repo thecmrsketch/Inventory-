@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrange the site</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/arrange.css">
+</head>
+<body>
+<!-- Private helper page: not linked from the site, not in the sitemap, hidden from search.
+     It reads /arrange-data.json, lets the owner drag photos into a new order per section,
+     and copies that order as text to paste to Claude. -->
+<header>
+<div class="bar">
+<h1 id="title">Arrange the site</h1>
+<div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+<div class="acts">
+<button type="button" id="reset">Undo changes</button>
+<button type="button" class="p" id="done">Done · copy order</button>
+</div>
+<p class="hint">Drag a photo to move it (phone or iPad: press, hold, then drag). Tap ↑ to send a photo to the front. Switch sections with the tabs; changes in every section are kept until you copy.</p>
+</div>
+<div class="sub">
+<div class="filters" id="filters" aria-label="Show"></div>
+<span id="changed"></span>
+</div>
+</header>
+<main>
+<p class="legend" id="legend"></p>
+<div class="grid" id="grid"></div>
+</main>
+<dialog id="dlg">
+<h2>Your new order</h2>
+<p class="dlg-p">It has been copied. Paste it into your chat with Claude and say “apply this order”. If copying didn't work, select all the text below and copy it.</p>
+<textarea id="out" readonly></textarea>
+<p id="msg"></p>
+<div class="row"><button type="button" class="p" id="copy">Copy again</button><button type="button" id="close">Close</button></div>
+</dialog>
+<script src="/arrange.js" defer></script>
+</body>
+</html>
