@@ -4,7 +4,7 @@
 // served exactly as built. /any-page?preview=1 shows the unpublished draft, to a logged-in admin only.
 // With LOCAL_SITE set (tools/dev.js) files are read from disk instead of jsDelivr.
 const fs = require('fs'), path = require('path');
-const SHA = '864337e496851ffd2b2e83d5d6116fd674d831ca';
+const SHA = '9586c3f97577239eed2f279427924fe0e029f30c';
 const BASE = 'https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@' + SHA + '/b-gray-pixels/';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8',
   svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', avif: 'image/avif', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2', json: 'application/json; charset=utf-8' };
