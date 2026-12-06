@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · B Gray Pixels</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/admin/admin.css?v=1">
+</head>
+<body>
+
+<!-- Log in -->
+<main id="login" class="login" hidden>
+  <form id="loginform" class="login-card" autocomplete="on">
+    <span class="login-logo">B<i></i>Gray<i></i>Pixels</span>
+    <h1>Admin</h1>
+    <p class="muted">Upload, arrange and remove the photos and reels on the website.</p>
+    <input type="text" name="username" value="B Gray Pixels" autocomplete="username" hidden>
+    <label class="field"><span>Password</span><input type="password" name="password" id="pw" autocomplete="current-password" required></label>
+    <p class="err" id="loginerr" role="alert" hidden></p>
+    <button class="btn light wide" id="loginbtn">Log in</button>
+  </form>
+  <p class="muted small" id="notready" hidden>The admin isn’t switched on yet: the password and storage still need to be set up on Vercel.</p>
+</main>
+
+<!-- App -->
+<div id="app" hidden>
+<header class="top">
+  <div class="top-in">
+    <a href="/" class="brand" target="_blank" rel="noopener" aria-label="Open the website">B<i></i>Gray<i></i>Pixels</a>
+    <nav class="tabs" role="tablist" aria-label="What to manage">
+      <button role="tab" data-tab="photos" aria-selected="true">Photos <b id="n-photos"></b></button>
+      <button role="tab" data-tab="reels" aria-selected="false">Reels <b id="n-reels"></b></button>
+    </nav>
+    <div class="top-actions">
+      <span class="status" id="status" aria-live="polite"></span>
+      <a class="btn line" id="previewbtn" href="/?preview=1" target="_blank" rel="noopener">Preview</a>
+      <button class="btn light" id="publishbtn" disabled>Publish</button>
+      <button class="iconbtn" id="morebtn" aria-label="More" aria-haspopup="menu" aria-expanded="false">⋯</button>
+      <div class="menu" id="moremenu" role="menu" hidden>
+        <button role="menuitem" id="undobtn">Go back to the previous live version</button>
+        <button role="menuitem" id="discardbtn">Discard unpublished changes</button>
+        <button role="menuitem" id="logoutbtn">Log out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<!-- Photos -->
+<section class="panel" id="tab-photos" role="tabpanel">
+  <div class="bar">
+    <div class="chips" id="cats" aria-label="Show category"></div>
+    <div class="bar-r"><button class="btn line selbtn" data-sel="photos">Select</button>
+    <label class="btn light add"><input type="file" id="photofiles" accept="image/*" multiple hidden>+ Add photos</label></div>
+  </div>
+  <p class="hint" id="photohint"></p>
+  <div class="grid photos" id="photogrid"></div>
+</section>
+
+<!-- Reels -->
+<section class="panel" id="tab-reels" role="tabpanel" hidden>
+  <div class="bar">
+    <p class="hint flat">Trendy Reels on the home page: the covers play in the phone screen in this order, with the titles listed beside it. Each one links to Instagram.</p>
+    <div class="bar-r"><button class="btn line selbtn" data-sel="reels">Select</button><button class="btn light add" id="addreel">+ Add a reel</button></div>
+  </div>
+  <div class="grid reels" id="reelgrid"></div>
+</section>
+
+<!-- Shown while selecting several items -->
+<div class="selbar" id="selbar" hidden role="toolbar" aria-label="Selected items">
+  <span id="selcount">0 selected</span>
+  <button class="btn line sm" id="sel-all">Select all</button>
+  <button class="btn line sm" id="sel-hide">Hide</button>
+  <button class="btn line sm" id="sel-show">Show</button>
+  <label class="selmove" id="sel-movewrap"><span>Move to</span><select id="sel-move"><option value="">Category…</option></select></label>
+  <button class="btn danger sm" id="sel-del">Delete</button>
+  <button class="btn light sm" id="sel-done">Done</button>
+</div>
+
+<div class="drop" id="drop" hidden><div>Drop photos to add them</div></div>
+
+<!-- Upload progress -->
+<aside class="queue" id="queue" hidden aria-live="polite">
+  <div class="q-head"><b id="q-title">Uploading</b><button class="iconbtn sm" id="q-close" aria-label="Hide">✕</button></div>
+  <ul id="q-list"></ul>
+</aside>
+</div>
+
+<!-- Dialogs -->
+<dialog id="dlg-photo" class="sheet">
+  <form method="dialog" class="sheet-in">
+    <div class="sheet-media"><img id="ph-img" alt=""></div>
+    <div class="sheet-body">
+      <div class="sheet-head"><h2>Photo</h2><button class="iconbtn" value="cancel" aria-label="Close">✕</button></div>
+      <label class="field"><span>Category</span><select id="ph-cat"></select></label>
+      <label class="field"><span>Description <i>read aloud to blind visitors and used by Google</i></span><textarea id="ph-alt" rows="3" maxlength="300"></textarea></label>
+      <label class="check"><input type="checkbox" id="ph-hidden"> Hide from the website (keep it here)</label>
+      <div class="row">
+        <button type="button" class="btn line sm" id="ph-top">Move to the start</button>
+        <button type="button" class="btn line sm" id="ph-end">Move to the end</button>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn danger sm" id="ph-del">Delete</button>
+        <button type="button" class="btn light" id="ph-save">Done</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-addphotos" class="small">
+  <form method="dialog" class="dlg-in">
+    <h2 id="ap-title">Add photos</h2>
+    <label class="field"><span>Category</span><select id="ap-cat"></select></label>
+    <fieldset class="field"><legend>Where</legend>
+      <label class="check"><input type="radio" name="ap-where" value="start" checked> At the start (seen first)</label>
+      <label class="check"><input type="radio" name="ap-where" value="end"> At the end</label>
+    </fieldset>
+    <p class="muted small">Big files are fine: they’re resized for the web and camera details (like location) are removed.</p>
+    <div class="dlg-foot"><button class="btn line" value="cancel">Cancel</button><button class="btn light" value="ok" id="ap-ok">Upload</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-reel" class="small wide">
+  <form method="dialog" class="dlg-in">
+    <h2 id="rl-title">Add a reel</h2>
+    <div class="reel-edit">
+      <div class="cover-prev"><img id="rl-coverimg" alt="" hidden><div class="reel-empty" id="rl-empty">Choose a cover picture</div></div>
+      <div class="reel-fields">
+        <label class="field"><span>Cover picture <i>vertical (9:16) looks best, like a still from the reel</i></span><input type="file" id="rl-cover" accept="image/*"></label>
+        <label class="field"><span>Title</span><input id="rl-name" maxlength="140" placeholder="For example: Luxe Hair by ET"></label>
+        <label class="field"><span>Type <i>shown under the title</i></span><input id="rl-kind" maxlength="40" list="rl-kinds" placeholder="Salon, Event, Brand…"><datalist id="rl-kinds"></datalist></label>
+        <label class="field"><span>Instagram link <i>optional; without one it opens the Trendy Reels page</i></span><input id="rl-ig" inputmode="url" placeholder="https://www.instagram.com/reel/…"></label>
+        <label class="check"><input type="checkbox" id="rl-hidden"> Hide from the website</label>
+      </div>
+    </div>
+    <p class="err" id="rl-err" role="alert" hidden></p>
+    <div class="dlg-foot"><button type="button" class="btn danger sm" id="rl-del" hidden>Delete</button><span class="sp"></span><button class="btn line" value="cancel">Cancel</button><button type="button" class="btn light" id="rl-ok">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-confirm" class="small">
+  <form method="dialog" class="dlg-in">
+    <h2 id="cf-title"></h2>
+    <div id="cf-body" class="muted"></div>
+    <div class="dlg-foot"><button class="btn line" value="cancel">Cancel</button><button class="btn light" value="ok" id="cf-ok">OK</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="/admin/admin.js?v=1"></script>
+</body>
+</html>

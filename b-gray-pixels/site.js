@@ -126,12 +126,13 @@
   const data = document.getElementById('photos'), grid = document.getElementById('gallery');
   if (data && grid) {
     const P = JSON.parse(data.textContent);
-    const pic = (p, sizes) => `<picture><source type="image/avif" srcset="/img/${p.s}-720.avif ${p.sw}w, /img/${p.s}-1440.avif ${p.w}w" sizes="${sizes}"><img src="/img/${p.s}-720.jpg" srcset="/img/${p.s}-720.jpg ${p.sw}w, /img/${p.s}-1440.jpg ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${p.a.replace(/"/g, '&quot;')}" decoding="async"></picture>`;
+    const q = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');   // p.s is the photo's address without the size suffix
+    const pic = (p, sizes) => `<picture><source type="image/avif" srcset="${q(p.s)}-720.avif ${p.sw}w, ${q(p.s)}-1440.avif ${p.w}w" sizes="${sizes}"><img src="${q(p.s)}-720.jpg" srcset="${q(p.s)}-720.jpg ${p.sw}w, ${q(p.s)}-1440.jpg ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${q(p.a)}" decoding="async"></picture>`;
     const more = grid.querySelector('.more').outerHTML;
     document.querySelectorAll('#filters .ftab').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#filters .ftab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       const f = b.dataset.f, own = f === 'All' ? P : P.filter(p => p.c === f), pick = own.concat(P.filter(p => !own.includes(p))).slice(0, 4);   // never leave a gap
-      grid.innerHTML = pick.map((p, i) => `<figure class="pf${i === 0 ? ' big' : ''}"><a class="ph zoom" href="/img/${p.s}-1440.jpg" data-avif="/img/${p.s}-1440.avif" data-cat="${p.c}">${pic(p, i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw')}</a></figure>`).join('') + more.replace('href="/gallery"', 'href="/gallery#' + f.toLowerCase() + '"');
+      grid.innerHTML = pick.map((p, i) => `<figure class="pf${i === 0 ? ' big' : ''}"><a class="ph zoom" href="${q(p.s)}-1440.jpg" data-avif="${q(p.s)}-1440.avif" data-cat="${q(p.c)}">${pic(p, i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw')}</a></figure>`).join('') + more.replace('href="/gallery"', 'href="/gallery#' + f.toLowerCase() + '"');
     }));
   }
 

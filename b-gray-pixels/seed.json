@@ -1,0 +1,644 @@
+{
+ "photos": [
+  {
+   "id": "bgray-pixels-incredible-zigi-black-and-white-portrait",
+   "src": "/img/bgray-pixels-incredible-zigi-black-and-white-portrait",
+   "w": 1440,
+   "h": 1795,
+   "cat": "Portraits",
+   "alt": "Black-and-white portrait of Incredible Zigi in a white tank top and chains, arms folded"
+  },
+  {
+   "id": "bgray-pixels-beach-sunset-birthday-shoot-ghana",
+   "src": "/img/bgray-pixels-beach-sunset-birthday-shoot-ghana",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in a cream crochet dress lying on the sand at sunset, palm trees behind"
+  },
+  {
+   "id": "bgray-pixels-gold-and-rust-gown-bvey-space",
+   "src": "/img/bgray-pixels-gold-and-rust-gown-bvey-space",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Woman in a layered gold and rust gown, arm raised, in a styled living room set"
+  },
+  {
+   "id": "bgray-pixels-maternity-silhouette-black-and-white",
+   "src": "/img/bgray-pixels-maternity-silhouette-black-and-white",
+   "w": 1440,
+   "h": 1802,
+   "cat": "Maternity",
+   "alt": "Black-and-white maternity silhouette of a couple touching noses, holding a scan photo"
+  },
+  {
+   "id": "bgray-pixels-birthday-portrait-black-dress-brown-backdrop",
+   "src": "/img/bgray-pixels-birthday-portrait-black-dress-brown-backdrop",
+   "w": 1440,
+   "h": 1795,
+   "cat": "Birthdays",
+   "alt": "Woman in a black dress reclining on a wooden bench against a brown backdrop"
+  },
+  {
+   "id": "bgray-pixels-gold-editorial-afro-portrait-accra",
+   "src": "/img/bgray-pixels-gold-editorial-afro-portrait-accra",
+   "w": 1440,
+   "h": 1920,
+   "cat": "Fashion",
+   "alt": "Model with a full afro in a gold mesh two-piece, posed against a warm gold backdrop"
+  },
+  {
+   "id": "bgray-pixels-black-and-white-mens-portrait-glasses",
+   "src": "/img/bgray-pixels-black-and-white-mens-portrait-glasses",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Black-and-white close portrait of a bearded man in glasses and a white jacket"
+  },
+  {
+   "id": "bgray-pixels-bespoke-by-keller-houndstooth-tuxedo",
+   "src": "/img/bgray-pixels-bespoke-by-keller-houndstooth-tuxedo",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Fashion",
+   "alt": "Close portrait of a bearded man in a houndstooth tuxedo jacket and bow tie"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-beauty-portrait-red",
+   "src": "/img/bgray-pixels-leopard-print-beauty-portrait-red",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Beauty portrait of a woman in leopard print, hand at her chin, against deep red"
+  },
+  {
+   "id": "bgray-pixels-making-memories-reception-dress-seated",
+   "src": "/img/bgray-pixels-making-memories-reception-dress-seated",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride in a white beaded reception dress seated in warm light"
+  },
+  {
+   "id": "bgray-pixels-glitz-africa-fashion-show-runway",
+   "src": "/img/bgray-pixels-glitz-africa-fashion-show-runway",
+   "w": 1440,
+   "h": 1920,
+   "cat": "Fashion",
+   "alt": "Model on the runway in a sculptural brown two-piece at Glitz Africa Fashion Show"
+  },
+  {
+   "id": "bgray-pixels-night-portrait-accra-skyline",
+   "src": "/img/bgray-pixels-night-portrait-accra-skyline",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Woman in a black halter top at night with city lights behind"
+  },
+  {
+   "id": "bgray-pixels-making-memories-ball-gown-garden",
+   "src": "/img/bgray-pixels-making-memories-ball-gown-garden",
+   "w": 1080,
+   "h": 1350,
+   "cat": "Weddings",
+   "alt": "Bride in an off-shoulder ball gown holding a bouquet on a lawn"
+  },
+  {
+   "id": "bgray-pixels-gold-editorial-beauty-closeup",
+   "src": "/img/bgray-pixels-gold-editorial-beauty-closeup",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Beauty close-up with gold sculptural earring and gold bangles"
+  },
+  {
+   "id": "bgray-pixels-incredible-zigi-seated-studio-portrait",
+   "src": "/img/bgray-pixels-incredible-zigi-seated-studio-portrait",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Black-and-white full-length portrait of Incredible Zigi seated on a chair in the studio"
+  },
+  {
+   "id": "bgray-pixels-black-dress-studio-portrait-brown",
+   "src": "/img/bgray-pixels-black-dress-studio-portrait-brown",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Birthdays",
+   "alt": "Woman in a fitted black dress posing in front of a brown backdrop"
+  },
+  {
+   "id": "bgray-pixels-mens-portrait-white-jacket-glasses",
+   "src": "/img/bgray-pixels-mens-portrait-white-jacket-glasses",
+   "w": 1440,
+   "h": 1795,
+   "cat": "Portraits",
+   "alt": "Man in tinted glasses and a white jacket, hands clasped, on a white background"
+  },
+  {
+   "id": "bgray-pixels-maternity-studio-portrait-seated",
+   "src": "/img/bgray-pixels-maternity-studio-portrait-seated",
+   "w": 1080,
+   "h": 1350,
+   "cat": "Maternity",
+   "alt": "Expectant mother seated on a white plinth in a light studio"
+  },
+  {
+   "id": "bgray-pixels-bespoke-by-keller-full-length-tuxedo",
+   "src": "/img/bgray-pixels-bespoke-by-keller-full-length-tuxedo",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Fashion",
+   "alt": "Full-length shot of a man walking in a grey houndstooth tuxedo"
+  },
+  {
+   "id": "bgray-pixels-gold-gown-seated-lounge",
+   "src": "/img/bgray-pixels-gold-gown-seated-lounge",
+   "w": 1440,
+   "h": 1919,
+   "cat": "Fashion",
+   "alt": "Woman in a gold and rust gown seated on a cream sofa beside a lamp"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-portrait-deep-red",
+   "src": "/img/bgray-pixels-leopard-print-portrait-deep-red",
+   "w": 1440,
+   "h": 1920,
+   "cat": "Birthdays",
+   "alt": "Woman in leopard print seated on a chair, looking over her shoulder, against deep red"
+  },
+  {
+   "id": "bgray-pixels-white-dress-window-light-portrait",
+   "src": "/img/bgray-pixels-white-dress-window-light-portrait",
+   "w": 1440,
+   "h": 1920,
+   "cat": "Birthdays",
+   "alt": "Woman with long curls in a white dress beside sheer curtains in window light"
+  },
+  {
+   "id": "bgray-pixels-white-beaded-dress-architecture",
+   "src": "/img/bgray-pixels-white-beaded-dress-architecture",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Woman in a white beaded dress with a ruffled hem, hands on hips, outside a modern building"
+  },
+  {
+   "id": "bgray-pixels-making-memories-bride-staircase",
+   "src": "/img/bgray-pixels-making-memories-bride-staircase",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride in a ruffled white dress at the foot of a dark staircase"
+  },
+  {
+   "id": "bgray-pixels-gold-editorial-crouch-arm-outstretched",
+   "src": "/img/bgray-pixels-gold-editorial-crouch-arm-outstretched",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Model in a gold two-piece crouching with one arm stretched out, gold backdrop"
+  },
+  {
+   "id": "bgray-pixels-black-and-white-chain-detail",
+   "src": "/img/bgray-pixels-black-and-white-chain-detail",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Black-and-white detail of a silver cross chain on a white tank top"
+  },
+  {
+   "id": "bgray-pixels-black-dress-bench-looking-away",
+   "src": "/img/bgray-pixels-black-dress-bench-looking-away",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Birthdays",
+   "alt": "Woman in a black dress seated on a wooden bench, looking off to the side"
+  },
+  {
+   "id": "bgray-pixels-mens-editorial-printed-trousers",
+   "src": "/img/bgray-pixels-mens-editorial-printed-trousers",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in a white jacket and black-and-white printed trousers seated on a chair"
+  },
+  {
+   "id": "bgray-pixels-maternity-silhouette-embrace",
+   "src": "/img/bgray-pixels-maternity-silhouette-embrace",
+   "w": 1080,
+   "h": 1350,
+   "cat": "Maternity",
+   "alt": "Black-and-white maternity silhouette, partner kissing her forehead"
+  },
+  {
+   "id": "bgray-pixels-houndstooth-tuxedo-seated-portrait",
+   "src": "/img/bgray-pixels-houndstooth-tuxedo-seated-portrait",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Fashion",
+   "alt": "Man in a houndstooth tuxedo seated, leaning forward"
+  },
+  {
+   "id": "bgray-pixels-gold-gown-by-the-curtains",
+   "src": "/img/bgray-pixels-gold-gown-by-the-curtains",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Woman in a gold and rust gown standing by curtains"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-floor-pose-red",
+   "src": "/img/bgray-pixels-leopard-print-floor-pose-red",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in leopard print posed on a red floor"
+  },
+  {
+   "id": "bgray-pixels-white-dress-golden-hour-balcony",
+   "src": "/img/bgray-pixels-white-dress-golden-hour-balcony",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in a white dress leaning on a wall at golden hour, hills behind"
+  },
+  {
+   "id": "bgray-pixels-making-memories-couple-sofa-portrait",
+   "src": "/img/bgray-pixels-making-memories-couple-sofa-portrait",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Couple on a curved white sofa, the groom seated, the bride beside him"
+  },
+  {
+   "id": "bgray-pixels-making-memories-bride-fascinator-terrace",
+   "src": "/img/bgray-pixels-making-memories-bride-fascinator-terrace",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride in a white beaded dress and feather fascinator on a glass terrace"
+  },
+  {
+   "id": "bgray-pixels-gold-editorial-seated-floor",
+   "src": "/img/bgray-pixels-gold-editorial-seated-floor",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Model in gold seated on the floor, legs stretched out, against a gold backdrop"
+  },
+  {
+   "id": "bgray-pixels-incredible-zigi-bracelet-detail",
+   "src": "/img/bgray-pixels-incredible-zigi-bracelet-detail",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Black-and-white close detail of a beaded bracelet and white sleeve"
+  },
+  {
+   "id": "bgray-pixels-black-dress-bench-full-length",
+   "src": "/img/bgray-pixels-black-dress-bench-full-length",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Birthdays",
+   "alt": "Full-length portrait of a woman in a black dress on a wooden bench, brown backdrop"
+  },
+  {
+   "id": "bgray-pixels-mens-portrait-white-jacket-seated-table",
+   "src": "/img/bgray-pixels-mens-portrait-white-jacket-seated-table",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in a white jacket seated at a table, chin on hand, on white"
+  },
+  {
+   "id": "bgray-pixels-maternity-couple-playful-studio",
+   "src": "/img/bgray-pixels-maternity-couple-playful-studio",
+   "w": 1080,
+   "h": 1350,
+   "cat": "Maternity",
+   "alt": "Expectant couple laughing together in a light studio"
+  },
+  {
+   "id": "bgray-pixels-bespoke-by-keller-seated-full-length",
+   "src": "/img/bgray-pixels-bespoke-by-keller-seated-full-length",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Fashion",
+   "alt": "Man in a grey houndstooth tuxedo seated on a folding chair"
+  },
+  {
+   "id": "bgray-pixels-gold-gown-lattice-screen",
+   "src": "/img/bgray-pixels-gold-gown-lattice-screen",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Woman in a gold gown leaning on a dark lattice screen"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-floor-pose-profile",
+   "src": "/img/bgray-pixels-leopard-print-floor-pose-profile",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in leopard print posed on a red floor, in profile"
+  },
+  {
+   "id": "bgray-pixels-white-dress-curtains-hand-in-hair",
+   "src": "/img/bgray-pixels-white-dress-curtains-hand-in-hair",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in a white dress by sheer curtains, hand in her hair"
+  },
+  {
+   "id": "bgray-pixels-making-memories-bridal-gown-train",
+   "src": "/img/bgray-pixels-making-memories-bridal-gown-train",
+   "w": 720,
+   "h": 1280,
+   "cat": "Weddings",
+   "alt": "Bride from behind in a gown with a long train, by a window"
+  },
+  {
+   "id": "bgray-pixels-making-memories-reception-dress-armchair",
+   "src": "/img/bgray-pixels-making-memories-reception-dress-armchair",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride in a white reception dress perched on an armchair in golden light"
+  },
+  {
+   "id": "bgray-pixels-gold-editorial-standing-pose",
+   "src": "/img/bgray-pixels-gold-editorial-standing-pose",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Model in a gold mesh two-piece standing on one leg against a gold backdrop"
+  },
+  {
+   "id": "bgray-pixels-incredible-zigi-seated-wide",
+   "src": "/img/bgray-pixels-incredible-zigi-seated-wide",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Black-and-white wide portrait of Incredible Zigi seated on a chair"
+  },
+  {
+   "id": "bgray-pixels-black-dress-leaning-on-bench",
+   "src": "/img/bgray-pixels-black-dress-leaning-on-bench",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Birthdays",
+   "alt": "Woman in a black dress leaning on a bench, brown backdrop"
+  },
+  {
+   "id": "bgray-pixels-mens-editorial-feet-up-printed-trousers",
+   "src": "/img/bgray-pixels-mens-editorial-feet-up-printed-trousers",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in printed trousers with his feet up on a wooden box, seated on a chair"
+  },
+  {
+   "id": "bgray-pixels-maternity-holding-scan-photo",
+   "src": "/img/bgray-pixels-maternity-holding-scan-photo",
+   "w": 1080,
+   "h": 1351,
+   "cat": "Maternity",
+   "alt": "Expectant mother standing, holding a scan photo to her bump"
+  },
+  {
+   "id": "bgray-pixels-bespoke-by-keller-standing-portrait",
+   "src": "/img/bgray-pixels-bespoke-by-keller-standing-portrait",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Fashion",
+   "alt": "Man in a houndstooth tuxedo jacket and bow tie standing, grey backdrop"
+  },
+  {
+   "id": "bgray-pixels-gold-gown-lounge-standing",
+   "src": "/img/bgray-pixels-gold-gown-lounge-standing",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Fashion",
+   "alt": "Woman in a layered gold gown standing in a styled lounge"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-hands-at-chin",
+   "src": "/img/bgray-pixels-leopard-print-hands-at-chin",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Beauty portrait in leopard print, hands at her chin, deep red backdrop"
+  },
+  {
+   "id": "bgray-pixels-white-dress-curls-close-portrait",
+   "src": "/img/bgray-pixels-white-dress-curls-close-portrait",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Close portrait of a woman with long curls and gold bangles"
+  },
+  {
+   "id": "bgray-pixels-white-beaded-dress-full-length",
+   "src": "/img/bgray-pixels-white-beaded-dress-full-length",
+   "w": 1440,
+   "h": 1919,
+   "cat": "Weddings",
+   "alt": "Full-length shot of a woman in a white beaded dress by a glass stair rail"
+  },
+  {
+   "id": "bgray-pixels-black-dress-standing-portrait",
+   "src": "/img/bgray-pixels-black-dress-standing-portrait",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Birthdays",
+   "alt": "Woman in a fitted black dress standing, hands together, brown backdrop"
+  },
+  {
+   "id": "bgray-pixels-mens-black-and-white-arms-folded",
+   "src": "/img/bgray-pixels-mens-black-and-white-arms-folded",
+   "w": 1080,
+   "h": 1347,
+   "cat": "Portraits",
+   "alt": "Black-and-white portrait of a man in glasses with arms folded"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-chair-lean",
+   "src": "/img/bgray-pixels-leopard-print-chair-lean",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in leopard print leaning on a chair, deep red backdrop"
+  },
+  {
+   "id": "bgray-pixels-beach-dusk-lying-on-sand",
+   "src": "/img/bgray-pixels-beach-dusk-lying-on-sand",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman in a cream dress lying on the sand at dusk"
+  },
+  {
+   "id": "bgray-pixels-making-memories-kente-bridal-portrait",
+   "src": "/img/bgray-pixels-making-memories-kente-bridal-portrait",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride in a gold corset and kente-detailed skirt against a stone wall"
+  },
+  {
+   "id": "bgray-pixels-mens-white-jacket-printed-trousers-standing",
+   "src": "/img/bgray-pixels-mens-white-jacket-printed-trousers-standing",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in a white jacket, black tee and printed trousers standing"
+  },
+  {
+   "id": "bgray-pixels-leopard-print-hand-at-neck",
+   "src": "/img/bgray-pixels-leopard-print-hand-at-neck",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Close portrait in leopard print, hand at her neck, deep red backdrop"
+  },
+  {
+   "id": "bgray-pixels-beach-sunset-lying-on-sand-smiling",
+   "src": "/img/bgray-pixels-beach-sunset-lying-on-sand-smiling",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Birthdays",
+   "alt": "Woman lying on the sand at sunset, smiling, sea behind"
+  },
+  {
+   "id": "bgray-pixels-making-memories-reception-beauty-portrait",
+   "src": "/img/bgray-pixels-making-memories-reception-beauty-portrait",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Close portrait of a bride in a beaded halter neckline in warm light"
+  },
+  {
+   "id": "bgray-pixels-mens-portrait-white-jacket-lapels",
+   "src": "/img/bgray-pixels-mens-portrait-white-jacket-lapels",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in tinted glasses holding the lapels of a white jacket, on white"
+  },
+  {
+   "id": "bgray-pixels-making-memories-reception-mirror",
+   "src": "/img/bgray-pixels-making-memories-reception-mirror",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride in a white beaded dress reflected in a mirror"
+  },
+  {
+   "id": "bgray-pixels-mens-editorial-full-length-stride",
+   "src": "/img/bgray-pixels-mens-editorial-full-length-stride",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Full-length shot of a man in a white jacket and printed trousers mid-stride"
+  },
+  {
+   "id": "bgray-pixels-making-memories-beaded-bodice-detail",
+   "src": "/img/bgray-pixels-making-memories-beaded-bodice-detail",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Close detail of a bride’s beaded halter bodice, hand on hip"
+  },
+  {
+   "id": "bgray-pixels-mens-black-and-white-seated-chin-hand",
+   "src": "/img/bgray-pixels-mens-black-and-white-seated-chin-hand",
+   "w": 1080,
+   "h": 1347,
+   "cat": "Portraits",
+   "alt": "Black-and-white portrait of a man seated, hand at his chin"
+  },
+  {
+   "id": "bgray-pixels-making-memories-bride-corridor-night",
+   "src": "/img/bgray-pixels-making-memories-bride-corridor-night",
+   "w": 1080,
+   "h": 1440,
+   "cat": "Weddings",
+   "alt": "Bride walking away down a warmly lit corridor"
+  },
+  {
+   "id": "bgray-pixels-mens-portrait-smiling-glasses",
+   "src": "/img/bgray-pixels-mens-portrait-smiling-glasses",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in glasses smiling, leaning in, white jacket"
+  },
+  {
+   "id": "bgray-pixels-mens-portrait-hands-clasped-table",
+   "src": "/img/bgray-pixels-mens-portrait-hands-clasped-table",
+   "w": 1080,
+   "h": 1346,
+   "cat": "Portraits",
+   "alt": "Man in a white jacket smiling with hands clasped at a white table"
+  }
+ ],
+ "reels": [
+  {
+   "id": "bgray-pixels-trendy-reels-birthday-portrait",
+   "src": "/img/bgray-pixels-trendy-reels-birthday-portrait",
+   "w": 720,
+   "h": 1280,
+   "title": "A birthday portrait",
+   "kind": "Portrait reel",
+   "alt": "Reel cover: woman in a houndstooth blazer outdoors"
+  },
+  {
+   "id": "bgray-pixels-trendy-reels-hairday-beauty-bar",
+   "src": "/img/bgray-pixels-trendy-reels-hairday-beauty-bar",
+   "w": 640,
+   "h": 1136,
+   "title": "Hairday and Beauty Bar",
+   "kind": "Salon",
+   "alt": "Reel cover: interior of Hairday and Beauty Bar salon"
+  },
+  {
+   "id": "bgray-pixels-trendy-reels-luxe-hair-by-et",
+   "src": "/img/bgray-pixels-trendy-reels-luxe-hair-by-et",
+   "w": 640,
+   "h": 1136,
+   "title": "Luxe Hair by ET",
+   "kind": "Salon",
+   "alt": "Reel cover: Luxe Hair by ET salon sign"
+  },
+  {
+   "id": "bgray-pixels-trendy-reels-bvey-space-studio",
+   "src": "/img/bgray-pixels-trendy-reels-bvey-space-studio",
+   "w": 640,
+   "h": 1136,
+   "title": "BVEY Space",
+   "kind": "Creative studio",
+   "alt": "Reel cover: lounge chair and lamp at BVEY Space"
+  },
+  {
+   "id": "bgray-pixels-trendy-reels-talensi-storefront",
+   "src": "/img/bgray-pixels-trendy-reels-talensi-storefront",
+   "w": 640,
+   "h": 1136,
+   "title": "Talensi",
+   "kind": "Storefront",
+   "alt": "Reel cover: Talensi storefront sign against blue sky"
+  },
+  {
+   "id": "bgray-pixels-trendy-reels-traditional-ceremony",
+   "src": "/img/bgray-pixels-trendy-reels-traditional-ceremony",
+   "w": 720,
+   "h": 1280,
+   "title": "A traditional ceremony",
+   "kind": "Event",
+   "alt": "Reel cover: drummers at a traditional ceremony"
+  }
+ ]
+}

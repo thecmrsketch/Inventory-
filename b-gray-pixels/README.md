@@ -1,56 +1,43 @@
-# B Gray Pixels website
+# B Gray Pixels
 
-A static site for Brian Ankapong-Gray (B Gray Pixels), Accra, built on the same
-structure as the CMR Studios site. No framework, no build step needed to serve it:
+Portfolio site for Brian Ankapong-Gray (B Gray Pixels, Making Memories, Trendy Reels, The Black and White Studio), Accra.
 
-| Page | File |
-| --- | --- |
-| Home: hero, brands, portfolio, weddings, reels, studio, about, FAQ, booking | `index.html` |
-| Full gallery with filters | `gallery.html` |
-| Booking | `book.html` |
+## Editing photos: the admin
 
-`site.css` and `site.js` are shared. The typeface is Satoshi (Indian Type Foundry, free licence via Fontshare), self-hosted in `fonts/`. The script is only an enhancement: menu
-closing, the photo viewer and the WhatsApp booking message. Every page works
-with JavaScript off.
+`https://b-gray-pixels.vercel.app/admin`, password-protected. You can:
+- upload photos (drag them in, or use + Add photos)
+- drag photos into order (on a phone, press and hold, then drag)
+- set each photo's category and description
+- hide or delete photos, one at a time or several at once
+- add, edit and reorder reels
 
-## Photos
+Changes save as a draft by themselves. **Preview** shows the draft on the real site, and **Publish** puts it live; the ⋯ menu can go back to the previous live version.
 
-`img/` holds each photo as AVIF and JPG at 720px and 1440px wide, with
-descriptive file names (`bgray-pixels-<subject>-<size>.<ext>`). Pages use
-`<picture>` with `srcset`, fixed `width`/`height`, and lazy loading below the fold.
+- Home page: the first 4 photos that are not weddings (marked *Home*) fill the big spread. The filters there use every photo.
+- Gallery page: every photo, in the admin's order.
+- Weddings page: photos in the Weddings category fill "More from Making Memories". Photos already used higher up that page are left out.
+- Reels: the phone screen and list on the home page.
 
-The current photos were saved from his public Instagram posts for the pitch.
-Swap in his originals before launch: replace the file, keeping its name.
+## How it works
 
-## Deploying
+- `tools/build.py` builds the static pages from `tools/manifest.py`. It also writes `seed.json` (the photo and reel lists the admin starts from) and `admin/config.json`.
+- The admin-controlled parts of the pages sit between `<!--d:name-->` markers.
+- `api/site.js` serves the pages. When something has been published, it swaps those blocks for the published content, using `api/_lib/render.js`.
+- `node tools/check_render.js` proves the Python and JS renderers draw the same markup.
+- The admin API:
+  - `api/login.js`, `api/draft.js`, `api/upload.js` and `api/process.js` handle login, saving the draft, uploading, and making web sizes with sharp.
+  - `api/publish.js` handles publish and undo, and deletes files nothing uses any more.
+- Storage is Vercel Blob:
+  - `content/draft.json`, `content/live.json` and `content/previous.json` hold the photo lists.
+  - `media/` holds the processed images.
+- Vercel environment variables:
+  - `BLOB_READ_WRITE_TOKEN`, set by connecting the Blob store
+  - `ADMIN_PASSWORD`
+  - `SESSION_SECRET`, optional
 
-`vercel.json` turns on clean URLs (`/photography`), sets security and cache
-headers, and serves `/img/*` from this repository through the jsDelivr CDN,
-pinned to a commit. When the project is connected to Vercel through Git,
-remove that rewrite so Vercel serves `img/` directly.
+## Test locally
 
-## Where the pages come from
-
-`tools/build.py` generates the HTML from `tools/manifest.py` (which photo goes
-on which page, its alt text and file name); `tools/images.py` makes the photo
-sizes. Their source-photo paths point at a local working folder, so for small
-text changes just edit the HTML directly.
-
-While the Vercel project is not connected to this repo, `api/site.js` serves
-the pages from a pinned commit; update the commit ID in it and in
-`vercel.json` when deploying a change.
-
-## Arranging photos
-
-`/arrange` is a private page (not linked, hidden from search) where the owner drags
-photos into order for each section: home portfolio, gallery, weddings and reels. **Done ·
-copy order** copies the order as text; paste it to Claude and say "apply this order".
-
-To apply it by hand: save the text to a file, then
-
-    python3 tools/apply_order.py . pasted.txt
-    python3 tools/build.py
-
-`apply_order.py` writes `content/order.json`; `build.py` reads it and regenerates
-`arrange-data.json`. The same kit, with setup instructions for other portfolio sites,
-lives in `.claude/skills/portfolio-arranger/`.
+```
+npm install
+ADMIN_PASSWORD=test node tools/dev.js   # http://localhost:4400/admin, storage in .local-store/
+```
