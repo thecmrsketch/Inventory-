@@ -1,0 +1,39 @@
+{
+  "site": "B Gray Pixels",
+  "domain": "b-gray-pixels.vercel.app",
+  "categories": [
+    "Portraits",
+    "Fashion",
+    "Birthdays",
+    "Maternity",
+    "Weddings"
+  ],
+  "homeSkip": [
+    "Weddings"
+  ],
+  "homeCount": 4,
+  "altDefault": {
+    "Portraits": "Portrait by B Gray Pixels, Accra",
+    "Fashion": "Fashion photograph by B Gray Pixels, Accra",
+    "Birthdays": "Birthday shoot by B Gray Pixels, Accra",
+    "Maternity": "Maternity portrait by B Gray Pixels, Accra",
+    "Weddings": "Wedding photograph by Making Memories, Accra"
+  },
+  "reelKinds": [
+    "Portrait reel",
+    "Salon",
+    "Creative studio",
+    "Storefront",
+    "Event",
+    "Brand"
+  ],
+  "reelLink": "https://www.instagram.com/_trendyreels/",
+  "wallSkip": [
+    "/img/bgray-pixels-making-memories-beaded-bodice-detail",
+    "/img/bgray-pixels-making-memories-bride-corridor-night",
+    "/img/bgray-pixels-making-memories-kente-bridal-portrait",
+    "/img/bgray-pixels-making-memories-reception-beauty-portrait",
+    "/img/bgray-pixels-making-memories-reception-mirror",
+    "/img/bgray-pixels-white-beaded-dress-full-length"
+  ]
+}

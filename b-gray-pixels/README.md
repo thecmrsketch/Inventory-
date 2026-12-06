@@ -28,7 +28,9 @@ Changes save as a draft by themselves. **Preview** shows the draft on the real s
   - `api/login.js`, `api/draft.js`, `api/upload.js` and `api/process.js` handle login, saving the draft, uploading, and making web sizes with sharp.
   - `api/publish.js` handles publish and undo, and deletes files nothing uses any more.
 - Storage is Vercel Blob:
-  - `content/draft.json`, `content/live.json` and `content/previous.json` hold the photo lists.
+  - `content/drafts/<n>.json`: one numbered file per save. They are never overwritten, because public blob reads can be a minute stale, and a clash shows when two tabs save at once.
+  - `content/published/<time>.json`: one file per publish. The last two are kept, so you can go back one.
+  - `content/live.json`: a copy of the newest publish, which the pages read.
   - `media/` holds the processed images.
 - Vercel environment variables:
   - `BLOB_READ_WRITE_TOKEN`, set by connecting the Blob store

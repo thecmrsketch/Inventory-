@@ -1,0 +1,10 @@
+{
+  "name": "__site-slug__",
+  "private": true,
+  "description": "Portfolio site: static pages plus the photo admin functions in api/.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "sharp": "0.35.6"
+  }
+}

@@ -4,13 +4,14 @@
 // served exactly as built. /any-page?preview=1 shows the unpublished draft, to a logged-in admin only.
 // With LOCAL_SITE set (tools/dev.js) files are read from disk instead of jsDelivr.
 const fs = require('fs'), path = require('path');
-const SHA = 'a1fccbccde16dc8b6c8ab832daa80ec2f4d4ee77';
+const SHA = '864337e496851ffd2b2e83d5d6116fd674d831ca';
 const BASE = 'https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@' + SHA + '/b-gray-pixels/';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8',
   svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', avif: 'image/avif', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2', json: 'application/json; charset=utf-8' };
 const { inject } = require('./_lib/render');
 const store = require('./_lib/store');
 const { authed } = require('./_lib/auth');
+const { versions } = require('./_lib/versions');
 
 let cache = { at: 0, data: null };
 async function published() {   // read at most every 15 s per server instance
@@ -18,6 +19,7 @@ async function published() {   // read at most every 15 s per server instance
   try { cache = { at: Date.now(), data: await store.getJSON('content/live.json') }; } catch (e) { console.error(e); cache.at = Date.now(); }
   return cache.data;
 }
+async function latestDraft() { const { drafts } = await versions(); return drafts[0] ? store.readJSON(drafts[0].url) : null; }
 async function getFile(p) {
   if (process.env.LOCAL_SITE) { const f = path.join(process.env.LOCAL_SITE, p); return f.startsWith(process.env.LOCAL_SITE) && fs.existsSync(f) ? { ok: true, body: fs.readFileSync(f) } : { ok: false }; }
   const r = await fetch(BASE + p); return r.ok ? { ok: true, body: Buffer.from(await r.arrayBuffer()) } : { ok: false };
@@ -41,7 +43,7 @@ module.exports = async (req, res) => {
   let body = r.body;
   const preview = ext === 'html' && 'preview' in q && authed(req);
   if (status === 200 && ext === 'html' && body.includes('<!--d:')) {
-    const content = preview ? await store.getJSON('content/draft.json').catch(() => null) : await published();
+    const content = preview ? await latestDraft().catch(() => null) : await published();
     if (content) body = Buffer.from(inject(body.toString('utf8'), content));
     if (preview) body = Buffer.from(body.toString('utf8').replace('<body>', '<body><div style="position:fixed;z-index:99;left:50%;bottom:16px;transform:translateX(-50%);background:#f2f2ef;color:#111;font:500 13px/1 system-ui,sans-serif;padding:10px 16px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.4)">Preview: not published yet</div>'));
   }
