@@ -4,7 +4,7 @@
 // served exactly as built. /any-page?preview=1 shows the unpublished draft, to a logged-in admin only.
 // With LOCAL_SITE set (tools/dev.js) files are read from disk instead of jsDelivr.
 const fs = require('fs'), path = require('path');
-const SHA = '046f53d4f631d64d7746f8e7903cfb95a3d57148';
+const SHA = 'a1fccbccde16dc8b6c8ab832daa80ec2f4d4ee77';
 const BASE = 'https://cdn.jsdelivr.net/gh/thecmrsketch/Inventory-@' + SHA + '/b-gray-pixels/';
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8',
   svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', avif: 'image/avif', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2', json: 'application/json; charset=utf-8' };
@@ -34,6 +34,7 @@ module.exports = async (req, res) => {
   else if (p === 'admin' || p === 'admin/') p = 'admin.html';
   else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
   const ext = p.split('.').pop().toLowerCase();
+  if (p === 'admin/config.json') { res.setHeader('Content-Type', TYPES.json); res.setHeader('Cache-Control', 'no-store'); return res.end(JSON.stringify(require('./_lib/config.json'))); }
   let r = TYPES[ext] ? await getFile(p) : { ok: false };
   let status = 200;
   if (!r.ok) { status = 404; r = await getFile('404.html'); }

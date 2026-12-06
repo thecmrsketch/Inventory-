@@ -1,7 +1,7 @@
 // Renders the parts of the pages that the admin controls, from the content JSON.
 // tools/build.py renders the same blocks the same way for the static pages (from seed.json);
 // tools/check_render.js proves the two match. Blocks sit between <!--d:name--> and <!--/d:name-->.
-const CFG = require('../../admin/config.json');
+const CFG = require('./config.json');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]));
 
 function pic(p, sizes, eager = false) {

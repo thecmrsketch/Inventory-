@@ -20,7 +20,7 @@ Changes save as a draft by themselves. **Preview** shows the draft on the real s
 
 ## How it works
 
-- `tools/build.py` builds the static pages from `tools/manifest.py`. It also writes `seed.json` (the photo and reel lists the admin starts from) and `admin/config.json`.
+- `tools/build.py` builds the static pages from `tools/manifest.py`. It also writes `seed.json` (the photo and reel lists the admin starts from) and `api/_lib/config.json` (served to the admin at /admin/config.json).
 - The admin-controlled parts of the pages sit between `<!--d:name-->` markers.
 - `api/site.js` serves the pages. When something has been published, it swaps those blocks for the published content, using `api/_lib/render.js`.
 - `node tools/check_render.js` proves the Python and JS renderers draw the same markup.

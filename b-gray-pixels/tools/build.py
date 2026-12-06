@@ -250,9 +250,9 @@ RL = [('A birthday portrait', 'Portrait reel', REELS[0][1]), ('Hairday and Beaut
       ('Talensi', 'Storefront', REELS[4][1]), ('A traditional ceremony', 'Event', REELS[5][1])]
 SEED = {'photos': [item(x, cat=GCAT[x]) for x in order],
         'reels': [item(sl, title=t, kind=k) for t, k, sl in RL]}
-CFG = json.load(open(ROOT + 'admin/config.json'))
+CFG = json.load(open(ROOT + 'api/_lib/config.json'))
 CFG['wallSkip'] = sorted('/img/' + x for x in _fixed)
-json.dump(CFG, open(ROOT + 'admin/config.json', 'w'), ensure_ascii=False, indent=2)
+json.dump(CFG, open(ROOT + 'api/_lib/config.json', 'w'), ensure_ascii=False, indent=2)
 BL = blocks(SEED, CFG)
 json.dump(SEED, open(ROOT + 'seed.json', 'w'), ensure_ascii=False, indent=1)
 
